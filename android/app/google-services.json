@@ -15,7 +15,7 @@
       "oauth_client": [
         {
           "client_id": "123584651498-t4tt8eqlabg53jd9hrilts0duh1hllm0.apps.googleusercontent.com",
-          "client_type": 3,
+          "client_type": 1,
           "android_info": {
             "package_name": "com.kisahku.kisahku_app",
             "certificate_hash": "93d0cb06755b4d893b7f629867beb2008d67e08b"

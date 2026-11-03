@@ -1,10 +1,21 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthService {
-  final FirebaseAuth _auth = FirebaseAuth.instance;
+  FirebaseAuth get _auth => FirebaseAuth.instance;
+  bool get isFirebaseInitialized => Firebase.apps.isNotEmpty;
+
+  void _ensureFirebaseInitialized() {
+    if (!isFirebaseInitialized) {
+      throw AuthException(
+        'Firebase belum siap. Tunggu beberapa saat lalu coba lagi.',
+      );
+    }
+  }
+
   final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
 
   bool _googleSignInInitialized = false;
@@ -39,6 +50,7 @@ class AuthService {
     required String password,
   }) async {
     try {
+      _ensureFirebaseInitialized();
       final credential = await _auth.signInWithEmailAndPassword(
         email: email,
         password: password,
@@ -58,6 +70,7 @@ class AuthService {
     required String password,
   }) async {
     try {
+      _ensureFirebaseInitialized();
       final credential = await _auth.createUserWithEmailAndPassword(
         email: email,
         password: password,
@@ -79,6 +92,7 @@ class AuthService {
   // ==========================================
   Future<void> resetPassword(String email) async {
     try {
+      _ensureFirebaseInitialized();
       await _auth.sendPasswordResetEmail(email: email);
     } on FirebaseAuthException catch (e) {
       throw _mapFirebaseAuthError(e);
@@ -92,9 +106,7 @@ class AuthService {
     if (_googleSignInInitialized) return;
 
     try {
-      await _googleSignIn.initialize(
-        serverClientId: _webClientId,
-      );
+      await _googleSignIn.initialize(serverClientId: _webClientId);
       _googleSignInInitialized = true;
     } catch (e) {
       debugPrint('GoogleSignIn initialization failed: $e');
@@ -107,6 +119,7 @@ class AuthService {
 
   Future<UserCredential> signInWithGoogle() async {
     try {
+      _ensureFirebaseInitialized();
       await _ensureGoogleSignInInitialized();
 
       final GoogleSignInAccount googleUser = await _googleSignIn.authenticate();
@@ -138,11 +151,15 @@ class AuthService {
   // 5. FUNGSI LOGOUT
   // ==========================================
   Future<void> signOut() async {
+    if (!isFirebaseInitialized) {
+      await clearSession();
+      return;
+    }
     await _auth.signOut();
     if (_googleSignInInitialized) {
       await _googleSignIn.signOut();
     }
-    await clearSession(); 
+    await clearSession();
   }
 
   // ==========================================
@@ -173,7 +190,8 @@ class AuthService {
         message = 'Email sudah terdaftar dengan metode login lain.';
         break;
       case 'email-already-in-use':
-        message = 'Email ini sudah terdaftar. Silakan gunakan email lain atau login.';
+        message =
+            'Email ini sudah terdaftar. Silakan gunakan email lain atau login.';
         break;
       case 'weak-password':
         message = 'Kata sandi terlalu lemah. Gunakan minimal 6 karakter.';

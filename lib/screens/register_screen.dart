@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
 
@@ -15,7 +16,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
-  
+
   final _authService = AuthService(); // 👈 Inisialisasi Firebase Auth
 
   bool _obscurePassword = true;
@@ -60,13 +61,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
     if (!_formKey.currentState!.validate()) return;
     if (!_agreeTerms) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Harap setujui Syarat & Ketentuan'), backgroundColor: Colors.redAccent),
+        const SnackBar(
+          content: Text('Harap setujui Syarat & Ketentuan'),
+          backgroundColor: Colors.redAccent,
+        ),
       );
       return;
     }
-    
+
     setState(() => _isLoading = true);
-    
+
     try {
       await _authService.signUpWithEmail(
         name: _nameController.text.trim(),
@@ -75,13 +79,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
       );
 
       if (!mounted) return;
-      
+
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Pendaftaran Berhasil! Silakan masuk.'), backgroundColor: Colors.green),
+        const SnackBar(
+          content: Text('Pendaftaran Berhasil! Silakan masuk.'),
+          backgroundColor: Colors.green,
+        ),
       );
-      
+
       Navigator.pop(context); // Kembali ke halaman Login
-      
     } on AuthException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -90,7 +96,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Terjadi kesalahan. Coba lagi.'), backgroundColor: Colors.redAccent),
+        const SnackBar(
+          content: Text('Terjadi kesalahan. Coba lagi.'),
+          backgroundColor: Colors.redAccent,
+        ),
       );
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -112,16 +121,35 @@ class _RegisterScreenState extends State<RegisterScreen> {
         title: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.menu_book_rounded, color: AppTheme.accentGold, size: 20),
+            const Icon(
+              Icons.menu_book_rounded,
+              color: AppTheme.accentGold,
+              size: 20,
+            ),
             const SizedBox(width: 8),
-            const Text('KisahKu', style: TextStyle(color: AppTheme.textPrimary, fontWeight: FontWeight.bold)),
+            const Text(
+              'KisahKu',
+              style: TextStyle(
+                color: AppTheme.textPrimary,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ],
         ),
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.person_outline, color: AppTheme.textSecondary),
-            onPressed: () {},
+            icon: const Icon(
+              Icons.person_outline,
+              color: AppTheme.textSecondary,
+            ),
+            onPressed: () {
+              if (Navigator.canPop(context)) {
+                Navigator.pop(context);
+              } else {
+                Navigator.pushReplacementNamed(context, '/login');
+              }
+            },
           ),
         ],
       ),
@@ -174,14 +202,23 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ),
             child: const Text(
               '👑 KHUSUS PEMBACA NOVEL',
-              style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppTheme.accentGold),
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.bold,
+                color: AppTheme.accentGold,
+              ),
             ),
           ),
           const SizedBox(height: 16),
           const Text(
             'Mulai Membaca di\nKisahKu',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: Colors.white, height: 1.2),
+            style: TextStyle(
+              fontSize: 26,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+              height: 1.2,
+            ),
           ),
           const SizedBox(height: 12),
           const Text(
@@ -200,7 +237,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
       decoration: BoxDecoration(
         color: AppTheme.cardColor,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.textSecondary.withValues(alpha: 0.1)),
+        border: Border.all(
+          color: AppTheme.textSecondary.withValues(alpha: 0.1),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -213,7 +252,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             validator: (val) => val!.isEmpty ? 'Nama tidak boleh kosong' : null,
           ),
           const SizedBox(height: 16),
-          
+
           _buildLabel('Email Aktif', 'Untuk verifikasi'),
           _buildTextField(
             controller: _emailController,
@@ -235,8 +274,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
             icon: Icons.lock_outline,
             obscureText: _obscurePassword,
             suffixIcon: IconButton(
-              icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility, size: 20),
-              onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+              icon: Icon(
+                _obscurePassword ? Icons.visibility_off : Icons.visibility,
+                size: 20,
+              ),
+              onPressed: () =>
+                  setState(() => _obscurePassword = !_obscurePassword),
             ),
             validator: (val) {
               if (val!.isEmpty) return 'Sandi tidak boleh kosong';
@@ -245,25 +288,35 @@ class _RegisterScreenState extends State<RegisterScreen> {
             },
           ),
           const SizedBox(height: 8),
-          
+
           // Indikator Kekuatan Sandi
           Row(
             children: [
-              const Text('Kekuatan Sandi:', style: TextStyle(fontSize: 11, color: AppTheme.textSecondary)),
+              const Text(
+                'Kekuatan Sandi:',
+                style: TextStyle(fontSize: 11, color: AppTheme.textSecondary),
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: LinearProgressIndicator(
                   value: _passwordStrength,
                   backgroundColor: AppTheme.inputColor,
-                  color: _passwordStrength == 1.0 ? Colors.greenAccent : AppTheme.accentGold,
+                  color: _passwordStrength == 1.0
+                      ? Colors.greenAccent
+                      : AppTheme.accentGold,
                   minHeight: 4,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
               const SizedBox(width: 8),
               Text(
-                _passwordStrength == 0.0 ? 'Belum diisi' : (_passwordStrength == 1.0 ? 'Kuat' : 'Sedang'),
-                style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary),
+                _passwordStrength == 0.0
+                    ? 'Belum diisi'
+                    : (_passwordStrength == 1.0 ? 'Kuat' : 'Sedang'),
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: AppTheme.textSecondary,
+                ),
               ),
             ],
           ),
@@ -276,12 +329,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
             icon: Icons.lock_outline,
             obscureText: _obscureConfirm,
             suffixIcon: IconButton(
-              icon: Icon(_obscureConfirm ? Icons.visibility_off : Icons.visibility, size: 20),
-              onPressed: () => setState(() => _obscureConfirm = !_obscureConfirm),
+              icon: Icon(
+                _obscureConfirm ? Icons.visibility_off : Icons.visibility,
+                size: 20,
+              ),
+              onPressed: () =>
+                  setState(() => _obscureConfirm = !_obscureConfirm),
             ),
             validator: (val) {
               if (val!.isEmpty) return 'Konfirmasi sandi tidak boleh kosong';
-              if (val != _passwordController.text) return 'Kata sandi tidak cocok';
+              if (val != _passwordController.text) {
+                return 'Kata sandi tidak cocok';
+              }
               return null;
             },
           ),
@@ -296,14 +355,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 height: 24,
                 child: Checkbox(
                   value: _agreeTerms,
-                  onChanged: (val) => setState(() => _agreeTerms = val ?? false),
+                  onChanged: (val) =>
+                      setState(() => _agreeTerms = val ?? false),
                 ),
               ),
               const SizedBox(width: 8),
               const Expanded(
                 child: Text(
                   'Saya menyetujui Syarat & Ketentuan serta Kebijakan Privasi KisahKu.',
-                  style: TextStyle(fontSize: 11, color: AppTheme.textSecondary, height: 1.4),
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: AppTheme.textSecondary,
+                    height: 1.4,
+                  ),
                 ),
               ),
             ],
@@ -319,16 +383,31 @@ class _RegisterScreenState extends State<RegisterScreen> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppTheme.accentGold,
                 foregroundColor: AppTheme.background,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
-              child: _isLoading 
-                  ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2, color: AppTheme.background))
+              child: _isLoading
+                  ? const SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: AppTheme.background,
+                      ),
+                    )
                   : const Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Icons.menu_book_rounded, size: 20),
                         SizedBox(width: 8),
-                        Text('Buat Akun Pembaca Gratis', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                        Text(
+                          'Buat Akun Pembaca Gratis',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 15,
+                          ),
+                        ),
                       ],
                     ),
             ),
@@ -344,9 +423,22 @@ class _RegisterScreenState extends State<RegisterScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppTheme.textPrimary)),
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppTheme.textPrimary,
+            ),
+          ),
           if (subtitle.isNotEmpty)
-            Text(subtitle, style: const TextStyle(fontSize: 10, color: AppTheme.textSecondary)),
+            Text(
+              subtitle,
+              style: const TextStyle(
+                fontSize: 10,
+                color: AppTheme.textSecondary,
+              ),
+            ),
         ],
       ),
     );
@@ -374,9 +466,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
         filled: true,
         fillColor: AppTheme.inputColor.withValues(alpha: 0.5),
         contentPadding: const EdgeInsets.symmetric(vertical: 16),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
-        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
-        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppTheme.primary, width: 1)),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide.none,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide.none,
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppTheme.primary, width: 1),
+        ),
       ),
     );
   }
@@ -393,7 +494,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
         children: [
           Container(
             padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(color: AppTheme.accentGold.withValues(alpha: 0.1), shape: BoxShape.circle),
+            decoration: BoxDecoration(
+              color: AppTheme.accentGold.withValues(alpha: 0.1),
+              shape: BoxShape.circle,
+            ),
             child: const Icon(Icons.card_giftcard, color: AppTheme.accentGold),
           ),
           const SizedBox(width: 16),
@@ -401,16 +505,35 @@ class _RegisterScreenState extends State<RegisterScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Bonus Pembaca Baru', style: TextStyle(fontWeight: FontWeight.bold, color: AppTheme.accentGold)),
+                Text(
+                  'Bonus Pembaca Baru',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.accentGold,
+                  ),
+                ),
                 SizedBox(height: 4),
-                Text('Langsung aktif di dompet bacamu begitu verifikasi email selesai.', style: TextStyle(fontSize: 11, color: AppTheme.textSecondary)),
+                Text(
+                  'Langsung aktif di dompet bacamu begitu verifikasi email selesai.',
+                  style: TextStyle(fontSize: 11, color: AppTheme.textSecondary),
+                ),
               ],
             ),
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(color: AppTheme.accentGold, borderRadius: BorderRadius.circular(8)),
-            child: const Text('20 KOIN', style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppTheme.background)),
+            decoration: BoxDecoration(
+              color: AppTheme.accentGold,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: const Text(
+              '20 KOIN',
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.bold,
+                color: AppTheme.background,
+              ),
+            ),
           ),
         ],
       ),
@@ -427,7 +550,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('REKOMENDASI HARI INI', style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppTheme.textSecondary, letterSpacing: 1)),
+          const Text(
+            'REKOMENDASI HARI INI',
+            style: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.bold,
+              color: AppTheme.textSecondary,
+              letterSpacing: 1,
+            ),
+          ),
           const SizedBox(height: 12),
           Row(
             children: [
@@ -437,7 +568,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(6),
                   image: const DecorationImage(
-                    image: NetworkImage('https://picsum.photos/seed/book/100/150'),
+                    image: NetworkImage(
+                      'https://picsum.photos/seed/book/100/150',
+                    ),
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -447,16 +580,35 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Sang Penjaga Lentera Malam', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppTheme.textPrimary)),
+                    const Text(
+                      'Sang Penjaga Lentera Malam',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                        color: AppTheme.textPrimary,
+                      ),
+                    ),
                     const SizedBox(height: 4),
-                    const Text('Bab 1-5 Gratis Tersedia', style: TextStyle(fontSize: 11, color: AppTheme.textSecondary)),
+                    const Text(
+                      'Bab 1-5 Gratis Tersedia',
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: AppTheme.textSecondary,
+                      ),
+                    ),
                   ],
                 ),
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(color: AppTheme.textSecondary.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(6)),
-                child: const Text('Gratis', style: TextStyle(fontSize: 10, color: AppTheme.textSecondary)),
+                decoration: BoxDecoration(
+                  color: AppTheme.textSecondary.withValues(alpha: 0.2),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: const Text(
+                  'Gratis',
+                  style: TextStyle(fontSize: 10, color: AppTheme.textSecondary),
+                ),
               ),
             ],
           ),
@@ -473,10 +625,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
           text: TextSpan(
             style: const TextStyle(fontSize: 13),
             children: [
-              const TextSpan(text: 'Sudah punya akun? ', style: TextStyle(color: AppTheme.textSecondary)),
+              const TextSpan(
+                text: 'Sudah punya akun? ',
+                style: TextStyle(color: AppTheme.textSecondary),
+              ),
               TextSpan(
                 text: 'Masuk Sekarang',
-                style: TextStyle(color: AppTheme.accentGold, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  color: AppTheme.accentGold,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ],
           ),

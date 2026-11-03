@@ -1,17 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+
+import 'firebase_options.dart';
 
 // --- IMPORT HALAMAN-HALAMAN KITA ---
-import 'screens/dashboard_screen.dart';
 import 'screens/explore_screen.dart';
 import 'screens/library_screen.dart';
 import 'screens/topup_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/dashboard_screen.dart';
 import 'theme/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
   runApp(const KisahKuApp());
+  _initializeFirebase();
+}
+
+Future<void> _initializeFirebase() async {
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    ).timeout(const Duration(seconds: 12));
+  } on Exception {
+    // The app can start and be used without Firebase while configuration,
+    // network, or Google Play Services is unavailable.
+    return;
+  }
 }
 
 class KisahKuApp extends StatelessWidget {
@@ -23,7 +38,6 @@ class KisahKuApp extends StatelessWidget {
       title: 'KisahKu',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme, // Menggunakan tema dari folder theme temanmu
-      // LANGSUNG ARAHKAN KE NAVIGASI UTAMA (Biar UI-nya langsung kelihatan di Chrome)
       home: const MainNavigation(),
     );
   }
@@ -44,18 +58,26 @@ class _MainNavigationState extends State<MainNavigation> {
 
   // Daftar halaman yang akan ditampilkan
   final List<Widget> _screens = [
-    const DashboardScreen(), // 0: Beranda
     const ExploreScreen(), // 1: Jelajahi
     const LibraryScreen(), // 2: Rak Buku
     const TopUpScreen(), // 3: Top Up
     const ProfileScreen(), // 4: Profil
   ];
 
+  Widget _buildDashboard() {
+    return DashboardScreen(
+      onProfileTap: () => setState(() => _currentIndex = 4),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF121212), // Background gelap
-      body: IndexedStack(index: _currentIndex, children: _screens),
+      body: IndexedStack(
+        index: _currentIndex == 0 ? 0 : _currentIndex,
+        children: [_buildDashboard(), ..._screens],
+      ),
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: const Color(0xFF1E1E1E),
         type: BottomNavigationBarType.fixed,

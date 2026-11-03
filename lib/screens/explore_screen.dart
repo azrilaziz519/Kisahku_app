@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
+
 import '../theme/app_theme.dart';
 
 class ExploreScreen extends StatefulWidget {
@@ -10,8 +12,13 @@ class ExploreScreen extends StatefulWidget {
 }
 
 class _ExploreScreenState extends State<ExploreScreen> {
-  final User? user = FirebaseAuth.instance.currentUser;
+  User? get user =>
+      Firebase.apps.isEmpty ? null : FirebaseAuth.instance.currentUser;
   final TextEditingController _searchController = TextEditingController();
+  String _selectedCategory = 'Semua';
+  String _selectedAccess = 'Semua';
+  String _selectedStatus = 'Semua';
+  final Set<String> _bookmarks = {};
 
   // Data Dummy untuk Novel
   final List<Map<String, dynamic>> _novels = [
@@ -89,6 +96,75 @@ class _ExploreScreenState extends State<ExploreScreen> {
     super.dispose();
   }
 
+  List<Map<String, dynamic>> get _filteredNovels {
+    final query = _searchController.text.trim().toLowerCase();
+    return _novels.where((novel) {
+      final matchesQuery =
+          query.isEmpty ||
+          novel['title'].toString().toLowerCase().contains(query) ||
+          novel['author'].toString().toLowerCase().contains(query);
+      final matchesCategory =
+          _selectedCategory == 'Semua' ||
+          novel['genre'].toString().contains(_selectedCategory);
+      final matchesAccess =
+          _selectedAccess == 'Semua' ||
+          (_selectedAccess == 'Gratis' && novel['isFree']) ||
+          (_selectedAccess == 'VIP' && novel['isVip']);
+      final matchesStatus =
+          _selectedStatus == 'Semua' ||
+          novel['isFree'] == (_selectedStatus == 'Gratis');
+      return matchesQuery && matchesCategory && matchesAccess && matchesStatus;
+    }).toList();
+  }
+
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _chooseFilter({
+    required String title,
+    required List<String> choices,
+    required String selected,
+    required ValueChanged<String> onSelected,
+  }) async {
+    final value = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: AppTheme.cardColor,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(
+                title,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            for (final choice in choices)
+              ListTile(
+                title: Text(
+                  choice,
+                  style: const TextStyle(color: Colors.white),
+                ),
+                trailing: choice == selected
+                    ? const Icon(Icons.check, color: AppTheme.primary)
+                    : null,
+                onTap: () => Navigator.pop(sheetContext, choice),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (value != null) {
+      setState(() => onSelected(value));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -126,7 +202,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
               color: AppTheme.primary.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: const Icon(Icons.menu_book_rounded, color: AppTheme.primary, size: 20),
+            child: const Icon(
+              Icons.menu_book_rounded,
+              color: AppTheme.primary,
+              size: 20,
+            ),
           ),
           const SizedBox(width: 8),
           Column(
@@ -134,11 +214,18 @@ class _ExploreScreenState extends State<ExploreScreen> {
             children: [
               const Text(
                 'KisahKu',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
               ),
               Text(
                 'Jelajahi',
-                style: TextStyle(fontSize: 10, color: AppTheme.textSecondary.withValues(alpha: 0.7)),
+                style: TextStyle(
+                  fontSize: 10,
+                  color: AppTheme.textSecondary.withValues(alpha: 0.7),
+                ),
               ),
             ],
           ),
@@ -149,13 +236,26 @@ class _ExploreScreenState extends State<ExploreScreen> {
             decoration: BoxDecoration(
               color: AppTheme.cardColor,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.5)),
+              border: Border.all(
+                color: AppTheme.accentGold.withValues(alpha: 0.5),
+              ),
             ),
             child: const Row(
               children: [
-                Icon(Icons.monetization_on, size: 16, color: AppTheme.accentGold),
+                Icon(
+                  Icons.monetization_on,
+                  size: 16,
+                  color: AppTheme.accentGold,
+                ),
                 SizedBox(width: 4),
-                Text('340 Koin', style: TextStyle(fontSize: 11, color: AppTheme.accentGold, fontWeight: FontWeight.bold)),
+                Text(
+                  '340 Koin',
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: AppTheme.accentGold,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 SizedBox(width: 4),
                 Icon(Icons.add_circle, size: 14, color: AppTheme.accentGold),
               ],
@@ -166,8 +266,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
           CircleAvatar(
             radius: 18,
             backgroundColor: AppTheme.primary.withValues(alpha: 0.2),
-            backgroundImage: user?.photoURL != null ? NetworkImage(user!.photoURL!) : null,
-            child: user?.photoURL == null ? const Icon(Icons.person, size: 18, color: AppTheme.primary) : null,
+            backgroundImage: user?.photoURL != null
+                ? NetworkImage(user!.photoURL!)
+                : null,
+            child: user?.photoURL == null
+                ? const Icon(Icons.person, size: 18, color: AppTheme.primary)
+                : null,
           ),
         ],
       ),
@@ -190,11 +294,19 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
               child: TextField(
                 controller: _searchController,
+                onChanged: (_) => setState(() {}),
                 style: const TextStyle(color: Colors.white, fontSize: 13),
                 decoration: const InputDecoration(
                   hintText: 'Cari judul novel, penulis, kata kunci.',
-                  hintStyle: TextStyle(color: AppTheme.textSecondary, fontSize: 13),
-                  prefixIcon: Icon(Icons.search, color: AppTheme.textSecondary, size: 20),
+                  hintStyle: TextStyle(
+                    color: AppTheme.textSecondary,
+                    fontSize: 13,
+                  ),
+                  prefixIcon: Icon(
+                    Icons.search,
+                    color: AppTheme.textSecondary,
+                    size: 20,
+                  ),
                   border: InputBorder.none,
                   enabledBorder: InputBorder.none,
                   focusedBorder: InputBorder.none,
@@ -226,9 +338,20 @@ class _ExploreScreenState extends State<ExploreScreen> {
         scrollDirection: Axis.horizontal,
         child: Row(
           children: [
-            const Icon(Icons.local_fire_department, size: 16, color: AppTheme.accentGold),
+            const Icon(
+              Icons.local_fire_department,
+              size: 16,
+              color: AppTheme.accentGold,
+            ),
             const SizedBox(width: 4),
-            const Text('Tren:', style: TextStyle(fontSize: 12, color: AppTheme.textSecondary, fontWeight: FontWeight.bold)),
+            const Text(
+              'Tren:',
+              style: TextStyle(
+                fontSize: 12,
+                color: AppTheme.textSecondary,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
             const SizedBox(width: 8),
             _buildTagChip('#Reinkarnasi'),
             _buildTagChip('#CEO_Dingin'),
@@ -240,14 +363,23 @@ class _ExploreScreenState extends State<ExploreScreen> {
   }
 
   Widget _buildTagChip(String text) {
-    return Container(
-      margin: const EdgeInsets.only(right: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      decoration: BoxDecoration(
-        color: AppTheme.inputColor.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(20),
+    return GestureDetector(
+      onTap: () {
+        _searchController.text = text.substring(1);
+        setState(() {});
+      },
+      child: Container(
+        margin: const EdgeInsets.only(right: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        decoration: BoxDecoration(
+          color: AppTheme.inputColor.withValues(alpha: 0.5),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Text(
+          text,
+          style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary),
+        ),
       ),
-      child: Text(text, style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary)),
     );
   }
 
@@ -258,7 +390,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
-          _buildCategoryTab('Semua', isSelected: true),
+          _buildCategoryTab('Semua'),
           _buildCategoryTab('Fantasi'),
           _buildCategoryTab('Romantis'),
           _buildCategoryTab('Isekai'),
@@ -268,20 +400,27 @@ class _ExploreScreenState extends State<ExploreScreen> {
     );
   }
 
-  Widget _buildCategoryTab(String text, {bool isSelected = false}) {
-    return Container(
-      margin: const EdgeInsets.only(right: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: isSelected ? AppTheme.primary : AppTheme.cardColor,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.bold,
-          color: isSelected ? AppTheme.background : AppTheme.textSecondary,
+  Widget _buildCategoryTab(String text) {
+    return GestureDetector(
+      onTap: () => setState(() => _selectedCategory = text),
+      child: Container(
+        margin: const EdgeInsets.only(right: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: BoxDecoration(
+          color: _selectedCategory == text
+              ? AppTheme.primary
+              : AppTheme.cardColor,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.bold,
+            color: _selectedCategory == text
+                ? AppTheme.background
+                : AppTheme.textSecondary,
+          ),
         ),
       ),
     );
@@ -293,15 +432,37 @@ class _ExploreScreenState extends State<ExploreScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
         children: [
-          _buildFilterChip('Status: Semua'),
+          _buildFilterChip(
+            'Status: $_selectedStatus',
+            () => _chooseFilter(
+              title: 'Status Novel',
+              choices: const ['Semua', 'Gratis', 'Berbayar'],
+              selected: _selectedStatus,
+              onSelected: (value) => _selectedStatus = value,
+            ),
+          ),
           const SizedBox(width: 8),
-          _buildFilterChip('Akses: Semua'),
+          _buildFilterChip(
+            'Akses: $_selectedAccess',
+            () => _chooseFilter(
+              title: 'Akses Novel',
+              choices: const ['Semua', 'Gratis', 'VIP'],
+              selected: _selectedAccess,
+              onSelected: (value) => _selectedAccess = value,
+            ),
+          ),
           const Spacer(),
           Row(
             children: [
               const Icon(Icons.sort, size: 14, color: AppTheme.textSecondary),
               const SizedBox(width: 4),
-              Text('248 Judul', style: TextStyle(fontSize: 11, color: AppTheme.textSecondary.withValues(alpha: 0.8))),
+              Text(
+                '248 Judul',
+                style: TextStyle(
+                  fontSize: 11,
+                  color: AppTheme.textSecondary.withValues(alpha: 0.8),
+                ),
+              ),
             ],
           ),
         ],
@@ -309,19 +470,32 @@ class _ExploreScreenState extends State<ExploreScreen> {
     );
   }
 
-  Widget _buildFilterChip(String text) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        color: AppTheme.cardColor,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Row(
-        children: [
-          Text(text, style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary)),
-          const SizedBox(width: 4),
-          const Icon(Icons.keyboard_arrow_down, size: 14, color: AppTheme.textSecondary),
-        ],
+  Widget _buildFilterChip(String text, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: AppTheme.cardColor,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          children: [
+            Text(
+              text,
+              style: const TextStyle(
+                fontSize: 11,
+                color: AppTheme.textSecondary,
+              ),
+            ),
+            const SizedBox(width: 4),
+            const Icon(
+              Icons.keyboard_arrow_down,
+              size: 14,
+              color: AppTheme.textSecondary,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -339,9 +513,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
           mainAxisSpacing: 16,
           childAspectRatio: 0.58, // Mengatur tinggi card buku
         ),
-        itemCount: _novels.length,
+        itemCount: _filteredNovels.length,
         itemBuilder: (context, index) {
-          final novel = _novels[index];
+          final novel = _filteredNovels[index];
           return _buildNovelCard(novel);
         },
       ),
@@ -349,104 +523,223 @@ class _ExploreScreenState extends State<ExploreScreen> {
   }
 
   Widget _buildNovelCard(Map<String, dynamic> novel) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppTheme.cardColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppTheme.textSecondary.withValues(alpha: 0.1)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Gambar & Label VIP/Gratis
-          Stack(
-            children: [
-              ClipRRect(
-                borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
-                child: Image.network(
-                  novel['image'],
-                  width: double.infinity,
-                  height: 180,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => Container(
+    final title = novel['title'].toString();
+    final isBookmarked = _bookmarks.contains(title);
+    return GestureDetector(
+      onTap: () => _showNovelDetail(novel),
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppTheme.cardColor,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: AppTheme.textSecondary.withValues(alpha: 0.1),
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Gambar & Label VIP/Gratis
+            Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(12),
+                    topRight: Radius.circular(12),
+                  ),
+                  child: Image.network(
+                    novel['image'],
+                    width: double.infinity,
                     height: 180,
-                    color: AppTheme.inputColor,
-                    child: const Center(child: Icon(Icons.broken_image, color: AppTheme.textSecondary)),
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      height: 180,
+                      color: AppTheme.inputColor,
+                      child: const Center(
+                        child: Icon(
+                          Icons.broken_image,
+                          color: AppTheme.textSecondary,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-              Positioned(
-                top: 8,
-                left: 8,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: novel['isVip'] ? AppTheme.accentGold : AppTheme.primary,
-                    borderRadius: BorderRadius.circular(4),
+                Positioned(
+                  top: 8,
+                  left: 8,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: novel['isVip']
+                          ? AppTheme.accentGold
+                          : AppTheme.primary,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Row(
+                      children: [
+                        if (novel['isVip'])
+                          const Icon(
+                            Icons.monetization_on,
+                            size: 10,
+                            color: Colors.black,
+                          ),
+                        if (novel['isVip']) const SizedBox(width: 2),
+                        Text(
+                          novel['isVip'] ? 'VIP' : 'Gratis',
+                          style: TextStyle(
+                            fontSize: 9,
+                            fontWeight: FontWeight.bold,
+                            color: novel['isVip']
+                                ? Colors.black
+                                : AppTheme.background,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                  child: Row(
+                ),
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        if (isBookmarked) {
+                          _bookmarks.remove(title);
+                        } else {
+                          _bookmarks.add(title);
+                        }
+                      });
+                      _showMessage(
+                        isBookmarked
+                            ? '$title dihapus dari Rak Saya'
+                            : '$title disimpan ke Rak Saya',
+                      );
+                    },
+                    child: Icon(
+                      isBookmarked ? Icons.bookmark : Icons.bookmark_border,
+                      size: 20,
+                      color: Colors.white.withValues(alpha: 0.8),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            // Detail Buku
+            Padding(
+              padding: const EdgeInsets.all(10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    novel['genre'],
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
+                      color: novel['isVip']
+                          ? AppTheme.accentGold
+                          : AppTheme.primary,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    novel['title'],
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                      height: 1.2,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    novel['author'],
+                    style: const TextStyle(
+                      fontSize: 10,
+                      color: AppTheme.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
                     children: [
-                      if (novel['isVip']) const Icon(Icons.monetization_on, size: 10, color: Colors.black),
-                      if (novel['isVip']) const SizedBox(width: 2),
+                      const Icon(
+                        Icons.star,
+                        size: 12,
+                        color: AppTheme.accentGold,
+                      ),
+                      const SizedBox(width: 4),
                       Text(
-                        novel['isVip'] ? 'VIP' : 'Gratis',
-                        style: TextStyle(
-                          fontSize: 9,
-                          fontWeight: FontWeight.bold,
-                          color: novel['isVip'] ? Colors.black : AppTheme.background,
+                        '${novel['rating']} (${novel['votes']})',
+                        style: const TextStyle(
+                          fontSize: 10,
+                          color: AppTheme.textSecondary,
+                        ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        novel['chapters'],
+                        style: const TextStyle(
+                          fontSize: 10,
+                          color: AppTheme.textSecondary,
                         ),
                       ),
                     ],
                   ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showNovelDetail(Map<String, dynamic> novel) {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppTheme.cardColor,
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                novel['title'],
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
-              Positioned(
-                top: 8,
-                right: 8,
-                child: Icon(Icons.bookmark_border, size: 20, color: Colors.white.withValues(alpha: 0.8)),
+              const SizedBox(height: 8),
+              Text(
+                '${novel['author']} • ${novel['genre']}',
+                style: const TextStyle(color: AppTheme.textSecondary),
+              ),
+              const SizedBox(height: 16),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                    _showMessage('Bab pertama ${novel['title']} siap dibaca');
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppTheme.primary,
+                    foregroundColor: AppTheme.background,
+                  ),
+                  child: const Text('Mulai Membaca'),
+                ),
               ),
             ],
           ),
-          // Detail Buku
-          Padding(
-            padding: const EdgeInsets.all(10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  novel['genre'],
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.bold,
-                    color: novel['isVip'] ? AppTheme.accentGold : AppTheme.primary,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  novel['title'],
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.white, height: 1.2),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  novel['author'],
-                  style: const TextStyle(fontSize: 10, color: AppTheme.textSecondary),
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    const Icon(Icons.star, size: 12, color: AppTheme.accentGold),
-                    const SizedBox(width: 4),
-                    Text('${novel['rating']} (${novel['votes']})', style: const TextStyle(fontSize: 10, color: AppTheme.textSecondary)),
-                    const Spacer(),
-                    Text(novel['chapters'], style: const TextStyle(fontSize: 10, color: AppTheme.textSecondary)),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -459,7 +752,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
       decoration: BoxDecoration(
         color: AppTheme.cardColor.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppTheme.textSecondary.withValues(alpha: 0.1)),
+        border: Border.all(
+          color: AppTheme.textSecondary.withValues(alpha: 0.1),
+        ),
       ),
       child: Row(
         children: [
@@ -469,7 +764,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
               color: AppTheme.accentGold.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.auto_stories, color: AppTheme.accentGold, size: 24),
+            child: const Icon(
+              Icons.auto_stories,
+              color: AppTheme.accentGold,
+              size: 24,
+            ),
           ),
           const SizedBox(width: 16),
           const Expanded(
@@ -478,7 +777,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
               children: [
                 Text(
                   'Belum Menemukan Kisahmu?',
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white),
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
                 ),
                 SizedBox(height: 4),
                 Text(

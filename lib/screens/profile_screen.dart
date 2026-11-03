@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
+
 import '../theme/app_theme.dart';
 import '../services/auth_service.dart';
 import 'login_screen.dart';
@@ -13,7 +15,8 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   final _authService = AuthService();
-  final User? user = FirebaseAuth.instance.currentUser;
+  User? get user =>
+      Firebase.apps.isEmpty ? null : FirebaseAuth.instance.currentUser;
 
   Future<void> _handleLogout() async {
     showDialog(
@@ -29,7 +32,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal', style: TextStyle(color: AppTheme.textSecondary)),
+            child: const Text(
+              'Batal',
+              style: TextStyle(color: AppTheme.textSecondary),
+            ),
           ),
           TextButton(
             onPressed: () async {
@@ -41,7 +47,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 MaterialPageRoute(builder: (_) => const LoginScreen()),
               );
             },
-            child: const Text('Keluar', style: TextStyle(color: Colors.redAccent)),
+            child: const Text(
+              'Keluar',
+              style: TextStyle(color: Colors.redAccent),
+            ),
           ),
         ],
       ),
@@ -84,7 +93,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
         CircleAvatar(
           radius: 50,
           backgroundColor: AppTheme.primary.withValues(alpha: 0.2),
-          backgroundImage: user?.photoURL != null ? NetworkImage(user!.photoURL!) : null,
+          backgroundImage: user?.photoURL != null
+              ? NetworkImage(user!.photoURL!)
+              : null,
           child: user?.photoURL == null
               ? const Icon(Icons.person, size: 50, color: AppTheme.primary)
               : null,
@@ -101,10 +112,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         const SizedBox(height: 4),
         Text(
           user?.email ?? 'email@domain.com',
-          style: const TextStyle(
-            fontSize: 14,
-            color: AppTheme.textSecondary,
-          ),
+          style: const TextStyle(fontSize: 14, color: AppTheme.textSecondary),
         ),
         const SizedBox(height: 16),
         Container(
@@ -112,7 +120,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
           decoration: BoxDecoration(
             color: AppTheme.accentGold.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.3)),
+            border: Border.all(
+              color: AppTheme.accentGold.withValues(alpha: 0.3),
+            ),
           ),
           child: const Row(
             mainAxisSize: MainAxisSize.min,
@@ -141,32 +151,83 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       child: Column(
         children: [
-          _buildMenuItem(Icons.book_rounded, 'Rak Buku Saya', 'Lihat koleksi bukumu', () {}),
+          _buildMenuItem(
+            Icons.book_rounded,
+            'Rak Buku Saya',
+            'Lihat koleksi bukumu',
+            () => _showInfo(
+              'Rak Buku',
+              'Buka tab Rak Buku untuk melihat koleksi dan riwayat bacamu.',
+            ),
+          ),
           _buildDivider(),
-          _buildMenuItem(Icons.history_rounded, 'Riwayat Pembelian', 'Cek transaksi koin kamu', () {}),
+          _buildMenuItem(
+            Icons.history_rounded,
+            'Riwayat Pembelian',
+            'Cek transaksi koin kamu',
+            () => _showInfo('Riwayat Pembelian', 'Belum ada transaksi koin.'),
+          ),
           _buildDivider(),
-          _buildMenuItem(Icons.settings_rounded, 'Pengaturan Akun', 'Ubah kata sandi & profil', () {}),
+          _buildMenuItem(
+            Icons.settings_rounded,
+            'Pengaturan Akun',
+            'Ubah kata sandi & profil',
+            () => _showInfo(
+              'Pengaturan Akun',
+              'Pengaturan profil akan segera tersedia.',
+            ),
+          ),
           _buildDivider(),
-          _buildMenuItem(Icons.help_outline_rounded, 'Pusat Bantuan', 'FAQ dan kontak admin', () {}),
+          _buildMenuItem(
+            Icons.help_outline_rounded,
+            'Pusat Bantuan',
+            'FAQ dan kontak admin',
+            () => _showInfo(
+              'Pusat Bantuan',
+              'FAQ: Top up membutuhkan metode pembayaran aktif. Hubungi dukungan KisahKu untuk bantuan akun.',
+            ),
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildMenuItem(IconData icon, String title, String subtitle, VoidCallback onTap) {
-    return ListTile(
-      onTap: onTap,
-      leading: Container(
-        padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          color: AppTheme.primary.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(8),
+  Widget _buildMenuItem(
+    IconData icon,
+    String title,
+    String subtitle,
+    VoidCallback onTap,
+  ) {
+    return Material(
+      color: Colors.transparent,
+      child: ListTile(
+        onTap: onTap,
+        leading: Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: AppTheme.primary.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Icon(icon, color: AppTheme.primary, size: 20),
         ),
-        child: Icon(icon, color: AppTheme.primary, size: 20),
+        title: Text(
+          title,
+          style: const TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.w600,
+            fontSize: 14,
+          ),
+        ),
+        subtitle: Text(
+          subtitle,
+          style: const TextStyle(color: AppTheme.textSecondary, fontSize: 12),
+        ),
+        trailing: const Icon(
+          Icons.chevron_right,
+          color: AppTheme.textSecondary,
+          size: 20,
+        ),
       ),
-      title: Text(title, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 14)),
-      subtitle: Text(subtitle, style: const TextStyle(color: AppTheme.textSecondary, fontSize: 12)),
-      trailing: const Icon(Icons.chevron_right, color: AppTheme.textSecondary, size: 20),
     );
   }
 
@@ -194,8 +255,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         style: OutlinedButton.styleFrom(
           side: const BorderSide(color: Colors.redAccent, width: 1),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
+      ),
+    );
+  }
+
+  void _showInfo(String title, String message) {
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: AppTheme.cardColor,
+        title: Text(title, style: const TextStyle(color: Colors.white)),
+        content: Text(
+          message,
+          style: const TextStyle(color: AppTheme.textSecondary),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Tutup'),
+          ),
+        ],
       ),
     );
   }

@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+
 import '../theme/app_theme.dart';
 import '../widgets/custom_text_field.dart';
 import '../widgets/google_sign_in_button.dart';
 import '../widgets/benefit_card.dart';
 import '../services/auth_service.dart';
-import 'dashboard_screen.dart'; 
 import 'register_screen.dart';
+import '../main.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -44,7 +45,7 @@ class _LoginScreenState extends State<LoginScreen> {
       );
 
       // 👈 Simpan sesi jika "Ingat Saya" dicentang
-        if (_rememberMe) {
+      if (_rememberMe) {
         await _authService.saveSession();
         debugPrint('SESI DISIMPAN: Ingat Saya Dicentang');
       } else {
@@ -94,7 +95,7 @@ class _LoginScreenState extends State<LoginScreen> {
   void _navigateToDashboard() {
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (_) => const DashboardScreen()),
+      MaterialPageRoute(builder: (_) => const MainNavigation()),
     );
   }
 
@@ -142,29 +143,31 @@ class _LoginScreenState extends State<LoginScreen> {
           ],
         ),
         actions: [
-                    TextButton(
+          TextButton(
             onPressed: () async {
               final email = resetEmailController.text.trim();
               if (email.isEmpty) return;
 
               try {
                 await _authService.resetPassword(email);
-                
+
                 // 👈 Tambahkan pengecekan mounted untuk ctx (dialog)
-                if (!ctx.mounted) return; 
-                Navigator.pop(ctx); 
-                
+                if (!ctx.mounted) return;
+                Navigator.pop(ctx);
+
                 // 👈 Tambahkan pengecekan mounted untuk context (halaman login)
-                if (!mounted) return; 
+                if (!mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text('Email reset kata sandi telah dikirim! Cek kotak masuk Anda.'),
+                    content: Text(
+                      'Email reset kata sandi telah dikirim! Cek kotak masuk Anda.',
+                    ),
                     backgroundColor: Colors.green,
                   ),
                 );
               } on AuthException catch (e) {
                 // 👈 Tambahkan pengecekan mounted
-                if (!mounted) return; 
+                if (!mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(e.message),
@@ -173,7 +176,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 );
               } catch (e) {
                 // 👈 Tambahkan pengecekan mounted
-                if (!mounted) return; 
+                if (!mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text('Gagal mengirim email reset. Coba lagi.'),
@@ -184,7 +187,10 @@ class _LoginScreenState extends State<LoginScreen> {
             },
             child: const Text(
               'Kirim',
-              style: TextStyle(color: AppTheme.accentGold, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                color: AppTheme.accentGold,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ],
@@ -305,7 +311,24 @@ class _LoginScreenState extends State<LoginScreen> {
         IconButton(
           icon: const Icon(Icons.person_outline_rounded, size: 22),
           color: AppTheme.textSecondary,
-          onPressed: () {},
+          onPressed: () {
+            showDialog(
+              context: context,
+              builder: (dialogContext) => AlertDialog(
+                backgroundColor: AppTheme.cardColor,
+                title: const Text('Profil Pembaca'),
+                content: const Text(
+                  'Masuk menggunakan akun KisahKu untuk membuka dan mengelola profil Anda.',
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(dialogContext),
+                    child: const Text('Mengerti'),
+                  ),
+                ],
+              ),
+            );
+          },
           padding: EdgeInsets.zero,
           constraints: const BoxConstraints(),
         ),
@@ -449,7 +472,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 ],
               ),
               TextButton(
-                onPressed: _showForgotPasswordDialog, // 👈 Panggil Fungsi Lupa Sandi
+                onPressed:
+                    _showForgotPasswordDialog, // 👈 Panggil Fungsi Lupa Sandi
                 style: TextButton.styleFrom(
                   padding: EdgeInsets.zero,
                   minimumSize: Size.zero,

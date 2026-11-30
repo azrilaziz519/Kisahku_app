@@ -1,5 +1,22 @@
 import 'package:flutter/material.dart';
 
+import '../services/reading_library_store.dart';
+import '../theme/app_theme.dart';
+
+class _CoinPackage {
+  const _CoinPackage({
+    required this.label,
+    required this.price,
+    required this.totalCoins,
+    this.bonusLabel,
+  });
+
+  final String label;
+  final String price;
+  final int totalCoins;
+  final String? bonusLabel;
+}
+
 class TopUpScreen extends StatefulWidget {
   const TopUpScreen({super.key});
 
@@ -8,19 +25,55 @@ class TopUpScreen extends StatefulWidget {
 }
 
 class _TopUpScreenState extends State<TopUpScreen> {
-  String _selectedPackage = '';
+  static const List<_CoinPackage> _packages = [
+    _CoinPackage(label: '100 Koin', price: 'Rp 15.000', totalCoins: 100),
+    _CoinPackage(
+      label: '300 Koin',
+      price: 'Rp 40.000',
+      totalCoins: 330,
+      bonusLabel: 'Bonus 30 Koin',
+    ),
+    _CoinPackage(
+      label: '500 Koin',
+      price: 'Rp 65.000',
+      totalCoins: 575,
+      bonusLabel: 'Bonus 75 Koin',
+    ),
+    _CoinPackage(
+      label: '1000 Koin',
+      price: 'Rp 120.000',
+      totalCoins: 1200,
+      bonusLabel: 'Bonus 200 Koin',
+    ),
+  ];
+
+  final ReadingLibraryStore _libraryStore = ReadingLibraryStore.instance;
+  _CoinPackage? _selectedPackage;
   String _selectedPayment = 'E-Wallet (OVO, GoPay, Dana)';
 
   @override
-  Widget build(BuildContext context) {
-    const Color bgColor = Color(0xFF121212);
-    const Color cardColor = Color(0xFF1E1E1E);
-    const Color goldColor = Color(0xFFFFB300);
+  void initState() {
+    super.initState();
+    _libraryStore.addListener(_onStoreChanged);
+    _libraryStore.load().catchError((_) {});
+  }
 
+  void _onStoreChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _libraryStore.removeListener(_onStoreChanged);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: bgColor,
+      backgroundColor: AppTheme.background,
       appBar: AppBar(
-        backgroundColor: bgColor,
+        backgroundColor: AppTheme.background,
         elevation: 0,
         title: const Text(
           'Top Up Koin',
@@ -38,32 +91,35 @@ class _TopUpScreenState extends State<TopUpScreen> {
               width: double.infinity,
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFFB39DDB), Color(0xFF7E57C2)],
+                gradient: LinearGradient(
+                  colors: [
+                    AppTheme.primary.withValues(alpha: 0.9),
+                    const Color(0xFF6B53B8),
+                  ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: const Column(
+              child: Column(
                 children: [
-                  Text(
+                  const Text(
                     'Saldo Koin Kamu',
                     style: TextStyle(color: Colors.white70, fontSize: 14),
                   ),
-                  SizedBox(height: 8),
+                  const SizedBox(height: 8),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.monetization_on,
                         color: Colors.white,
                         size: 32,
                       ),
-                      SizedBox(width: 8),
+                      const SizedBox(width: 8),
                       Text(
-                        '340',
-                        style: TextStyle(
+                        '${_libraryStore.coinBalance}',
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 40,
                           fontWeight: FontWeight.bold,
@@ -86,29 +142,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
             ),
             const SizedBox(height: 16),
 
-            // List Paket
-            _buildTopUpPackage('100 Koin', 'Rp 15.000', goldColor, cardColor),
-            _buildTopUpPackage(
-              '300 Koin',
-              'Rp 40.000',
-              goldColor,
-              cardColor,
-              bonus: 'Bonus 30 Koin',
-            ),
-            _buildTopUpPackage(
-              '500 Koin',
-              'Rp 65.000',
-              goldColor,
-              cardColor,
-              bonus: 'Bonus 75 Koin',
-            ),
-            _buildTopUpPackage(
-              '1000 Koin',
-              'Rp 120.000',
-              goldColor,
-              cardColor,
-              bonus: 'Bonus 200 Koin',
-            ),
+            for (final pkg in _packages) _buildTopUpPackage(pkg),
 
             const SizedBox(height: 32),
             const Text(
@@ -121,45 +155,27 @@ class _TopUpScreenState extends State<TopUpScreen> {
             ),
             const SizedBox(height: 16),
 
-            InkWell(
-              onTap: () => setState(
-                () => _selectedPayment = 'E-Wallet (OVO, GoPay, Dana)',
-              ),
-              child: Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: cardColor,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.grey.shade800),
-                ),
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.account_balance_wallet,
-                      color: Colors.blueAccent,
-                    ),
-                    const SizedBox(width: 16),
-                    const Expanded(
-                      child: Text(
-                        'E-Wallet (OVO, GoPay, Dana)',
-                        style: TextStyle(color: Colors.white),
-                      ),
-                    ),
-                    if (_selectedPayment == 'E-Wallet (OVO, GoPay, Dana)')
-                      const Icon(Icons.check_circle, color: goldColor),
-                  ],
-                ),
-              ),
+            _buildPaymentOption(
+              'E-Wallet (OVO, GoPay, Dana)',
+              Icons.account_balance_wallet,
+              Colors.blueAccent,
             ),
-            const SizedBox(height: 40),
+            const SizedBox(height: 10),
+            _buildPaymentOption(
+              'Transfer Virtual Account',
+              Icons.account_balance,
+              AppTheme.primary,
+            ),
+
+            const SizedBox(height: 32),
             SizedBox(
               width: double.infinity,
               height: 48,
               child: ElevatedButton(
-                onPressed: _selectedPackage.isEmpty ? null : _confirmTopUp,
+                onPressed: _selectedPackage == null ? null : _confirmTopUp,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: goldColor,
-                  foregroundColor: bgColor,
+                  backgroundColor: AppTheme.accentGold,
+                  foregroundColor: AppTheme.background,
                 ),
                 child: const Text('Lanjutkan Pembayaran'),
               ),
@@ -170,24 +186,54 @@ class _TopUpScreenState extends State<TopUpScreen> {
     );
   }
 
-  Widget _buildTopUpPackage(
-    String koin,
-    String harga,
-    Color goldColor,
-    Color cardColor, {
-    String? bonus,
-  }) {
+  Widget _buildPaymentOption(String label, IconData icon, Color iconColor) {
+    final isSelected = _selectedPayment == label;
     return InkWell(
-      onTap: () => setState(() => _selectedPackage = koin),
+      onTap: () => setState(() => _selectedPayment = label),
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppTheme.cardColor,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: isSelected
+                ? AppTheme.accentGold
+                : AppTheme.textSecondary.withValues(alpha: 0.2),
+            width: isSelected ? 1.5 : 1,
+          ),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: iconColor),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Text(label, style: const TextStyle(color: Colors.white)),
+            ),
+            if (isSelected)
+              const Icon(Icons.check_circle, color: AppTheme.accentGold),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTopUpPackage(_CoinPackage pkg) {
+    final isSelected = _selectedPackage?.label == pkg.label;
+    return InkWell(
+      onTap: () => setState(() => _selectedPackage = pkg),
+      borderRadius: BorderRadius.circular(16),
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
         decoration: BoxDecoration(
-          color: cardColor,
+          color: AppTheme.cardColor,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: bonus != null ? goldColor : Colors.grey.shade800,
-            width: bonus != null ? 2 : 1,
+            color: isSelected
+                ? AppTheme.accentGold
+                : AppTheme.textSecondary.withValues(alpha: 0.2),
+            width: isSelected ? 2 : 1,
           ),
         ),
         child: Row(
@@ -195,24 +241,28 @@ class _TopUpScreenState extends State<TopUpScreen> {
           children: [
             Row(
               children: [
-                Icon(Icons.monetization_on, color: goldColor, size: 28),
+                Icon(
+                  isSelected ? Icons.check_circle : Icons.monetization_on,
+                  color: AppTheme.accentGold,
+                  size: 28,
+                ),
                 const SizedBox(width: 12),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      koin,
+                      pkg.label,
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    if (bonus != null)
+                    if (pkg.bonusLabel != null)
                       Text(
-                        bonus,
-                        style: TextStyle(
-                          color: goldColor,
+                        pkg.bonusLabel!,
+                        style: const TextStyle(
+                          color: AppTheme.accentGold,
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
                         ),
@@ -222,7 +272,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
               ],
             ),
             Text(
-              harga,
+              pkg.price,
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 16,
@@ -236,33 +286,43 @@ class _TopUpScreenState extends State<TopUpScreen> {
   }
 
   void _confirmTopUp() {
+    final pkg = _selectedPackage;
+    if (pkg == null) return;
+
     showDialog<void>(
       context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1E1E1E),
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: AppTheme.cardColor,
         title: const Text(
-          'Konfirmasi Top Up',
+          'Konfirmasi Top Up (Demo)',
           style: TextStyle(color: Colors.white),
         ),
         content: Text(
-          '$_selectedPackage melalui $_selectedPayment?',
+          'Tambahkan ${pkg.totalCoins} koin (${pkg.label}) melalui $_selectedPayment?',
           style: const TextStyle(color: Colors.white70),
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.pop(dialogContext),
             child: const Text('Batal'),
           ),
           TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              ScaffoldMessenger.of(this.context).showSnackBar(
-                const SnackBar(
-                  content: Text('Pembayaran demo berhasil diproses'),
+            onPressed: () async {
+              Navigator.pop(dialogContext);
+              await _libraryStore.addCoins(pkg.totalCoins);
+              if (!mounted) return;
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    'Demo top up berhasil: +${pkg.totalCoins} koin ditambahkan.',
+                  ),
                 ),
               );
             },
-            child: const Text('Bayar'),
+            child: const Text(
+              'Bayar',
+              style: TextStyle(color: AppTheme.accentGold),
+            ),
           ),
         ],
       ),

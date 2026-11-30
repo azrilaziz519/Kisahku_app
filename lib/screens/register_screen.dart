@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
+import 'login_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -77,6 +78,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         email: _emailController.text.trim(),
         password: _passwordController.text,
       );
+      await _authService.signOut();
 
       if (!mounted) return;
 
@@ -147,7 +149,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
               if (Navigator.canPop(context)) {
                 Navigator.pop(context);
               } else {
-                Navigator.pushReplacementNamed(context, '/login');
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute<void>(builder: (_) => const LoginScreen()),
+                );
               }
             },
           ),
@@ -567,11 +572,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 height: 60,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(6),
-                  image: const DecorationImage(
-                    image: NetworkImage(
-                      'https://picsum.photos/seed/book/100/150',
-                    ),
+                  color: AppTheme.inputColor,
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: Image.asset(
+                    'assets/novel_covers/alkimia_jiwa_abadi.jpg',
+                    width: 40,
+                    height: 60,
+                    cacheWidth: 120,
                     fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => const Icon(
+                      Icons.auto_stories_rounded,
+                      color: AppTheme.primary,
+                      size: 20,
+                    ),
                   ),
                 ),
               ),

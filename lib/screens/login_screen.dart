@@ -58,7 +58,9 @@ class _LoginScreenState extends State<LoginScreen> {
     } on AuthException catch (e) {
       if (!mounted) return;
       _showErrorDialog(e.message);
-    } catch (e) {
+    } catch (e, stackTrace) {
+      debugPrint('Unexpected email login error: $e');
+      debugPrintStack(stackTrace: stackTrace);
       if (!mounted) return;
       _showErrorDialog('Terjadi kesalahan tidak terduga. Silakan coba lagi.');
     } finally {
@@ -82,7 +84,9 @@ class _LoginScreenState extends State<LoginScreen> {
     } on AuthException catch (e) {
       if (!mounted) return;
       _showErrorDialog(e.message);
-    } catch (e) {
+    } catch (e, stackTrace) {
+      debugPrint('Unexpected Google login error: $e');
+      debugPrintStack(stackTrace: stackTrace);
       if (!mounted) return;
       _showErrorDialog(
         'Login Google gagal. Pastikan Firebase Authentication sudah dikonfigurasi.',
@@ -272,16 +276,20 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _buildHeader() {
+    final canPop = Navigator.canPop(context);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, size: 20),
-          color: AppTheme.textPrimary,
-          onPressed: () => Navigator.pop(context),
-          padding: EdgeInsets.zero,
-          constraints: const BoxConstraints(),
-        ),
+        if (canPop)
+          IconButton(
+            icon: const Icon(Icons.arrow_back_ios_new, size: 20),
+            color: AppTheme.textPrimary,
+            onPressed: () => Navigator.pop(context),
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(),
+          )
+        else
+          const SizedBox(width: 22),
         Row(
           children: [
             Container(

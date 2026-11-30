@@ -1,22 +1,28 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
 
+import '../data/novel_catalog.dart';
+import '../services/reading_library_store.dart';
 import '../theme/app_theme.dart';
+import '../widgets/coin_badge.dart';
+import '../widgets/novel_cover_image.dart';
+import '../widgets/user_avatar.dart';
+import 'reader_screen.dart';
 
 class LibraryScreen extends StatefulWidget {
-  const LibraryScreen({super.key});
+  const LibraryScreen({super.key, this.onTopUpTap, this.onProfileTap});
+
+  final VoidCallback? onTopUpTap;
+  final VoidCallback? onProfileTap;
 
   @override
   State<LibraryScreen> createState() => _LibraryScreenState();
 }
 
 class _LibrarySearchDelegate extends SearchDelegate<void> {
-  final List<String> _books = const [
-    'Pangeran Kegelapan',
-    'Ikatan Takdir Sang...',
-    'Rahasia Labirin...',
-  ];
+  _LibrarySearchDelegate(this._books, this._onSelectBook);
+
+  final List<String> _books;
+  final ValueChanged<String> _onSelectBook;
 
   @override
   ThemeData appBarTheme(BuildContext context) => Theme.of(context).copyWith(
@@ -46,13 +52,32 @@ class _LibrarySearchDelegate extends SearchDelegate<void> {
     final results = _books
         .where((book) => book.toLowerCase().contains(query.toLowerCase()))
         .toList();
+    if (results.isEmpty) {
+      return Container(
+        color: AppTheme.background,
+        alignment: Alignment.center,
+        child: const Text(
+          'Novel tidak ditemukan di Rak Buku.',
+          style: TextStyle(color: AppTheme.textSecondary),
+        ),
+      );
+    }
     return Container(
       color: AppTheme.background,
       child: ListView(
         children: results
             .map(
               (book) => ListTile(
+                leading: const Icon(Icons.book, color: AppTheme.primary),
                 title: Text(book, style: const TextStyle(color: Colors.white)),
+                trailing: const Icon(
+                  Icons.play_arrow,
+                  color: AppTheme.accentGold,
+                ),
+                onTap: () {
+                  close(context, null);
+                  _onSelectBook(book);
+                },
               ),
             )
             .toList(),
@@ -62,9 +87,91 @@ class _LibrarySearchDelegate extends SearchDelegate<void> {
 }
 
 class _LibraryScreenState extends State<LibraryScreen> {
-  User? get user =>
-      Firebase.apps.isEmpty ? null : FirebaseAuth.instance.currentUser;
+  final ReadingLibraryStore _libraryStore = ReadingLibraryStore.instance;
   int _selectedTab = 0;
+  String _sortMode = 'terbaru';
+
+  @override
+  void initState() {
+    super.initState();
+    _libraryStore.addListener(_handleLibraryChange);
+    _loadLibrary();
+  }
+
+  Future<void> _loadLibrary() async {
+    try {
+      await _libraryStore.load();
+    } catch (error, stackTrace) {
+      debugPrint('Failed to load reading library: $error');
+      debugPrintStack(stackTrace: stackTrace);
+    }
+  }
+
+  void _handleLibraryChange() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _libraryStore.removeListener(_handleLibraryChange);
+    super.dispose();
+  }
+
+  Future<void> _showSortOptions() async {
+    final selected = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: AppTheme.cardColor,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Padding(
+              padding: EdgeInsets.fromLTRB(20, 20, 20, 8),
+              child: Text(
+                'Urutkan Daftar',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            ListTile(
+              title: const Text('Terbaru', style: TextStyle(color: Colors.white)),
+              trailing: _sortMode == 'terbaru'
+                  ? const Icon(Icons.check, color: AppTheme.accentGold)
+                  : null,
+              onTap: () => Navigator.pop(context, 'terbaru'),
+            ),
+            ListTile(
+              title: const Text(
+                'Judul (A-Z)',
+                style: TextStyle(color: Colors.white),
+              ),
+              trailing: _sortMode == 'judul'
+                  ? const Icon(Icons.check, color: AppTheme.accentGold)
+                  : null,
+              onTap: () => Navigator.pop(context, 'judul'),
+            ),
+            ListTile(
+              title: const Text(
+                'Progres Tertinggi',
+                style: TextStyle(color: Colors.white),
+              ),
+              trailing: _sortMode == 'progres'
+                  ? const Icon(Icons.check, color: AppTheme.accentGold)
+                  : null,
+              onTap: () => Navigator.pop(context, 'progres'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (selected != null && mounted) {
+      setState(() => _sortMode = selected);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -132,50 +239,19 @@ class _LibraryScreenState extends State<LibraryScreen> {
             icon: const Icon(Icons.search, color: Colors.white, size: 20),
             onPressed: () => showSearch<void>(
               context: context,
-              delegate: _LibrarySearchDelegate(),
+              delegate: _LibrarySearchDelegate(
+                _libraryStore.bookmarkedNovels
+                    .map((novel) => novel.title)
+                    .toList(),
+                _openSavedNovel,
+              ),
             ),
             constraints: const BoxConstraints(),
             padding: const EdgeInsets.symmetric(horizontal: 8),
           ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: AppTheme.cardColor,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: AppTheme.accentGold.withValues(alpha: 0.5),
-              ),
-            ),
-            child: const Row(
-              children: [
-                Icon(
-                  Icons.monetization_on,
-                  size: 14,
-                  color: AppTheme.accentGold,
-                ),
-                SizedBox(width: 4),
-                Text(
-                  '340',
-                  style: TextStyle(
-                    fontSize: 10,
-                    color: AppTheme.accentGold,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
-            ),
-          ),
+          CoinBadge(compact: true, onTap: widget.onTopUpTap),
           const SizedBox(width: 8),
-          CircleAvatar(
-            radius: 16,
-            backgroundColor: AppTheme.primary.withValues(alpha: 0.2),
-            backgroundImage: user?.photoURL != null
-                ? NetworkImage(user!.photoURL!)
-                : null,
-            child: user?.photoURL == null
-                ? const Icon(Icons.person, size: 16, color: AppTheme.primary)
-                : null,
-          ),
+          UserAvatar(radius: 16, onTap: widget.onProfileTap),
         ],
       ),
     );
@@ -250,6 +326,20 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   // 3. TARGET MEMBACA
   Widget _buildReadingTarget() {
+    final novelsRead = _libraryStore.readingProgress.length;
+    final totalChapters = _libraryStore.readingProgress.values.fold<int>(
+      0,
+      (sum, chapter) => sum + chapter,
+    );
+    final activeDots = novelsRead.clamp(0, 5);
+    final badgeLabel = novelsRead >= 5
+        ? 'Luar Biasa!'
+        : novelsRead >= 2
+        ? 'Hebat!'
+        : novelsRead == 1
+        ? 'Mulai!'
+        : 'Ayo Baca';
+
     return Container(
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(16),
@@ -277,7 +367,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Target Membaca',
+                  'Aktivitas Membaca',
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
@@ -286,7 +376,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '4 dari 5 hari aktif minggu ini',
+                  novelsRead == 0
+                      ? 'Belum ada novel yang dibaca'
+                      : '$novelsRead novel dibaca • $totalChapters bab terbuka',
                   style: TextStyle(
                     fontSize: 12,
                     color: AppTheme.textSecondary.withValues(alpha: 0.8),
@@ -304,9 +396,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   color: AppTheme.accentGold.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Text(
-                  'Hebat!',
-                  style: TextStyle(
+                child: Text(
+                  badgeLabel,
+                  style: const TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
                     color: AppTheme.accentGold,
@@ -316,11 +408,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  _buildDot(true),
-                  _buildDot(true),
-                  _buildDot(true),
-                  _buildDot(true),
-                  _buildDot(false),
+                  for (var i = 0; i < 5; i++) _buildDot(i < activeDots),
                 ],
               ),
             ],
@@ -344,6 +432,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   // 4. LIST HEADER
   Widget _buildListHeader() {
+    final title = switch (_selectedTab) {
+      0 => '${_libraryStore.bookmarkedNovels.length} Novel Tersimpan',
+      1 => '${_libraryStore.readingProgress.length} Riwayat Baca',
+      _ => 'Mode offline belum tersedia',
+    };
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
@@ -354,10 +447,10 @@ class _LibraryScreenState extends State<LibraryScreen> {
             color: AppTheme.accentGold,
           ),
           const SizedBox(width: 4),
-          const Expanded(
+          Expanded(
             child: Text(
-              '14 Novel • 3 Baru',
-              style: TextStyle(
+              title,
+              style: const TextStyle(
                 fontSize: 13,
                 color: Colors.white,
                 fontWeight: FontWeight.w500,
@@ -365,21 +458,28 @@ class _LibraryScreenState extends State<LibraryScreen> {
               overflow: TextOverflow.ellipsis,
             ),
           ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(
-              color: AppTheme.cardColor,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: const Row(
-              children: [
-                Icon(Icons.sort, size: 14, color: AppTheme.textSecondary),
-                SizedBox(width: 4),
-                Text(
-                  'Atur',
-                  style: TextStyle(fontSize: 11, color: AppTheme.textSecondary),
-                ),
-              ],
+          InkWell(
+            onTap: _showSortOptions,
+            borderRadius: BorderRadius.circular(8),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(
+                color: AppTheme.cardColor,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: const Row(
+                children: [
+                  Icon(Icons.sort, size: 14, color: AppTheme.textSecondary),
+                  SizedBox(width: 4),
+                  Text(
+                    'Atur',
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: AppTheme.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ],
@@ -389,298 +489,314 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   // 5. DAFTAR BUKU
   Widget _buildBookList() {
+    if (_selectedTab == 2) {
+      return _buildEmptyLibraryState(
+        Icons.cloud_off,
+        'Fitur offline belum tersedia',
+        'Novel offline belum dapat diunduh pada versi ini.',
+      );
+    }
+
+    if (_selectedTab == 1) {
+      final progress = _libraryStore.readingProgress.entries.toList();
+      if (_sortMode == 'judul') {
+        progress.sort((a, b) => a.key.compareTo(b.key));
+      } else if (_sortMode == 'progres') {
+        progress.sort((a, b) => b.value.compareTo(a.value));
+      } else {
+        final recent = _libraryStore.recentTitles;
+        progress.sort((a, b) {
+          final indexA = recent.indexOf(a.key);
+          final indexB = recent.indexOf(b.key);
+          if (indexA == -1 && indexB == -1) return a.key.compareTo(b.key);
+          if (indexA == -1) return 1;
+          if (indexB == -1) return -1;
+          return indexA.compareTo(indexB);
+        });
+      }
+
+      if (progress.isEmpty) {
+        return _buildEmptyLibraryState(
+          Icons.history,
+          'Belum ada riwayat membaca',
+          'Novel yang mulai dibaca akan muncul di sini.',
+        );
+      }
+      return Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: progress
+              .map((entry) => _buildProgressCard(entry.key, entry.value))
+              .toList(),
+        ),
+      );
+    }
+
+    final novels = List<SavedNovel>.from(_libraryStore.bookmarkedNovels);
+    if (_sortMode == 'judul') {
+      novels.sort((a, b) => a.title.compareTo(b.title));
+    } else if (_sortMode == 'progres') {
+      novels.sort(
+        (a, b) => (_libraryStore.lastReadChapter(b.title) ?? 0).compareTo(
+          _libraryStore.lastReadChapter(a.title) ?? 0,
+        ),
+      );
+    } else {
+      final reversed = novels.reversed.toList();
+      novels
+        ..clear()
+        ..addAll(reversed);
+    }
+
+    if (novels.isEmpty) {
+      return _buildEmptyLibraryState(
+        Icons.bookmark_border,
+        'Rak Buku masih kosong',
+        'Simpan novel dari halaman Jelajahi untuk membacanya nanti.',
+      );
+    }
+
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
-          _buildBookCard1(),
-          const SizedBox(height: 16),
-          _buildBookCard2(),
-          const SizedBox(height: 16),
-          _buildBookCard3(),
+          for (var index = 0; index < novels.length; index++) ...[
+            if (index > 0) const SizedBox(height: 16),
+            _buildSavedNovelCard(novels[index]),
+          ],
         ],
       ),
     );
   }
 
-  Widget _buildBookCard1() {
+  Widget _buildSavedNovelCard(SavedNovel novel) {
+    final chapter = _libraryStore.lastReadChapter(novel.title);
+    final cover = NovelCoverImage(
+      imageUrl: novel.image,
+      fallbackTitle: novel.title,
+      width: 70,
+      height: 100,
+    );
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppTheme.cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppTheme.accentGold.withValues(alpha: 0.3),
-          width: 1,
+        border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.3)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(borderRadius: BorderRadius.circular(8), child: cover),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  novel.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  'Oleh ${novel.author}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: AppTheme.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  chapter == null
+                      ? novel.genre
+                      : 'Terakhir dibaca: Bab $chapter',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: AppTheme.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                SizedBox(
+                  height: 36,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => _openSavedNovel(novel.title),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: AppTheme.accentGold,
+                            side: BorderSide(
+                              color: AppTheme.accentGold.withValues(alpha: 0.5),
+                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                          ),
+                          child: const Text(
+                            'Baca',
+                            style: TextStyle(fontSize: 11),
+                          ),
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: 'Hapus dari Rak',
+                        onPressed: () => _removeBookmark(novel),
+                        constraints: const BoxConstraints.tightFor(
+                          width: 36,
+                          height: 36,
+                        ),
+                        padding: EdgeInsets.zero,
+                        icon: const Icon(
+                          Icons.bookmark_remove_outlined,
+                          color: AppTheme.textSecondary,
+                          size: 20,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildProgressCard(String title, int chapter) {
+    final novel = NovelCatalog.findByTitle(title);
+    final imageUrl = novel?['image'] as String? ?? '';
+
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppTheme.cardColor,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(6),
+            child: NovelCoverImage(
+              imageUrl: imageUrl,
+              fallbackTitle: title,
+              width: 44,
+              height: 62,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Terakhir dibaca: Bab $chapter',
+                  style: const TextStyle(
+                    color: AppTheme.textSecondary,
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (novel != null)
+            IconButton(
+              tooltip: 'Lanjutkan membaca',
+              onPressed: () => _openSavedNovel(title),
+              icon: const Icon(Icons.play_arrow, color: AppTheme.accentGold),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEmptyLibraryState(
+    IconData icon,
+    String title,
+    String description,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 36),
+      child: Center(
+        child: Column(
+          children: [
+            Icon(icon, size: 40, color: AppTheme.textSecondary),
+            const SizedBox(height: 12),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              description,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: AppTheme.textSecondary,
+                fontSize: 12,
+              ),
+            ),
+          ],
         ),
       ),
-      child: Column(
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 70,
-                height: 100,
-                decoration: BoxDecoration(
-                  color: AppTheme.inputColor,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: const Icon(Icons.book, color: AppTheme.textSecondary),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Pangeran Kegelapan',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 2),
-                    const Text(
-                      'Oleh Arya Sena',
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: AppTheme.textSecondary,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        Text(
-                          'Bab 42 / 120',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: AppTheme.textSecondary.withValues(
-                              alpha: 0.7,
-                            ),
-                          ),
-                        ),
-                        const Spacer(),
-                        const Text(
-                          '68%',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: AppTheme.accentGold,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: 0.68,
-                        backgroundColor: AppTheme.inputColor,
-                        color: AppTheme.primary,
-                        minHeight: 6,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            height: 36,
-            child: ElevatedButton(
-              onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Membuka bab baru Pangeran Kegelapan'),
-                ),
-              ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppTheme.accentGold,
-                foregroundColor: AppTheme.background,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
-              child: const Text(
-                'Baca Bab Baru',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 
-  Widget _buildBookCard2() {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: AppTheme.cardColor,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 70,
-            height: 100,
-            decoration: BoxDecoration(
-              color: AppTheme.inputColor,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: const Icon(Icons.book, color: AppTheme.textSecondary),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Ikatan Takdir Sang...',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 2),
-                const Text(
-                  'Oleh Dian Wardhani',
-                  style: TextStyle(fontSize: 11, color: AppTheme.textSecondary),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Text(
-                      'Bab 15 / 80',
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: AppTheme.textSecondary.withValues(alpha: 0.7),
-                      ),
-                    ),
-                    const Spacer(),
-                    const Text(
-                      '20%',
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: AppTheme.primary,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(
-                    value: 0.20,
-                    backgroundColor: AppTheme.inputColor,
-                    color: AppTheme.primary,
-                    minHeight: 6,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
+  Future<void> _removeBookmark(SavedNovel novel) async {
+    try {
+      await _libraryStore.toggleBookmark(novel);
+    } catch (error, stackTrace) {
+      debugPrint('Failed to remove saved novel: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Novel gagal dihapus dari Rak Buku.')),
+      );
+    }
   }
 
-  Widget _buildBookCard3() {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: AppTheme.cardColor,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 70,
-            height: 100,
-            decoration: BoxDecoration(
-              color: AppTheme.inputColor,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: const Icon(Icons.book, color: AppTheme.textSecondary),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Rahasia Labirin...',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 2),
-                const Text(
-                  'Oleh R. Pratama',
-                  style: TextStyle(fontSize: 11, color: AppTheme.textSecondary),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.star,
-                      size: 12,
-                      color: AppTheme.accentGold,
-                    ),
-                    const Icon(
-                      Icons.star,
-                      size: 12,
-                      color: AppTheme.accentGold,
-                    ),
-                    const Icon(
-                      Icons.star,
-                      size: 12,
-                      color: AppTheme.accentGold,
-                    ),
-                    const Icon(
-                      Icons.star,
-                      size: 12,
-                      color: AppTheme.accentGold,
-                    ),
-                    const Icon(
-                      Icons.star,
-                      size: 12,
-                      color: AppTheme.accentGold,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                const Text(
-                  'Selesai pada 12 Okt 2024',
-                  style: TextStyle(fontSize: 10, color: AppTheme.textSecondary),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
-          ),
-        ],
+  void _openSavedNovel(String title) {
+    final novel = NovelCatalog.findByTitle(title);
+    if (novel == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Konten novel ini tidak tersedia.')),
+      );
+      return;
+    }
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => ReaderScreen(
+          title: title,
+          content: novel['content'] as String,
+          chapters: NovelCatalog.chaptersFor(novel),
+          resumeProgress: true,
+          useAlkimiaChapters: title == ReaderScreen.alkimiaNovelTitle,
+          isVip: novel['isVip'] as bool?,
+        ),
       ),
     );
   }

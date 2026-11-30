@@ -1,32 +1,21 @@
-import 'package:flutter/material.dart';
-import 'package:firebase_core/firebase_core.dart';
+import 'dart:async';
 
-import 'firebase_options.dart';
+import 'package:flutter/material.dart';
 
 // --- IMPORT HALAMAN-HALAMAN KITA ---
+import 'screens/dashboard_screen.dart';
 import 'screens/explore_screen.dart';
 import 'screens/library_screen.dart';
-import 'screens/topup_screen.dart';
 import 'screens/profile_screen.dart';
-import 'screens/dashboard_screen.dart';
+import 'screens/splash_screen.dart';
+import 'screens/topup_screen.dart';
+import 'services/auth_service.dart';
 import 'theme/app_theme.dart';
 
-void main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const KisahKuApp());
-  _initializeFirebase();
-}
-
-Future<void> _initializeFirebase() async {
-  try {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    ).timeout(const Duration(seconds: 12));
-  } on Exception {
-    // The app can start and be used without Firebase while configuration,
-    // network, or Google Play Services is unavailable.
-    return;
-  }
+  unawaited(AuthService.initializeFirebase());
 }
 
 class KisahKuApp extends StatelessWidget {
@@ -37,8 +26,8 @@ class KisahKuApp extends StatelessWidget {
     return MaterialApp(
       title: 'KisahKu',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkTheme, // Menggunakan tema dari folder theme temanmu
-      home: const MainNavigation(),
+      theme: AppTheme.darkTheme,
+      home: const SplashScreen(),
     );
   }
 }
@@ -55,50 +44,93 @@ class MainNavigation extends StatefulWidget {
 
 class _MainNavigationState extends State<MainNavigation> {
   int _currentIndex = 0;
+  final Set<int> _visitedTabs = {0};
+  final GlobalKey<ExploreScreenState> _exploreKey =
+      GlobalKey<ExploreScreenState>();
 
-  // Daftar halaman yang akan ditampilkan
-  final List<Widget> _screens = [
-    const ExploreScreen(), // 1: Jelajahi
-    const LibraryScreen(), // 2: Rak Buku
-    const TopUpScreen(), // 3: Top Up
-    const ProfileScreen(), // 4: Profil
-  ];
+  void _selectTab(int index) {
+    if (index == 1 && _visitedTabs.contains(1)) {
+      _exploreKey.currentState?.resetToInitial();
+    }
+    setState(() {
+      _visitedTabs.add(index);
+      _currentIndex = index;
+    });
+  }
 
-  Widget _buildDashboard() {
-    return DashboardScreen(
-      onProfileTap: () => setState(() => _currentIndex = 4),
-    );
+  Widget _buildTab(int index) {
+    if (!_visitedTabs.contains(index)) {
+      return const SizedBox.shrink();
+    }
+    return switch (index) {
+      0 => DashboardScreen(
+        onProfileTap: () => _selectTab(4),
+        onExploreTap: () => _selectTab(1),
+        onTopUpTap: () => _selectTab(3),
+      ),
+      1 => ExploreScreen(
+        key: _exploreKey,
+        onTopUpTap: () => _selectTab(3),
+        onProfileTap: () => _selectTab(4),
+      ),
+      2 => LibraryScreen(
+        onTopUpTap: () => _selectTab(3),
+        onProfileTap: () => _selectTab(4),
+      ),
+      3 => const TopUpScreen(),
+      4 => ProfileScreen(onLibraryTap: () => _selectTab(2)),
+      _ => const SizedBox.shrink(),
+    };
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFF121212), // Background gelap
-      body: IndexedStack(
-        index: _currentIndex == 0 ? 0 : _currentIndex,
-        children: [_buildDashboard(), ..._screens],
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: const Color(0xFF1E1E1E),
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: const Color(0xFFFFB300), // Warna Emas
-        unselectedItemColor: Colors.grey,
-        currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index; // Ganti halaman saat tab diklik
-          });
-        },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Beranda'),
-          BottomNavigationBarItem(icon: Icon(Icons.explore), label: 'Jelajahi'),
-          BottomNavigationBarItem(icon: Icon(Icons.book), label: 'Rak Buku'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.monetization_on),
-            label: 'Top Up',
+    return PopScope<Object?>(
+      canPop: _currentIndex != 1,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop && _currentIndex == 1) {
+          _exploreKey.currentState?.resetToInitial();
+        }
+      },
+      child: Scaffold(
+        backgroundColor: AppTheme.background,
+        body: IndexedStack(
+          index: _currentIndex,
+          children: List<Widget>.generate(5, _buildTab),
+        ),
+        bottomNavigationBar: Theme(
+          data: Theme.of(context).copyWith(
+            splashFactory: InkRipple.splashFactory,
+            highlightColor: Colors.transparent,
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profil'),
-        ],
+          child: BottomNavigationBar(
+            backgroundColor: AppTheme.cardColor,
+            type: BottomNavigationBarType.fixed,
+            selectedItemColor: AppTheme.accentGold,
+            unselectedItemColor: Colors.grey,
+            currentIndex: _currentIndex,
+            onTap: _selectTab,
+            items: const [
+              BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Beranda'),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.explore),
+                label: 'Jelajahi',
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.book),
+                label: 'Rak Buku',
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.monetization_on),
+                label: 'Top Up',
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.person),
+                label: 'Profil',
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

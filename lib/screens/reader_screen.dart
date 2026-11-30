@@ -1,79 +1,339 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../data/novel_catalog.dart';
+import '../services/reading_library_store.dart';
+import '../theme/app_theme.dart';
 
 class ReaderScreen extends StatefulWidget {
+  static const alkimiaNovelTitle = NovelCatalog.alkimiaTitle;
+
   final String title;
   final String content;
+  final List<NovelChapter> chapters;
+  final int initialChapter;
+  final bool resumeProgress;
+  final bool useAlkimiaChapters;
+  final bool? isVip;
 
-  const ReaderScreen({super.key, required this.title, required this.content});
+  const ReaderScreen({
+    super.key,
+    required this.title,
+    required this.content,
+    this.chapters = const [],
+    this.initialChapter = 1,
+    this.resumeProgress = false,
+    this.useAlkimiaChapters = false,
+    this.isVip,
+  }) : assert(initialChapter > 0);
 
   @override
   State<ReaderScreen> createState() => _ReaderScreenState();
 }
 
 class _ReaderScreenState extends State<ReaderScreen> {
-  final Color bgColor = const Color(0xFF121212);
-  final Color cardColor = const Color(0xFF1E1E1E);
-  final Color goldColor = const Color(0xFFFFB300);
-  final Color primaryPurple = const Color(0xFFB39DDB);
+  static Future<Set<String>>? _bundledAssetsFuture;
 
-  int _currentChapter = 1;
-  final int _totalChapters = 10;
+  static Future<Set<String>> _loadBundledAssets() {
+    return _bundledAssetsFuture ??= () async {
+      try {
+        final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+        return manifest.listAssets().toSet();
+      } catch (_) {
+        return const <String>{};
+      }
+    }();
+  }
 
-  final List<Map<String, String>> _chaptersData = [
-    {
-      'title': 'Awal Mula',
-      'content': 'Di dalam laboratorium bawah tanah yang sunyi, hanya ada suara tetesan air dan aroma belerang yang menyengat. Chen Wei, pemuda berbakat itu, menatap cairan biru di dalam tabung reaksi.\n\n"Jika ramuan ini berhasil, aku akan mengubah takdir dunia," bisiknya.\n\nTiba-tiba, tabung itu bergetar hebat. Cahaya terang menyilaukan matanya, dan sebuah suara kuno bergema di kepalanya: "Kau telah membangunkan yang seharusnya tertidur."',
-    },
-    {
-      'title': 'Pertemuan',
-      'content': 'Pagi itu, matahari belum sepenuhnya terbit. Chen Wei berjalan menyusuri pasar kota sambil menyembunyikan tangannya yang mulai mengeluarkan aura biru aneh.\n\nDi sudut pasar, ia tak sengaja menabrak seorang gadis misterius yang mengenakan jubah hitam. "Kau... bukan manusia biasa," bisik gadis itu sambil menatap mata Chen Wei tajam.\n\nChen Wei tersentak. Ini pertama kalinya ada orang yang menyadari rahasianya.',
-    },
-    {
-      'title': 'Rahasia Terungkap',
-      'content': 'Gadis itu bernama Lyra. Ia mengaku sebagai penjaga gerbang kuno. "Kekuatan yang kau miliki, Alkimia Jiwa, adalah kekuatan terlarang," jelas Lyra di sebuah kedai kopi yang sepi.\n\n"Kekaisaran akan memburumu jika tahu. Tapi, kau adalah harapan terakhir untuk menutup celah iblis di utara."\n\nChen Wei mengepalkan tangannya. Ia sadar, hidupnya tidak akan pernah tenang lagi.',
-    },
-    {
-      'title': 'Bahaya Mengintai',
-      'content': 'Malam itu, Chen Wei terbangun karena mendengar suara langkah kaki di atap rumahnya. Ia melirik ke luar jendela, dan melihat bayangan hitam bergerak cepat.\n\n"Pemburu Kekaisaran," gumamnya.\n\nDengan sigap, ia menggunakan ramuan pelindung dan melompat keluar jendela, memulai pelarian pertamanya di bawah guyuran hujan deras.',
-    },
-    {
-      'title': 'Pelarian',
-      'content': 'Chen Wei berlari masuk ke hutan terlarang di pinggir kota. Di sana, cahaya bulan menembus dedaunan, memberi kekuatan pada ramuan alkimianya.\n\nNamun, sang pemburu tidak menyerah. Sebuah panah api melesat ke arahnya. Chen Wei berguling ke samping, dan dengan cepat merapal sihir pertahanan dari buku kuno yang ia bawa.',
-    },
-    {
-      'title': 'Kekuatan Baru',
-      'content': 'Di ambang kematian, Chen Wei merasakan aliran energi yang luar biasa dari dalam dirinya. Tangannya bersinar terang, dan tiba-tiba, akar-akar pohon di sekitarnya bangkit dan menyerang para pemburu.\n\n"Kekuatan... macam apa ini?" bisiknya takjub. Lyra muncul dari balik bayangan. "Itu adalah wujud aslimu, Chen Wei."',
-    },
-    {
-      'title': 'Pengkhianatan',
-      'content': 'Lyra membawa Chen Wei ke perkemahan rahasia para pemberontak. Namun, sesampainya di sana, sambutan mereka dingin. Salah satu pemberontak, seorang pria tua, menunjuk Chen Wei.\n\n"Kau membawa Alkimia Jiwa ke sini? Kau sudah mengkhianati kami, Lyra!"\n\nTernyata, ada mata-mata di antara mereka.',
-    },
-    {
-      'title': 'Pertempuran Pertama',
-      'content': 'Pertempuran pecah di tengah hutan. Pasukan Kekaisaran berhasil menemukan lokasi perkemahan. Chen Wei, yang baru saja menguasai kekuatan barunya, harus bertarung melindungi orang-orang yang tadinya membencinya.\n\nCahaya biru dan merah saling bertabrakan di langit malam. Ini adalah ujian pertama Chen Wei sebagai seorang legenda.',
-    },
-    {
-      'title': 'Titik Balik',
-      'content': 'Setelah pertempuran sengit, Chen Wei berhasil mengusir pasukan Kekaisaran. Namun, harga yang harus dibayar mahal. Banyak pemberontak tewas, termasuk pria tua yang menuduhnya.\n\nSambil menatap reruntuhan perkemahan, Chen Wei bersumpah: "Aku tidak akan bersembunyi lagi. Aku akan merebut kembali takhta ini!"',
-    },
-    {
-      'title': 'Keputusan Akhir',
-      'content': 'Di babak akhir ini, Chen Wei berdiri di atas puncak gunung. Lyra berdiri di sampingnya. Mereka menatap kota Kekaisaran yang megah di kejauhan.\n\n"Siap untuk babak baru?" tanya Lyra.\n\nChen Wei tersenyum tipis, aura emas dan biru menyelimuti tubuhnya. "Ayo kita akhiri tirani ini."\n\n(Bab 10 selesai. Nantikan kelanjutannya!)',
-    },
-  ];
+  late int _currentChapter = widget.initialChapter;
+  final ReadingLibraryStore _libraryStore = ReadingLibraryStore.instance;
+  final ScrollController _scrollController = ScrollController();
+
+  late final List<NovelChapter> _resolvedChapters = widget.chapters.isNotEmpty
+      ? widget.chapters
+      : widget.useAlkimiaChapters
+      ? NovelCatalog.chaptersFor(
+          NovelCatalog.byTitle(NovelCatalog.alkimiaTitle),
+        )
+      : const [];
+
+  bool get _isVipNovel =>
+      widget.isVip ??
+      (NovelCatalog.findByTitle(widget.title)?['isVip'] as bool? ?? false);
+
+  int get _totalChapters =>
+      _resolvedChapters.isNotEmpty ? _resolvedChapters.length : 1;
+
+  Map<String, String> _chapterData(int chapter) {
+    if (_resolvedChapters.isNotEmpty) {
+      final novelChapter = _resolvedChapters[chapter - 1];
+      return {
+        'title': novelChapter.title,
+        'content': novelChapter.content,
+        if (novelChapter.illustration != null)
+          'illustration': novelChapter.illustration!,
+      };
+    }
+    return {
+      'title': 'Bab Pertama',
+      'content': widget.content.trim().isEmpty
+          ? 'Konten bab ini belum tersedia.'
+          : widget.content,
+    };
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _libraryStore.addListener(_onStoreChanged);
+    if (widget.resumeProgress) {
+      _restoreProgress();
+    } else {
+      _persistProgress(_currentChapter);
+    }
+  }
+
+  void _onStoreChanged() {
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _restoreProgress() async {
+    try {
+      await _libraryStore.load();
+      final savedChapter = _libraryStore.lastReadChapter(widget.title);
+      if (!mounted) return;
+      if (savedChapter == null) {
+        _persistProgress(_currentChapter);
+        return;
+      }
+      final chapter = savedChapter.clamp(1, _totalChapters).toInt();
+      setState(() => _currentChapter = chapter);
+    } catch (error, stackTrace) {
+      debugPrint('Failed to restore reading progress: $error');
+      debugPrintStack(stackTrace: stackTrace);
+    }
+  }
+
+  Future<void> _persistProgress(int chapter) async {
+    try {
+      await _libraryStore.saveProgress(widget.title, chapter);
+    } catch (error, stackTrace) {
+      debugPrint('Failed to save reading progress: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Progres baca gagal disimpan.')),
+      );
+    }
+  }
 
   void _changeChapter(int newChapter) {
-    if (newChapter >= 1 && newChapter <= _totalChapters) {
-      setState(() {
-        _currentChapter = newChapter;
-      });
+    if (newChapter < 1 || newChapter > _totalChapters) return;
+    setState(() => _currentChapter = newChapter);
+    if (_scrollController.hasClients) {
+      _scrollController.jumpTo(0);
     }
+    _persistProgress(newChapter);
+  }
+
+  @override
+  void dispose() {
+    _libraryStore.removeListener(_onStoreChanged);
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  ({Color bg, Color surface, Color text, Color secondary}) _readerPalette() {
+    return switch (_libraryStore.readerTheme) {
+      'sepia' => (
+        bg: const Color(0xFFF4ECD8),
+        surface: const Color(0xFFE9DEC3),
+        text: const Color(0xFF3B2F2F),
+        secondary: const Color(0xFF6B5950),
+      ),
+      'light' => (
+        bg: const Color(0xFFFAFAFA),
+        surface: const Color(0xFFECECEC),
+        text: const Color(0xFF1F1F1F),
+        secondary: const Color(0xFF616161),
+      ),
+      _ => (
+        bg: AppTheme.background,
+        surface: AppTheme.cardColor,
+        text: Colors.white70,
+        secondary: AppTheme.textSecondary,
+      ),
+    };
+  }
+
+  void _showReaderSettings() {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppTheme.cardColor,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setModalState) {
+            final fontSize = _libraryStore.readerFontSize;
+            final theme = _libraryStore.readerTheme;
+            return SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Pengaturan Tampilan Baca',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      children: [
+                        const Text(
+                          'Ukuran Huruf',
+                          style: TextStyle(color: AppTheme.textSecondary),
+                        ),
+                        const Spacer(),
+                        Text(
+                          '${fontSize.round()} pt',
+                          style: const TextStyle(
+                            color: AppTheme.accentGold,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Slider(
+                      value: fontSize,
+                      min: 13,
+                      max: 24,
+                      divisions: 11,
+                      activeColor: AppTheme.accentGold,
+                      onChanged: (value) async {
+                        await _libraryStore.updateReaderPreferences(
+                          fontSize: value,
+                        );
+                        setModalState(() {});
+                      },
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Tema Latar',
+                      style: TextStyle(color: AppTheme.textSecondary),
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        _buildThemeOption(
+                          label: 'Gelap',
+                          value: 'dark',
+                          current: theme,
+                          previewColor: AppTheme.background,
+                          onSelect: () async {
+                            await _libraryStore.updateReaderPreferences(
+                              theme: 'dark',
+                            );
+                            setModalState(() {});
+                          },
+                        ),
+                        const SizedBox(width: 10),
+                        _buildThemeOption(
+                          label: 'Sepia',
+                          value: 'sepia',
+                          current: theme,
+                          previewColor: const Color(0xFFF4ECD8),
+                          onSelect: () async {
+                            await _libraryStore.updateReaderPreferences(
+                              theme: 'sepia',
+                            );
+                            setModalState(() {});
+                          },
+                        ),
+                        const SizedBox(width: 10),
+                        _buildThemeOption(
+                          label: 'Terang',
+                          value: 'light',
+                          current: theme,
+                          previewColor: const Color(0xFFFAFAFA),
+                          onSelect: () async {
+                            await _libraryStore.updateReaderPreferences(
+                              theme: 'light',
+                            );
+                            setModalState(() {});
+                          },
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildThemeOption({
+    required String label,
+    required String value,
+    required String current,
+    required Color previewColor,
+    required VoidCallback onSelect,
+  }) {
+    final isSelected = value == current;
+    return Expanded(
+      child: InkWell(
+        onTap: onSelect,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          decoration: BoxDecoration(
+            color: AppTheme.inputColor.withValues(alpha: 0.4),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: isSelected ? AppTheme.accentGold : Colors.transparent,
+              width: 1.5,
+            ),
+          ),
+          child: Column(
+            children: [
+              Container(
+                width: 24,
+                height: 24,
+                decoration: BoxDecoration(
+                  color: previewColor,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: Colors.white24),
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: isSelected ? AppTheme.accentGold : Colors.white,
+                  fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   void _showChapterList() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: cardColor,
+      backgroundColor: AppTheme.cardColor,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -100,15 +360,16 @@ class _ReaderScreenState extends State<ReaderScreen> {
                   itemBuilder: (context, index) {
                     final chapterNum = index + 1;
                     final isCurrent = chapterNum == _currentChapter;
+                    final chapter = _chapterData(chapterNum);
                     return ListTile(
                       onTap: () {
                         Navigator.pop(context);
                         _changeChapter(chapterNum);
                       },
                       title: Text(
-                        'Bab $chapterNum: ${_chaptersData[index]['title']}',
+                        'Bab $chapterNum: ${chapter['title']}',
                         style: TextStyle(
-                          color: isCurrent ? goldColor : Colors.white,
+                          color: isCurrent ? AppTheme.accentGold : Colors.white,
                           fontWeight: isCurrent
                               ? FontWeight.bold
                               : FontWeight.normal,
@@ -117,7 +378,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                       trailing: isCurrent
                           ? const Icon(
                               Icons.play_arrow,
-                              color: Color(0xFFFFB300),
+                              color: AppTheme.accentGold,
                             )
                           : null,
                     );
@@ -133,27 +394,42 @@ class _ReaderScreenState extends State<ReaderScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final currentData = _chaptersData[_currentChapter - 1];
+    final currentData = _chapterData(_currentChapter);
+    final chapterContent = currentData['content']!;
+    final illustration = currentData['illustration'];
+    final palette = _readerPalette();
+    final isLightBg = _libraryStore.readerTheme != 'dark';
+    final titleColor = isLightBg ? palette.text : Colors.white;
 
     return Scaffold(
-      backgroundColor: bgColor,
+      backgroundColor: palette.bg,
       appBar: AppBar(
-        backgroundColor: bgColor,
+        backgroundColor: palette.bg,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          icon: Icon(Icons.arrow_back, color: titleColor),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           widget.title,
-          style: const TextStyle(color: Colors.white, fontSize: 16),
+          style: TextStyle(color: titleColor, fontSize: 16),
           overflow: TextOverflow.ellipsis,
         ),
         actions: [
           IconButton(
-            icon: const Icon(
+            tooltip: 'Pengaturan baca',
+            icon: Icon(
+              Icons.text_fields_rounded,
+              color: titleColor,
+              size: 22,
+            ),
+            onPressed: _showReaderSettings,
+          ),
+          IconButton(
+            tooltip: 'Daftar bab',
+            icon: Icon(
               Icons.format_list_bulleted,
-              color: Colors.white,
+              color: titleColor,
               size: 24,
             ),
             onPressed: _showChapterList,
@@ -164,12 +440,15 @@ class _ReaderScreenState extends State<ReaderScreen> {
         children: [
           LinearProgressIndicator(
             value: _currentChapter / _totalChapters,
-            backgroundColor: cardColor,
-            valueColor: AlwaysStoppedAnimation<Color>(goldColor),
+            backgroundColor: palette.surface,
+            valueColor: const AlwaysStoppedAnimation<Color>(
+              AppTheme.accentGold,
+            ),
             minHeight: 4,
           ),
           Expanded(
             child: SingleChildScrollView(
+              controller: _scrollController,
               padding: const EdgeInsets.symmetric(
                 horizontal: 24.0,
                 vertical: 20.0,
@@ -183,24 +462,35 @@ class _ReaderScreenState extends State<ReaderScreen> {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: primaryPurple.withValues(alpha: 0.2),
+                      color: (_isVipNovel
+                              ? AppTheme.accentGold
+                              : AppTheme.primary)
+                          .withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(
-                          Icons.menu_book,
+                        Icon(
+                          _isVipNovel
+                              ? Icons.workspace_premium
+                              : Icons.menu_book,
                           size: 12,
-                          color: Colors.purpleAccent,
+                          color: _isVipNovel
+                              ? AppTheme.accentGold
+                              : AppTheme.primary,
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          'SERIAL VIP EKSKLUSIF',
+                          _isVipNovel
+                              ? 'SERIAL VIP EKSKLUSIF'
+                              : 'SERIAL GRATIS',
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
-                            color: primaryPurple,
+                            color: _isVipNovel
+                                ? AppTheme.accentGold
+                                : AppTheme.primary,
                           ),
                         ),
                       ],
@@ -209,8 +499,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
                   const SizedBox(height: 16),
                   Text(
                     'BAB $_currentChapter',
-                    style: const TextStyle(
-                      color: Colors.white70,
+                    style: TextStyle(
+                      color: palette.secondary,
                       fontSize: 14,
                       letterSpacing: 2,
                     ),
@@ -218,19 +508,46 @@ class _ReaderScreenState extends State<ReaderScreen> {
                   const SizedBox(height: 4),
                   Text(
                     currentData['title']!,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: titleColor,
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
                       fontFamily: 'serif',
                     ),
                   ),
+                  if (illustration != null)
+                    FutureBuilder<Set<String>>(
+                      future: _loadBundledAssets(),
+                      builder: (context, snapshot) {
+                        final assets = snapshot.data;
+                        if (assets == null || !assets.contains(illustration)) {
+                          return const SizedBox.shrink();
+                        }
+                        return Padding(
+                          padding: const EdgeInsets.only(top: 16),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: AspectRatio(
+                              aspectRatio: 3 / 4,
+                              child: Image.asset(
+                                illustration,
+                                width: double.infinity,
+                                cacheWidth: 720,
+                                fit: BoxFit.contain,
+                                errorBuilder: (context, error, stackTrace) =>
+                                    const SizedBox.shrink(),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
                   const SizedBox(height: 24),
                   Text(
-                    currentData['content']!,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      color: Colors.white70,
+                    chapterContent,
+                    style: TextStyle(
+                      fontSize: _libraryStore.readerFontSize,
+                      color: palette.text,
                       height: 1.8,
                       fontFamily: 'serif',
                     ),
@@ -244,8 +561,12 @@ class _ReaderScreenState extends State<ReaderScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
-              color: cardColor,
-              border: Border(top: BorderSide(color: Colors.grey.shade900)),
+              color: palette.surface,
+              border: Border(
+                top: BorderSide(
+                  color: palette.secondary.withValues(alpha: 0.2),
+                ),
+              ),
             ),
             child: Row(
               children: [
@@ -265,8 +586,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
                         Icon(
                           Icons.chevron_left,
                           color: _currentChapter > 1
-                              ? Colors.white
-                              : Colors.grey,
+                              ? titleColor
+                              : palette.secondary.withValues(alpha: 0.5),
                         ),
                         const SizedBox(width: 4),
                         Column(
@@ -276,7 +597,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                             Text(
                               'Sebelumnya',
                               style: TextStyle(
-                                color: Colors.grey.shade400,
+                                color: palette.secondary,
                                 fontSize: 10,
                               ),
                             ),
@@ -284,8 +605,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
                               'Bab ${_currentChapter - 1}',
                               style: TextStyle(
                                 color: _currentChapter > 1
-                                    ? Colors.white
-                                    : Colors.grey,
+                                    ? titleColor
+                                    : palette.secondary.withValues(alpha: 0.5),
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -306,7 +627,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                           ? () => _changeChapter(_currentChapter + 1)
                           : null,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: goldColor,
+                        backgroundColor: AppTheme.accentGold,
                         foregroundColor: Colors.black,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 12,

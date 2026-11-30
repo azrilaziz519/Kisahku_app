@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
 
-import '../theme/app_theme.dart';
 import '../services/auth_service.dart';
+import '../services/reading_library_store.dart';
+import '../theme/app_theme.dart';
+import '../widgets/user_avatar.dart';
 import 'login_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({super.key});
+  const ProfileScreen({super.key, this.onLibraryTap});
+
+  final VoidCallback? onLibraryTap;
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -15,8 +18,24 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   final _authService = AuthService();
-  User? get user =>
-      Firebase.apps.isEmpty ? null : FirebaseAuth.instance.currentUser;
+  final _libraryStore = ReadingLibraryStore.instance;
+
+  @override
+  void initState() {
+    super.initState();
+    _libraryStore.addListener(_onStoreChanged);
+    _libraryStore.load().catchError((_) {});
+  }
+
+  void _onStoreChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _libraryStore.removeListener(_onStoreChanged);
+    super.dispose();
+  }
 
   Future<void> _handleLogout() async {
     showDialog(
@@ -57,6 +76,61 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
+  Future<void> _showEditNameDialog() async {
+    final currentUser = _authService.currentUser;
+    if (currentUser == null) {
+      _showInfo(
+        'Pengaturan Akun',
+        'Masuk ke akun Anda untuk mengubah nama profil.',
+      );
+      return;
+    }
+
+    final controller = TextEditingController(
+      text: currentUser.displayName ?? '',
+    );
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: AppTheme.cardColor,
+        title: const Text(
+          'Ubah Nama Profil',
+          style: TextStyle(color: Colors.white),
+        ),
+        content: TextField(
+          controller: controller,
+          style: const TextStyle(color: Colors.white),
+          decoration: const InputDecoration(hintText: 'Masukkan nama baru'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () async {
+              final nextName = controller.text.trim();
+              if (nextName.isEmpty) return;
+              Navigator.pop(dialogContext);
+              await currentUser.updateDisplayName(nextName);
+              await currentUser.reload();
+              if (!mounted) return;
+              setState(() {});
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Nama profil berhasil diperbarui.')),
+              );
+            },
+            child: const Text(
+              'Simpan',
+              style: TextStyle(color: AppTheme.accentGold),
+            ),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -88,62 +162,70 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildProfileHeader() {
-    return Column(
-      children: [
-        CircleAvatar(
-          radius: 50,
-          backgroundColor: AppTheme.primary.withValues(alpha: 0.2),
-          backgroundImage: user?.photoURL != null
-              ? NetworkImage(user!.photoURL!)
-              : null,
-          child: user?.photoURL == null
-              ? const Icon(Icons.person, size: 50, color: AppTheme.primary)
-              : null,
-        ),
-        const SizedBox(height: 16),
-        Text(
-          user?.displayName ?? 'Pembaca KisahKu',
-          style: const TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          user?.email ?? 'email@domain.com',
-          style: const TextStyle(fontSize: 14, color: AppTheme.textSecondary),
-        ),
-        const SizedBox(height: 16),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          decoration: BoxDecoration(
-            color: AppTheme.accentGold.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: AppTheme.accentGold.withValues(alpha: 0.3),
+    return StreamBuilder<User?>(
+      stream: _authService.authStateChanges,
+      initialData: _authService.currentUser,
+      builder: (context, snapshot) {
+        final currentUser = snapshot.data;
+        return Column(
+          children: [
+            UserAvatar(radius: 50, authService: _authService),
+            const SizedBox(height: 16),
+            Text(
+              currentUser?.displayName ?? 'Pembaca KisahKu',
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
             ),
-          ),
-          child: const Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.monetization_on, size: 18, color: AppTheme.accentGold),
-              SizedBox(width: 8),
-              Text(
-                '340 Koin Pembaca',
-                style: TextStyle(
-                  color: AppTheme.accentGold,
-                  fontWeight: FontWeight.bold,
+            const SizedBox(height: 4),
+            Text(
+              currentUser?.email ?? 'email@domain.com',
+              style: const TextStyle(
+                fontSize: 14,
+                color: AppTheme.textSecondary,
+              ),
+            ),
+            const SizedBox(height: 16),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              decoration: BoxDecoration(
+                color: AppTheme.accentGold.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: AppTheme.accentGold.withValues(alpha: 0.3),
                 ),
               ),
-            ],
-          ),
-        ),
-      ],
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.monetization_on,
+                    size: 18,
+                    color: AppTheme.accentGold,
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    '${_libraryStore.coinBalance} Koin Pembaca',
+                    style: const TextStyle(
+                      color: AppTheme.accentGold,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
   Widget _buildMenuSection() {
+    final savedCount = _libraryStore.bookmarkedNovels.length;
+    final readCount = _libraryStore.readingProgress.length;
+
     return Container(
       decoration: BoxDecoration(
         color: AppTheme.cardColor,
@@ -154,28 +236,34 @@ class _ProfileScreenState extends State<ProfileScreen> {
           _buildMenuItem(
             Icons.book_rounded,
             'Rak Buku Saya',
-            'Lihat koleksi bukumu',
-            () => _showInfo(
-              'Rak Buku',
-              'Buka tab Rak Buku untuk melihat koleksi dan riwayat bacamu.',
-            ),
+            '$savedCount tersimpan • $readCount dibaca',
+            () {
+              if (widget.onLibraryTap != null) {
+                widget.onLibraryTap!();
+              } else {
+                _showInfo(
+                  'Rak Buku',
+                  'Buka tab Rak Buku untuk melihat koleksi dan riwayat bacamu.',
+                );
+              }
+            },
           ),
           _buildDivider(),
           _buildMenuItem(
             Icons.history_rounded,
             'Riwayat Pembelian',
-            'Cek transaksi koin kamu',
-            () => _showInfo('Riwayat Pembelian', 'Belum ada transaksi koin.'),
+            'Cek saldo & info koin kamu',
+            () => _showInfo(
+              'Saldo Koin',
+              'Saldo aktif saat ini: ${_libraryStore.coinBalance} koin. Top up demo tersedia di tab Top Up.',
+            ),
           ),
           _buildDivider(),
           _buildMenuItem(
             Icons.settings_rounded,
             'Pengaturan Akun',
-            'Ubah kata sandi & profil',
-            () => _showInfo(
-              'Pengaturan Akun',
-              'Pengaturan profil akan segera tersedia.',
-            ),
+            'Ubah nama tampilan profil',
+            _showEditNameDialog,
           ),
           _buildDivider(),
           _buildMenuItem(
@@ -184,7 +272,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             'FAQ dan kontak admin',
             () => _showInfo(
               'Pusat Bantuan',
-              'FAQ: Top up membutuhkan metode pembayaran aktif. Hubungi dukungan KisahKu untuk bantuan akun.',
+              'FAQ: Progres baca dan rak buku tersimpan lokal di perangkat. Hubungi dukungan KisahKu untuk bantuan akun.',
             ),
           ),
         ],

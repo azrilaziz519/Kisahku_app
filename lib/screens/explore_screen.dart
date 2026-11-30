@@ -1,127 +1,191 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
 
-import 'detail_novel_screen.dart';
+import '../data/novel_catalog.dart';
+import '../services/reading_library_store.dart';
 import '../theme/app_theme.dart';
+import '../widgets/coin_badge.dart';
+import '../widgets/novel_cover_image.dart';
+import '../widgets/user_avatar.dart';
+import 'detail_novel_screen.dart';
+import 'reader_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
-  const ExploreScreen({super.key});
+  const ExploreScreen({super.key, this.onTopUpTap, this.onProfileTap});
+
+  final VoidCallback? onTopUpTap;
+  final VoidCallback? onProfileTap;
 
   @override
-  State<ExploreScreen> createState() => _ExploreScreenState();
+  ExploreScreenState createState() => ExploreScreenState();
 }
 
-class _ExploreScreenState extends State<ExploreScreen> {
-  User? get user =>
-      Firebase.apps.isEmpty ? null : FirebaseAuth.instance.currentUser;
+class ExploreScreenState extends State<ExploreScreen> {
   final TextEditingController _searchController = TextEditingController();
-  final String _selectedCategory = 'Semua';
-  final String _selectedAccess = 'Semua';
-  final String _selectedStatus = 'Semua';
-  final Set<String> _bookmarks = {};
+  final ScrollController _scrollController = ScrollController();
+  String _selectedCategory = 'Semua';
+  String _selectedAccess = 'Semua';
+  String _selectedStatus = 'Semua';
+  final ReadingLibraryStore _libraryStore = ReadingLibraryStore.instance;
+  List<Map<String, dynamic>> get _novels => NovelCatalog.novels;
+  late final Map<String, String> _searchableByTitle = {
+    for (final novel in _novels)
+      novel['title'] as String: [
+        novel['title'],
+        novel['author'],
+        novel['genre'],
+        novel['synopsis'],
+        ...NovelCatalog.chaptersFor(novel).map((chapter) => chapter.title),
+      ].join(' ').toLowerCase(),
+  };
 
-  // DATA LENGKAP: Ditambahkan synopsis dan content
-  final List<Map<String, dynamic>> _novels = [
-    {
-      'title': 'Alkimia Jiwa Abadi',
-      'author': 'Chen Wei Lin',
-      'image': 'https://picsum.photos/seed/alkimia/300/400',
-      'genre': 'Kultivasi • Fantasi',
-      'rating': '4.9',
-      'votes': '3.1k',
-      'chapters': '320 Bab',
-      'isVip': true,
-      'synopsis': 'Seorang alkemis muda menemukan rahasia keabadian di dunia yang penuh intrik kekaisaran. Perjalanannya mencari kebenaran membawanya ke pusaran konflik antara faksi-faksi kuno yang menguasai dunia.',
-      'content': 'Di dalam laboratorium bawah tanah yang sunyi, hanya ada suara tetesan air dan aroma belerang yang menyengat. Chen Wei, pemuda berbakat itu, menatap cairan biru di dalam tabung reaksi.\n\n"Jika ramuan ini berhasil, aku akan mengubah takdir dunia," bisiknya.\n\nTiba-tiba, tabung itu bergetar hebat. Cahaya terang menyilaukan matanya, dan sebuah suara kuno bergema di kepalanya: "Kau telah membangunkan yang seharusnya tertidur."\n\nSejak malam itu, hidup Chen Wei tidak pernah sama lagi. Ia harus bersembunyi dari para pemburu alkemis yang ingin merebut rahasianya, sambil mencari tahu siapa sebenarnya dirinya.',
-    },
-    {
-      'title': 'Gadis dari Masa Lalu',
-      'author': 'Saras Dewi',
-      'image': 'https://picsum.photos/seed/gadis/300/400',
-      'genre': 'Romansa Masa Lalu',
-      'rating': '4.8',
-      'votes': '1.8k',
-      'chapters': '95 Bab',
-      'isVip': false,
-      'synopsis': 'Sebuah kecelakaan membuat Rania kehilangan ingatannya. Saat ia berusaha mengingat masa lalunya, ia bertemu dengan seorang pria misterius yang mengaku sebagai tunangannya. Namun, ada rahasia gelap di balik hubungan mereka.',
-      'content': 'Hujan turun deras di luar jendela kafe. Rania menatap cangkir kopinya yang sudah dingin. Di seberang meja, seorang pria dengan jas hitam tersenyum tipis.\n\n"Kau tidak ingat padaku, Ran?" tanyanya lembut.\n\nRania menggeleng. "Aku bahkan tidak ingat siapa diriku sendiri."\n\nPria itu mengulurkan tangan, menyentuh punggung tangan Rania. "Tidak apa-apa. Aku akan menunggumu mengingat semuanya. Atau... kita bisa memulai dari awal."\n\nNamun, di dalam tas Rania, ada sebuah surat lusuh yang bertuliskan: *Jangan pernah percaya pada pria itu.*',
-    },
-    {
-      'title': 'Penguasa Bayangan',
-      'author': 'Arya Ksatria',
-      'image': 'https://picsum.photos/seed/bayangan/300/400',
-      'genre': 'Isekai • Aksi',
-      'rating': '4.9',
-      'votes': '5.4k',
-      'chapters': '210 Bab',
-      'isVip': true,
-      'synopsis': 'Terlahir kembali di dunia pedang dan sihir, Arka menyadari bahwa ia memiliki kekuatan unik: mengendalikan bayangan. Kekuatan ini membuatnya diburu oleh Kekaisaran. Kini ia harus memilih: bersembunyi atau melawan.',
-      'content': 'Darah mengalir di jalanan berbatu. Arka berdiri di tengah kekacauan, dikelilingi oleh mayat para prajurit kekaisaran. Bayangannya bergerak sendiri, menari seperti ular hitam di bawah cahaya bulan.\n\n"Kau monster!" teriak seorang prajurit yang tersisa.\n\nArka tersenyum dingin. "Bukan monster. Aku hanya bayangan yang kalian ciptakan sendiri."\n\nDengan satu kibasan tangan, bayangan itu melesat dan menelan prajurit terakhir. Arka melangkah pergi, meninggalkan kota yang terbakar di belakangnya. Ia tahu, perjalanannya baru dimulai.',
-    },
-    {
-      'title': 'Sang Permaisuri Tirani',
-      'author': 'Clara V. Estelle',
-      'image': 'https://picsum.photos/seed/permaisuri/300/400',
-      'genre': 'Kerajaan • Intrik',
-      'rating': '4.7',
-      'votes': '2.2k',
-      'chapters': '180 Bab',
-      'isVip': true,
-      'synopsis': 'Dijodohkan dengan kaisar kejam, Putri Elena harus bertahan hidup di istana yang penuh intrik. Dengan kecerdasannya, ia perlahan mengubah dirinya dari boneka politik menjadi penguasa sejati yang ditakuti.',
-      'content': 'Aula istana sunyi. Elena berdiri di depan singgasana, menatap kaisar yang baru saja mengumumkan hukuman mati bagi menterinya sendiri.\n\n"Kau tidak setuju, Permaisuri?" tanya kaisar, matanya tajam.\n\nElena tersenyum anggun. "Aku hanya berpikir, Yang Mulia... bukankah lebih baik memanfaatkan pengkhianat itu daripada membunuhnya? Ia masih punya informasi berharga."\n\nKaisar terdiam. Seluruh aula menahan napas. Elena tahu, ia baru saja memenangkan satu pertempuran kecil. Tapi perang untuk takhta baru saja dimulai.',
-    },
-    {
-      'title': 'Hujan di Salemba',
-      'author': 'Rendi Pratama',
-      'image': 'https://picsum.photos/seed/hujan/300/400',
-      'genre': 'Kampus • Slice of Life',
-      'rating': '4.6',
-      'votes': '890',
-      'chapters': '64 Bab',
-      'isVip': false,
-      'synopsis': 'Kisah cinta dan persahabatan mahasiswa di kampus Salemba. Di tengah tekanan akademik dan dinamika organisasi, mereka belajar arti kedewasaan, kehilangan, dan mimpi yang harus diperjuangkan.',
-      'content': 'Hujan mengguyur gedung fakultas. Rian duduk di koridor, memandangi tugas akhirnya yang berantakan. Di sebelahnya, Sinta menyerahkan secangkir kopi hangat.\n\n"Masih stuck?" tanyanya.\n\nRian mengangguk lesu. "Aku rasa aku salah jurusan."\n\nSinta tertawa. "Setiap orang pernah merasa begitu. Tapi ingat, Rian... badai pasti berlalu. Yang penting kau terus berjalan, meski pelan."\n\nRian menatap Sinta. Ada kehangatan yang aneh di dadanya. Mungkin, hujan di Salemba tidak seburuk yang ia bayangkan.',
-    },
-    {
-      'title': 'Kutukan Malam Jumat',
-      'author': 'Bagus Santoso',
-      'image': 'https://picsum.photos/seed/kutukan/300/400',
-      'genre': 'Horor • Misteri Klenik',
-      'rating': '4.8',
-      'votes': '1.4k',
-      'chapters': '112 Bab',
-      'isVip': true,
-      'synopsis': 'Lima mahasiswa yang iseng mengadakan ritual di sebuah rumah terbengkalai. Sejak malam itu, mereka diteror oleh sosok misterius. Satu per satu dari mereka mulai hilang secara misterius.',
-      'content': 'Malam Jumat, pukul 12 malam. Kelima mahasiswa itu berdiri di depan rumah tua yang sudah lama kosong. Lilin-lilin menerangi wajah mereka yang gugup.\n\n"Kita yakin mau lakuin ini?" tanya Dimas.\n\n"Ah, santai aja. Ini cuma mitos," jawab Bagas sambil menyalakan lilin terakhir.\n\nNamun, saat doa terakhir diucapkan, pintu rumah tua itu terbuka sendiri. Angin dingin bertiup, dan terdengar suara tawa anak kecil dari dalam.\n\n"Kita... masuk?" bisik Sarah.\n\nTiba-tiba, seekor tangan putih pucat meraih kaki Sarah dari balik pintu. Sarah menjerit. Malam itu, teror dimulai.',
-    },
-  ];
+  NovelChapter? _matchingChapter(Map<String, dynamic> novel, String query) {
+    if (query.isEmpty) return null;
+    for (final chapter in NovelCatalog.chaptersFor(novel)) {
+      if (chapter.title.toLowerCase().contains(query)) return chapter;
+    }
+    return null;
+  }
+
+  List<Map<String, dynamic>> get _filteredNovels {
+    final query = _searchController.text.trim().toLowerCase();
+    return _novels.where((novel) {
+      final genre = (novel['genre'] as String).toLowerCase();
+      final categoryMatches = switch (_selectedCategory) {
+        'Romantis' => genre.contains('romansa') || genre.contains('romantis'),
+        'Semua' => true,
+        _ => genre.contains(_selectedCategory.toLowerCase()),
+      };
+      final accessMatches = switch (_selectedAccess) {
+        'VIP' => novel['isVip'] == true,
+        'Gratis' => novel['isVip'] == false,
+        _ => true,
+      };
+      final statusMatches =
+          _selectedStatus == 'Semua' || novel['status'] == _selectedStatus;
+      final searchableText = _searchableByTitle[novel['title']] ?? '';
+      final queryMatches = query.isEmpty || searchableText.contains(query);
+
+      return categoryMatches && accessMatches && statusMatches && queryMatches;
+    }).toList();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _libraryStore.addListener(_handleLibraryChange);
+    _loadLibrary();
+  }
+
+  Future<void> _loadLibrary() async {
+    try {
+      await _libraryStore.load();
+    } catch (error, stackTrace) {
+      debugPrint('Failed to load saved novels: $error');
+      debugPrintStack(stackTrace: stackTrace);
+    }
+  }
+
+  void _handleLibraryChange() {
+    if (mounted) setState(() {});
+  }
+
+  void resetToInitial() {
+    if (!mounted) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() {
+      _searchController.clear();
+      _selectedCategory = 'Semua';
+      _selectedAccess = 'Semua';
+      _selectedStatus = 'Semua';
+    });
+    _scrollToTop();
+  }
+
+  void _scrollToTop() {
+    if (_scrollController.hasClients) {
+      _scrollController.jumpTo(0);
+    }
+  }
+
+  void _applyTrendingQuery(String query) {
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() {
+      _searchController.text = query;
+      _selectedCategory = 'Semua';
+      _selectedAccess = 'Semua';
+      _selectedStatus = 'Semua';
+    });
+    _scrollToTop();
+  }
+
+  Future<void> _toggleBookmark(Map<String, dynamic> novel) async {
+    try {
+      await _libraryStore.toggleBookmark(SavedNovel.fromMap(novel));
+    } catch (error, stackTrace) {
+      debugPrint('Failed to update novel bookmark: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Bookmark gagal disimpan. Coba lagi.')),
+      );
+    }
+  }
 
   @override
   void dispose() {
+    _libraryStore.removeListener(_handleLibraryChange);
     _searchController.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final filteredNovels = _filteredNovels;
     return Scaffold(
       backgroundColor: AppTheme.background,
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildAppBar(),
-              _buildSearchBar(),
-              _buildTrendingTags(),
-              _buildCategoryTabs(),
-              _buildFilterRow(),
-              _buildNovelGrid(),
-              _buildBottomBanner(),
-              const SizedBox(height: 24),
-            ],
-          ),
+        child: CustomScrollView(
+          controller: _scrollController,
+          slivers: [
+            SliverToBoxAdapter(child: _buildAppBar()),
+            SliverToBoxAdapter(child: _buildSearchBar()),
+            SliverToBoxAdapter(child: _buildTrendingTags()),
+            SliverToBoxAdapter(
+              child: _buildFilterRow(filteredNovels.length),
+            ),
+            if (filteredNovels.isEmpty)
+              const SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 24, vertical: 40),
+                  child: Center(
+                    child: Text(
+                      'Novel tidak ditemukan. Coba ubah kata kunci atau filter.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: AppTheme.textSecondary),
+                    ),
+                  ),
+                ),
+              )
+            else
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                sliver: SliverGrid(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 16,
+                    mainAxisExtent: 312,
+                  ),
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) => _buildNovelCard(filteredNovels[index]),
+                    childCount: filteredNovels.length,
+                  ),
+                ),
+              ),
+            SliverToBoxAdapter(child: _buildBottomBanner()),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+          ],
         ),
       ),
     );
@@ -167,47 +231,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
             ],
           ),
           const Spacer(),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(
-              color: AppTheme.cardColor,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: AppTheme.accentGold.withValues(alpha: 0.5),
-              ),
-            ),
-            child: const Row(
-              children: [
-                Icon(
-                  Icons.monetization_on,
-                  size: 16,
-                  color: AppTheme.accentGold,
-                ),
-                SizedBox(width: 4),
-                Text(
-                  '340 Koin',
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: AppTheme.accentGold,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                SizedBox(width: 4),
-                Icon(Icons.add_circle, size: 14, color: AppTheme.accentGold),
-              ],
-            ),
-          ),
+          CoinBadge(showAddIcon: true, onTap: widget.onTopUpTap),
           const SizedBox(width: 12),
-          CircleAvatar(
-            radius: 18,
-            backgroundColor: AppTheme.primary.withValues(alpha: 0.2),
-            backgroundImage: user?.photoURL != null
-                ? NetworkImage(user!.photoURL!)
-                : null,
-            child: user?.photoURL == null
-                ? const Icon(Icons.person, size: 18, color: AppTheme.primary)
-                : null,
-          ),
+          UserAvatar(radius: 18, onTap: widget.onProfileTap),
         ],
       ),
     );
@@ -228,6 +254,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
               child: TextField(
                 controller: _searchController,
+                onChanged: (_) => setState(() {}),
                 style: const TextStyle(color: Colors.white, fontSize: 13),
                 decoration: const InputDecoration(
                   hintText: 'Cari judul novel, penulis, kata kunci.',
@@ -244,6 +271,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   enabledBorder: InputBorder.none,
                   focusedBorder: InputBorder.none,
                   contentPadding: EdgeInsets.symmetric(vertical: 12),
+                  suffixIcon: null,
                 ),
               ),
             ),
@@ -256,7 +284,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
               color: AppTheme.inputColor.withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(Icons.tune, color: Colors.white, size: 20),
+            child: IconButton(
+              tooltip: 'Filter novel',
+              onPressed: _showAllFilters,
+              icon: const Icon(Icons.tune, color: Colors.white, size: 20),
+            ),
           ),
         ],
       ),
@@ -285,80 +317,55 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
             ),
             const SizedBox(width: 8),
-            _buildTagChip('#Reinkarnasi'),
-            _buildTagChip('#CEO_Dingin'),
-            _buildTagChip('#KeluargaKu'),
+            _buildTagChip('#Reinkarnasi', 'reinkarnasi'),
+            _buildTagChip('#CEO_Dingin', 'CEO'),
+            _buildTagChip('#KeluargaKu', 'keluarga'),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildTagChip(String text) {
-    return Container(
-      margin: const EdgeInsets.only(right: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      decoration: BoxDecoration(
-        color: AppTheme.inputColor.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Text(
-        text,
-        style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary),
-      ),
-    );
-  }
-
-  Widget _buildCategoryTabs() {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Row(
-        children: [
-          _buildCategoryTab('Semua', isSelected: true),
-          _buildCategoryTab('Fantasi'),
-          _buildCategoryTab('Romantis'),
-          _buildCategoryTab('Isekai'),
-          _buildCategoryTab('Wuxia'),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildCategoryTab(String text, {bool isSelected = false}) {
-    return Container(
-      margin: const EdgeInsets.only(right: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: isSelected ? AppTheme.primary : AppTheme.cardColor,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.bold,
-          color: isSelected ? AppTheme.background : AppTheme.textSecondary,
+  Widget _buildTagChip(String text, String query) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: ActionChip(
+        label: Text(text),
+        onPressed: () {
+          _applyTrendingQuery(query);
+        },
+        backgroundColor: AppTheme.inputColor.withValues(alpha: 0.5),
+        labelStyle: const TextStyle(
+          fontSize: 11,
+          color: AppTheme.textSecondary,
         ),
       ),
     );
   }
 
-  Widget _buildFilterRow() {
+  Widget _buildFilterRow(int resultCount) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
         children: [
-          _buildFilterChip('Status: Semua'),
+          _buildFilterChip(
+            'Status: $_selectedStatus',
+            options: const ['Semua', 'Berjalan', 'Tamat'],
+            onSelected: (value) => _selectedStatus = value,
+          ),
           const SizedBox(width: 8),
-          _buildFilterChip('Akses: Semua'),
+          _buildFilterChip(
+            'Akses: $_selectedAccess',
+            options: const ['Semua', 'Gratis', 'VIP'],
+            onSelected: (value) => _selectedAccess = value,
+          ),
           const Spacer(),
           Row(
             children: [
               const Icon(Icons.sort, size: 14, color: AppTheme.textSecondary),
               const SizedBox(width: 4),
               Text(
-                '248 Judul',
+                '$resultCount Judul',
                 style: TextStyle(
                   fontSize: 11,
                   color: AppTheme.textSecondary.withValues(alpha: 0.8),
@@ -371,65 +378,167 @@ class _ExploreScreenState extends State<ExploreScreen> {
     );
   }
 
-  Widget _buildFilterChip(String text) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        color: AppTheme.cardColor,
-        borderRadius: BorderRadius.circular(8),
+  Widget _buildFilterChip(
+    String text, {
+    required List<String> options,
+    required ValueChanged<String> onSelected,
+  }) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(8),
+      onTap: () => _showFilterOptions(
+        title: text.split(':').first,
+        options: options,
+        onSelected: onSelected,
       ),
-      child: Row(
-        children: [
-          Text(
-            text,
-            style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary),
-          ),
-          const SizedBox(width: 4),
-          const Icon(
-            Icons.keyboard_arrow_down,
-            size: 14,
-            color: AppTheme.textSecondary,
-          ),
-        ],
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: AppTheme.cardColor,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          children: [
+            Text(
+              text,
+              style: const TextStyle(
+                fontSize: 11,
+                color: AppTheme.textSecondary,
+              ),
+            ),
+            const SizedBox(width: 4),
+            const Icon(
+              Icons.keyboard_arrow_down,
+              size: 14,
+              color: AppTheme.textSecondary,
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildNovelGrid() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: GridView.builder(
-        physics: const NeverScrollableScrollPhysics(),
-        shrinkWrap: true,
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          crossAxisSpacing: 12,
-          mainAxisSpacing: 16,
-          childAspectRatio: 0.58,
+  Future<void> _showFilterOptions({
+    required String title,
+    required List<String> options,
+    required ValueChanged<String> onSelected,
+  }) async {
+    final selected = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: AppTheme.cardColor,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+              child: Text(
+                'Pilih $title',
+                style: const TextStyle(
+                  color: AppTheme.textPrimary,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            Flexible(
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: options
+                      .map(
+                        (option) => ListTile(
+                          title: Text(
+                            option,
+                            style: const TextStyle(color: AppTheme.textPrimary),
+                          ),
+                          onTap: () => Navigator.pop(context, option),
+                        ),
+                      )
+                      .toList(),
+                ),
+              ),
+            ),
+          ],
         ),
-        itemCount: _novels.length,
-        itemBuilder: (context, index) => _buildNovelCard(_novels[index]),
       ),
+    );
+    if (selected != null && mounted) {
+      setState(() => onSelected(selected));
+      _scrollToTop();
+    }
+  }
+
+  Future<void> _showAllFilters() async {
+    await _showFilterOptions(
+      title: 'Kategori',
+      options: const [
+        'Semua',
+        'Fantasi',
+        'Romantis',
+        'Isekai',
+        'Wuxia',
+        'Horor',
+        'Kerajaan',
+        'Kampus',
+        'Fiksi Ilmiah',
+        'Misteri',
+      ],
+      onSelected: (value) {
+        _searchController.clear();
+        _selectedCategory = value;
+      },
     );
   }
 
   // --- BAGIAN INI SUDAH DIPERBAIKI DAN BERFUNGSI ---
   Widget _buildNovelCard(Map<String, dynamic> novel) {
+    final imagePath = novel['image'] as String;
+    final query = _searchController.text.trim().toLowerCase();
+    final matchingChapter = _matchingChapter(novel, query);
+    final novelTitle = novel['title'] as String;
+    final openChapterDirectly =
+        matchingChapter != null && !novelTitle.toLowerCase().contains(query);
+
     return GestureDetector(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => DetailNovelScreen(
-              title: novel['title'],
-              author: novel['author'],
-              imageUrl: novel['image'],
-              genre: novel['genre'],
-              synopsis: novel['synopsis'] ?? 'Sinopsis belum tersedia.',
-              content: novel['content'] ?? 'Cerita belum tersedia.',
+      onTap: () async {
+        if (openChapterDirectly) {
+          final chapters = NovelCatalog.chaptersFor(novel);
+          await Navigator.push<void>(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ReaderScreen(
+                title: novelTitle,
+                content: novel['content'] as String,
+                chapters: chapters,
+                initialChapter:
+                    chapters.indexWhere(
+                      (chapter) => chapter.title == matchingChapter.title,
+                    ) +
+                    1,
+              ),
             ),
-          ),
-        );
+          );
+        } else {
+          await Navigator.push<void>(
+            context,
+            MaterialPageRoute(
+              builder: (context) => DetailNovelScreen(
+                title: novelTitle,
+                author: novel['author'],
+                imageUrl: novel['image'],
+                genre: novel['genre'],
+                synopsis: novel['synopsis'] ?? 'Sinopsis belum tersedia.',
+                content: novel['content'] ?? 'Cerita belum tersedia.',
+                rating: novel['rating'] as String,
+                votes: novel['votes'] as String,
+                status: novel['status'] as String,
+                availableChapterCount: novel['availableChapters'] as int,
+                chapters: NovelCatalog.chaptersFor(novel),
+              ),
+            ),
+          );
+        }
       },
       child: Container(
         decoration: BoxDecoration(
@@ -449,11 +558,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     topLeft: Radius.circular(12),
                     topRight: Radius.circular(12),
                   ),
-                  child: Image.network(
-                    novel['image'],
+                  child: NovelCoverImage(
+                    imageUrl: imagePath,
+                    fallbackTitle: novelTitle,
                     width: double.infinity,
-                    height: 180,
-                    fit: BoxFit.cover,
+                    height: 170,
+                    cacheWidth: 360,
                   ),
                 ),
                 Positioned(
@@ -496,76 +606,109 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 Positioned(
                   top: 8,
                   right: 8,
-                  child: Icon(
-                    Icons.bookmark_border,
-                    size: 20,
-                    color: Colors.white.withValues(alpha: 0.8),
+                  child: IconButton(
+                    tooltip:
+                        _libraryStore.isBookmarked(novel['title'] as String)
+                        ? 'Hapus dari bookmark'
+                        : 'Tambahkan ke bookmark',
+                    onPressed: () => _toggleBookmark(novel),
+                    icon: Icon(
+                      _libraryStore.isBookmarked(novel['title'] as String)
+                          ? Icons.bookmark
+                          : Icons.bookmark_border,
+                      size: 20,
+                      color: Colors.white.withValues(alpha: 0.9),
+                    ),
                   ),
                 ),
               ],
             ),
-            Padding(
-              padding: const EdgeInsets.all(10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    novel['genre'],
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
-                      color: novel['isVip']
-                          ? AppTheme.accentGold
-                          : AppTheme.primary,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    novel['title'],
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                      height: 1.2,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    novel['author'],
-                    style: const TextStyle(
-                      fontSize: 10,
-                      color: AppTheme.textSecondary,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      const Icon(
-                        Icons.star,
-                        size: 12,
-                        color: AppTheme.accentGold,
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      novel['genre'],
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                        color: novel['isVip']
+                            ? AppTheme.accentGold
+                            : AppTheme.primary,
                       ),
-                      const SizedBox(width: 4),
-                      Text(
-                        '${novel['rating']} (${novel['votes']})',
-                        style: const TextStyle(
-                          fontSize: 10,
-                          color: AppTheme.textSecondary,
+                    ),
+                    const SizedBox(height: 4),
+                    if (matchingChapter != null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 4),
+                        child: Text(
+                          'Bab cocok: ${matchingChapter.title}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 10,
+                            color: AppTheme.accentGold,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
-                      const Spacer(),
-                      Text(
-                        novel['chapters'],
-                        style: const TextStyle(
-                          fontSize: 10,
-                          color: AppTheme.textSecondary,
-                        ),
+                    Text(
+                      novel['title'],
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                        height: 1.2,
                       ),
-                    ],
-                  ),
-                ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      novel['author'],
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: AppTheme.textSecondary,
+                      ),
+                    ),
+                    const Spacer(),
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.star,
+                          size: 12,
+                          color: AppTheme.accentGold,
+                        ),
+                        const SizedBox(width: 4),
+                        Expanded(
+                          child: Text(
+                            '${novel['rating']} (${novel['votes']})',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 10,
+                              color: AppTheme.textSecondary,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          '${novel['availableChapters']} Bab',
+                          style: const TextStyle(
+                            fontSize: 10,
+                            color: AppTheme.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

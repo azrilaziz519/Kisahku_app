@@ -1,29 +1,42 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'login_screen.dart'; // Pastikan file login_screen.dart ada di folder screens
+
+import '../main.dart';
+import '../services/auth_service.dart';
+import 'login_screen.dart';
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key});
+  const SplashScreen({
+    super.key,
+    this.checkAutoLogin,
+    this.splashDuration = const Duration(milliseconds: 2200),
+  });
+
+  final Future<bool> Function()? checkAutoLogin;
+  final Duration splashDuration;
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMixin {
-  late AnimationController _pulseController;
-  late AnimationController _rotateController;
-  late Animation<double> _pulseAnimation;
+class _SplashScreenState extends State<SplashScreen>
+    with TickerProviderStateMixin {
+  late final AnimationController _pulseController;
+  late final AnimationController _rotateController;
+  late final Animation<double> _pulseAnimation;
+  final AuthService _authService = AuthService();
 
   @override
   void initState() {
     super.initState();
-    
+
     // Animasi 1: Logo berdenyut (bernapas)
     _pulseController = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 3), // Sedikit dipercepat agar tidak terlalu lama
+      duration: const Duration(seconds: 3),
     )..repeat(reverse: true);
-    
+
     _pulseAnimation = Tween<double>(begin: 0.95, end: 1.05).animate(
       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
     );
@@ -34,15 +47,32 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
       duration: const Duration(seconds: 8),
     )..repeat();
 
-    // Pindah ke Login setelah 3.5 detik
-    Timer(const Duration(milliseconds: 3500), () {
-      if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (_) => LoginScreen()),
-        );
-      }
-    });
+    unawaited(_resolveInitialRoute());
+  }
+
+  Future<void> _resolveInitialRoute() async {
+    final minimumDelay = Future<void>.delayed(widget.splashDuration);
+    final authCheck = (widget.checkAutoLogin ?? _authService.shouldAutoLogin)();
+
+    var shouldEnterHome = false;
+    try {
+      final results = await Future.wait<Object?>([minimumDelay, authCheck]);
+      shouldEnterHome = results[1] == true;
+    } catch (error, stackTrace) {
+      debugPrint('Splash route resolution failed: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      await minimumDelay;
+      shouldEnterHome = false;
+    }
+
+    if (!mounted) return;
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            shouldEnterHome ? const MainNavigation() : const LoginScreen(),
+      ),
+    );
   }
 
   @override
@@ -55,11 +85,11 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0B0914), // Latar gelap
+      backgroundColor: const Color(0xFF0B0914),
       body: Center(
         child: SizedBox(
-          width: 350,
-          height: 350,
+          width: 320,
+          height: 320,
           child: Stack(
             alignment: Alignment.center,
             children: [
@@ -67,7 +97,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
               RotationTransition(
                 turns: _rotateController,
                 child: CustomPaint(
-                  size: const Size(320, 320),
+                  size: const Size(300, 300),
                   painter: GlowRingPainter(),
                 ),
               ),
@@ -76,11 +106,11 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
               ScaleTransition(
                 scale: _pulseAnimation,
                 child: Image.asset(
-                  'assets/splash_logo.png', // Pastikan gambar ini ada di folder assets
-                  width: 250,
+                  'assets/splash_logo.png',
+                  width: 240,
+                  cacheWidth: 480,
                   fit: BoxFit.contain,
                   errorBuilder: (context, error, stackTrace) {
-                    // Jika gambar tidak ditemukan, tampilkan ikon buku emas sebagai gantinya
                     return const Icon(
                       Icons.menu_book_rounded,
                       size: 120,

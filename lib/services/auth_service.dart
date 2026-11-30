@@ -1,24 +1,71 @@
+import 'dart:async';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 import 'package:flutter/foundation.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../firebase_options.dart';
+
 class AuthService {
+  static Future<bool>? _firebaseInitFuture;
+  static Future<void>? _googleSignInInitFuture;
+  static bool _googleSignInInitialized = false;
+
   FirebaseAuth get _auth => FirebaseAuth.instance;
   bool get isFirebaseInitialized => Firebase.apps.isNotEmpty;
+  User? get currentUser => isFirebaseInitialized ? _auth.currentUser : null;
 
-  void _ensureFirebaseInitialized() {
+  Stream<User?> get authStateChanges async* {
     if (!isFirebaseInitialized) {
+      final ready = await initializeFirebase();
+      if (!ready) {
+        yield null;
+        return;
+      }
+    }
+    yield* _auth.authStateChanges();
+  }
+
+  /// Initializes Firebase safely without throwing or blocking startup forever.
+  static Future<bool> initializeFirebase({
+    Duration timeout = const Duration(seconds: 20),
+  }) {
+    if (Firebase.apps.isNotEmpty) {
+      return Future<bool>.value(true);
+    }
+
+    return _firebaseInitFuture ??= () async {
+      try {
+        await Firebase.initializeApp(
+          options: DefaultFirebaseOptions.currentPlatform,
+        ).timeout(timeout);
+        debugPrint('Firebase initialized successfully.');
+        return true;
+      } catch (error, stackTrace) {
+        if (Firebase.apps.isNotEmpty) {
+          return true;
+        }
+        debugPrint('Firebase initialization failed: $error');
+        debugPrintStack(stackTrace: stackTrace);
+        _firebaseInitFuture = null;
+        return false;
+      }
+    }();
+  }
+
+  Future<void> _ensureFirebaseInitialized() async {
+    if (isFirebaseInitialized) return;
+    final initialized = await initializeFirebase();
+    if (!initialized) {
       throw AuthException(
-        'Firebase belum siap. Tunggu beberapa saat lalu coba lagi.',
+        'Firebase belum siap. Periksa koneksi internet lalu coba lagi.',
       );
     }
   }
 
   final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
-
-  bool _googleSignInInitialized = false;
 
   // 🔑 PASTIKAN WEB CLIENT ID ANDA SUDAH BENAR DI SINI
   static const String _webClientId =
@@ -42,6 +89,23 @@ class AuthService {
     await prefs.setBool('isLoggedIn', false);
   }
 
+  /// Checks whether the user should be routed straight to the main app.
+  Future<bool> shouldAutoLogin() async {
+    final initialized = await initializeFirebase();
+    if (!initialized) return false;
+
+    final hasSession = await checkSession();
+    final user = currentUser;
+    if (hasSession && user != null) {
+      return true;
+    }
+
+    if (!hasSession && user != null) {
+      await signOut();
+    }
+    return false;
+  }
+
   // ==========================================
   // 1. FUNGSI LOGIN DENGAN EMAIL
   // ==========================================
@@ -50,7 +114,7 @@ class AuthService {
     required String password,
   }) async {
     try {
-      _ensureFirebaseInitialized();
+      await _ensureFirebaseInitialized();
       final credential = await _auth.signInWithEmailAndPassword(
         email: email,
         password: password,
@@ -70,7 +134,7 @@ class AuthService {
     required String password,
   }) async {
     try {
-      _ensureFirebaseInitialized();
+      await _ensureFirebaseInitialized();
       final credential = await _auth.createUserWithEmailAndPassword(
         email: email,
         password: password,
@@ -92,7 +156,7 @@ class AuthService {
   // ==========================================
   Future<void> resetPassword(String email) async {
     try {
-      _ensureFirebaseInitialized();
+      await _ensureFirebaseInitialized();
       await _auth.sendPasswordResetEmail(email: email);
     } on FirebaseAuthException catch (e) {
       throw _mapFirebaseAuthError(e);
@@ -106,9 +170,12 @@ class AuthService {
     if (_googleSignInInitialized) return;
 
     try {
-      await _googleSignIn.initialize(serverClientId: _webClientId);
+      await (_googleSignInInitFuture ??= _googleSignIn.initialize(
+        serverClientId: _webClientId,
+      ));
       _googleSignInInitialized = true;
     } catch (e) {
+      _googleSignInInitFuture = null;
       debugPrint('GoogleSignIn initialization failed: $e');
       throw AuthException(
         'Gagal menginisialisasi Google Sign-In. '
@@ -119,7 +186,7 @@ class AuthService {
 
   Future<UserCredential> signInWithGoogle() async {
     try {
-      _ensureFirebaseInitialized();
+      await _ensureFirebaseInitialized();
       await _ensureGoogleSignInInitialized();
 
       final GoogleSignInAccount googleUser = await _googleSignIn.authenticate();
@@ -135,6 +202,13 @@ class AuthService {
       debugPrint('GoogleSignInException: ${e.code} - ${e.description}');
       if (e.code == GoogleSignInExceptionCode.canceled) {
         throw AuthException('Login Google dibatalkan.');
+      }
+      final desc = (e.description ?? '').toLowerCase();
+      if (desc.contains('no credential')) {
+        throw AuthException(
+          'Akun Google tidak tersedia di perangkat/emulator ini. '
+          'Pastikan Anda sudah login akun Google di Pengaturan Android lalu coba lagi.',
+        );
       }
       throw AuthException(
         'Gagal login Google (${e.code}). '

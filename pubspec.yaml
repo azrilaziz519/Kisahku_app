@@ -60,6 +60,8 @@ flutter:
 
   assets:
     - assets/splash_logo.png
+    - assets/novel_covers/
+    - assets/story_illustrations/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

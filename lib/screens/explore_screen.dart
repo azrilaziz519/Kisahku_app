@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/novel_catalog.dart';
+import '../services/auth_service.dart';
 import '../services/reading_library_store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/coin_badge.dart';
@@ -10,10 +11,16 @@ import 'detail_novel_screen.dart';
 import 'reader_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
-  const ExploreScreen({super.key, this.onTopUpTap, this.onProfileTap});
+  const ExploreScreen({
+    super.key,
+    this.onTopUpTap,
+    this.onProfileTap,
+    this.authService,
+  });
 
   final VoidCallback? onTopUpTap;
   final VoidCallback? onProfileTap;
+  final AuthService? authService;
 
   @override
   ExploreScreenState createState() => ExploreScreenState();
@@ -233,7 +240,11 @@ class ExploreScreenState extends State<ExploreScreen> {
           const Spacer(),
           CoinBadge(showAddIcon: true, onTap: widget.onTopUpTap),
           const SizedBox(width: 12),
-          UserAvatar(radius: 18, onTap: widget.onProfileTap),
+          UserAvatar(
+            radius: 18,
+            onTap: widget.onProfileTap,
+            authService: widget.authService,
+          ),
         ],
       ),
     );

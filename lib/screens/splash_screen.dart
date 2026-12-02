@@ -11,10 +11,12 @@ class SplashScreen extends StatefulWidget {
     super.key,
     this.checkAutoLogin,
     this.splashDuration = const Duration(milliseconds: 2200),
+    this.authService,
   });
 
   final Future<bool> Function()? checkAutoLogin;
   final Duration splashDuration;
+  final AuthService? authService;
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -25,7 +27,7 @@ class _SplashScreenState extends State<SplashScreen>
   late final AnimationController _pulseController;
   late final AnimationController _rotateController;
   late final Animation<double> _pulseAnimation;
-  final AuthService _authService = AuthService();
+  AuthService get _authService => widget.authService ?? AuthService();
 
   @override
   void initState() {
@@ -70,7 +72,9 @@ class _SplashScreenState extends State<SplashScreen>
       context,
       MaterialPageRoute<void>(
         builder: (_) =>
-            shouldEnterHome ? const MainNavigation() : const LoginScreen(),
+            shouldEnterHome
+            ? MainNavigation(authService: widget.authService)
+            : const LoginScreen(),
       ),
     );
   }

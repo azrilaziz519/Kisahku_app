@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:kisahku_app/screens/explore_screen.dart';
 
+import 'support/fake_auth_service.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -11,7 +13,9 @@ void main() {
   });
 
   testWidgets('finds a novel by one of its chapter titles', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: ExploreScreen()));
+    await tester.pumpWidget(
+      MaterialApp(home: ExploreScreen(authService: FakeAuthService())),
+    );
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextField), 'Gerbang yang Berbisik');
@@ -20,6 +24,10 @@ void main() {
     expect(find.text('Peta Tanpa Nama'), findsOneWidget);
     expect(find.text('Bab cocok: Gerbang yang Berbisik'), findsOneWidget);
     await tester.tap(find.text('Peta Tanpa Nama'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Buka bab terkunci?'), findsOneWidget);
+    await tester.tap(find.text('Buka Bab'));
     await tester.pumpAndSettle();
 
     expect(find.text('BAB 2'), findsOneWidget);
@@ -33,7 +41,9 @@ void main() {
   testWidgets('opens a matching chapter from an existing novel', (
     tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: ExploreScreen()));
+    await tester.pumpWidget(
+      MaterialApp(home: ExploreScreen(authService: FakeAuthService())),
+    );
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextField), 'Kunci di Balik Cermin');
@@ -43,6 +53,10 @@ void main() {
     await tester.tap(find.text('Gadis dari Masa Lalu'));
     await tester.pumpAndSettle();
 
+    expect(find.text('Buka bab terkunci?'), findsOneWidget);
+    await tester.tap(find.text('Buka Bab'));
+    await tester.pumpAndSettle();
+
     expect(find.text('BAB 2'), findsOneWidget);
     expect(find.text('Kunci di Balik Cermin'), findsOneWidget);
   });
@@ -50,7 +64,9 @@ void main() {
   testWidgets('opens a new novel from Explore and reads its first chapter', (
     tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: ExploreScreen()));
+    await tester.pumpWidget(
+      MaterialApp(home: ExploreScreen(authService: FakeAuthService())),
+    );
     await tester.pumpAndSettle();
 
     final title = find.text('Mahkota Pasir');
@@ -76,7 +92,9 @@ void main() {
   testWidgets('category and trending filters immediately update novels', (
     tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: ExploreScreen()));
+    await tester.pumpWidget(
+      MaterialApp(home: ExploreScreen(authService: FakeAuthService())),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.byTooltip('Filter novel'));

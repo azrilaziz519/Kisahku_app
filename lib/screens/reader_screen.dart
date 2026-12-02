@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../data/novel_catalog.dart';
 import '../services/reading_library_store.dart';
 import '../theme/app_theme.dart';
+import '../widgets/chapter_unlock_prompt.dart';
 
 class ReaderScreen extends StatefulWidget {
   static const alkimiaNovelTitle = NovelCatalog.alkimiaTitle;
@@ -32,19 +32,6 @@ class ReaderScreen extends StatefulWidget {
 }
 
 class _ReaderScreenState extends State<ReaderScreen> {
-  static Future<Set<String>>? _bundledAssetsFuture;
-
-  static Future<Set<String>> _loadBundledAssets() {
-    return _bundledAssetsFuture ??= () async {
-      try {
-        final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-        return manifest.listAssets().toSet();
-      } catch (_) {
-        return const <String>{};
-      }
-    }();
-  }
-
   late int _currentChapter = widget.initialChapter;
   final ReadingLibraryStore _libraryStore = ReadingLibraryStore.instance;
   final ScrollController _scrollController = ScrollController();
@@ -82,12 +69,57 @@ class _ReaderScreenState extends State<ReaderScreen> {
     };
   }
 
+  Widget _buildChapterIllustration(String? imageUrl) {
+    final novelCover = NovelCatalog.findByTitle(widget.title)?['image'];
+    final fallbackImage = novelCover is String
+        ? novelCover
+        : 'assets/novel_covers/image.png';
+    final illustration = imageUrl ?? fallbackImage;
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: AspectRatio(
+          aspectRatio: 3 / 4,
+          child: Image.asset(
+            illustration,
+            width: double.infinity,
+            cacheWidth: 720,
+            fit: BoxFit.contain,
+            errorBuilder: (context, error, stackTrace) => Image.asset(
+              fallbackImage,
+              width: double.infinity,
+              cacheWidth: 720,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => Image.asset(
+                'assets/novel_covers/image.png',
+                width: double.infinity,
+                cacheWidth: 720,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) =>
+                    const SizedBox.shrink(),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   void initState() {
     super.initState();
     _libraryStore.addListener(_onStoreChanged);
     if (widget.resumeProgress) {
       _restoreProgress();
+    } else if (_currentChapter > 1) {
+      final requestedChapter = _currentChapter;
+      _currentChapter = 1;
+      _persistProgress(1);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _changeChapter(requestedChapter);
+      });
     } else {
       _persistProgress(_currentChapter);
     }
@@ -107,7 +139,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
         return;
       }
       final chapter = savedChapter.clamp(1, _totalChapters).toInt();
-      setState(() => _currentChapter = chapter);
+      await _changeChapter(chapter);
     } catch (error, stackTrace) {
       debugPrint('Failed to restore reading progress: $error');
       debugPrintStack(stackTrace: stackTrace);
@@ -127,8 +159,15 @@ class _ReaderScreenState extends State<ReaderScreen> {
     }
   }
 
-  void _changeChapter(int newChapter) {
+  Future<void> _changeChapter(int newChapter) async {
     if (newChapter < 1 || newChapter > _totalChapters) return;
+    final chapterAccessGranted = await requestChapterAccess(
+      context: context,
+      store: _libraryStore,
+      novelTitle: widget.title,
+      chapter: newChapter,
+    );
+    if (!chapterAccessGranted || !mounted) return;
     setState(() => _currentChapter = newChapter);
     if (_scrollController.hasClients) {
       _scrollController.jumpTo(0);
@@ -361,6 +400,10 @@ class _ReaderScreenState extends State<ReaderScreen> {
                     final chapterNum = index + 1;
                     final isCurrent = chapterNum == _currentChapter;
                     final chapter = _chapterData(chapterNum);
+                    final isUnlocked = _libraryStore.isChapterUnlocked(
+                      widget.title,
+                      chapterNum,
+                    );
                     return ListTile(
                       onTap: () {
                         Navigator.pop(context);
@@ -375,12 +418,34 @@ class _ReaderScreenState extends State<ReaderScreen> {
                               : FontWeight.normal,
                         ),
                       ),
-                      trailing: isCurrent
+                      trailing: isCurrent && isUnlocked
                           ? const Icon(
                               Icons.play_arrow,
                               color: AppTheme.accentGold,
                             )
-                          : null,
+                          : isUnlocked
+                          ? const Icon(
+                              Icons.chevron_right,
+                              color: AppTheme.textSecondary,
+                            )
+                          : Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  '${ReadingLibraryStore.chapterUnlockCost}',
+                                  style: const TextStyle(
+                                    color: AppTheme.accentGold,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                                const SizedBox(width: 4),
+                                const Icon(
+                                  Icons.lock_outline,
+                                  color: AppTheme.accentGold,
+                                  size: 18,
+                                ),
+                              ],
+                            ),
                     );
                   },
                 ),
@@ -418,20 +483,12 @@ class _ReaderScreenState extends State<ReaderScreen> {
         actions: [
           IconButton(
             tooltip: 'Pengaturan baca',
-            icon: Icon(
-              Icons.text_fields_rounded,
-              color: titleColor,
-              size: 22,
-            ),
+            icon: Icon(Icons.text_fields_rounded, color: titleColor, size: 22),
             onPressed: _showReaderSettings,
           ),
           IconButton(
             tooltip: 'Daftar bab',
-            icon: Icon(
-              Icons.format_list_bulleted,
-              color: titleColor,
-              size: 24,
-            ),
+            icon: Icon(Icons.format_list_bulleted, color: titleColor, size: 24),
             onPressed: _showChapterList,
           ),
         ],
@@ -462,10 +519,9 @@ class _ReaderScreenState extends State<ReaderScreen> {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: (_isVipNovel
-                              ? AppTheme.accentGold
-                              : AppTheme.primary)
-                          .withValues(alpha: 0.18),
+                      color:
+                          (_isVipNovel ? AppTheme.accentGold : AppTheme.primary)
+                              .withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
@@ -515,33 +571,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                       fontFamily: 'serif',
                     ),
                   ),
-                  if (illustration != null)
-                    FutureBuilder<Set<String>>(
-                      future: _loadBundledAssets(),
-                      builder: (context, snapshot) {
-                        final assets = snapshot.data;
-                        if (assets == null || !assets.contains(illustration)) {
-                          return const SizedBox.shrink();
-                        }
-                        return Padding(
-                          padding: const EdgeInsets.only(top: 16),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
-                            child: AspectRatio(
-                              aspectRatio: 3 / 4,
-                              child: Image.asset(
-                                illustration,
-                                width: double.infinity,
-                                cacheWidth: 720,
-                                fit: BoxFit.contain,
-                                errorBuilder: (context, error, stackTrace) =>
-                                    const SizedBox.shrink(),
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
+                  _buildChapterIllustration(illustration),
                   const SizedBox(height: 24),
                   Text(
                     chapterContent,
@@ -649,7 +679,12 @@ class _ReaderScreenState extends State<ReaderScreen> {
                                 style: TextStyle(fontSize: 8),
                               ),
                               Text(
-                                'Bab ${_currentChapter + 1}',
+                                _libraryStore.isChapterUnlocked(
+                                      widget.title,
+                                      _currentChapter + 1,
+                                    )
+                                    ? 'Bab ${_currentChapter + 1}'
+                                    : '${ReadingLibraryStore.chapterUnlockCost} Koin',
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
@@ -662,7 +697,12 @@ class _ReaderScreenState extends State<ReaderScreen> {
                           ),
                           const SizedBox(width: 4),
                           Icon(
-                            Icons.chevron_right,
+                            _libraryStore.isChapterUnlocked(
+                                  widget.title,
+                                  _currentChapter + 1,
+                                )
+                                ? Icons.chevron_right
+                                : Icons.lock_outline,
                             size: 16,
                             color: _currentChapter < _totalChapters
                                 ? Colors.black

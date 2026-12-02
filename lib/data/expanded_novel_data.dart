@@ -19,6 +19,7 @@ class NovelStory {
     required this.isVip,
     required this.chapters,
     this.assetSlugOverride,
+    this.coverAssetSlugOverride,
   });
 
   final String title;
@@ -28,6 +29,7 @@ class NovelStory {
   final bool isVip;
   final List<NovelChapter> chapters;
   final String? assetSlugOverride;
+  final String? coverAssetSlugOverride;
 
   String get assetSlug =>
       assetSlugOverride ??
@@ -39,7 +41,7 @@ class NovelStory {
   Map<String, dynamic> toNovelMap() => {
     'title': title,
     'author': author,
-    'image': 'assets/novel_covers/$assetSlug.png',
+    'image': 'assets/novel_covers/${coverAssetSlugOverride ?? assetSlug}.png',
     'genre': genre,
     'rating': 'Baru',
     'votes': 'Cerita orisinal',
@@ -64,6 +66,7 @@ const List<NovelStory> additionalNovelStories = [
   NovelStory(
     title: 'Peta Tanpa Nama',
     assetSlugOverride: 'kota_yang_mengingat_nama',
+    coverAssetSlugOverride: 'peta_tanpa_nama',
     author: 'Nara Wisesa',
     genre: 'Fantasi • Misteri',
     synopsis: 'Juru tulis muda menemukan kota yang menghapus nama warganya dari ingatan. Untuk menghentikan kutukan, ia harus menulis kembali sejarah yang sengaja disembunyikan.',

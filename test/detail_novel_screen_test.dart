@@ -50,6 +50,11 @@ void main() {
     await tester.tap(chapterTwo);
     await tester.pumpAndSettle();
 
+    expect(find.text('Buka bab terkunci?'), findsOneWidget);
+    expect(find.text('Buka Bab'), findsOneWidget);
+    await tester.tap(find.text('Buka Bab'));
+    await tester.pumpAndSettle();
+
     expect(find.text('BAB 2'), findsOneWidget);
     expect(find.text('Pertemuan Kedua'), findsOneWidget);
     expect(find.text('SERIAL GRATIS'), findsOneWidget);

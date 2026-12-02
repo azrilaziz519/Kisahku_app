@@ -36,10 +36,35 @@ void main() {
 
     final initialCoins = store.coinBalance;
     await store.addCoins(100);
+    final coinsBeforeUnlock = store.coinBalance;
+    expect(store.isChapterUnlocked(novel.title, 2), isFalse);
+    expect(await store.unlockChapter(novel.title, 2), isTrue);
+    expect(store.isChapterUnlocked(novel.title, 2), isTrue);
+    expect(store.coinBalance, coinsBeforeUnlock - 20);
+    expect(await store.unlockChapter(novel.title, 2), isTrue);
+    expect(store.coinBalance, coinsBeforeUnlock - 20);
+
     await store.updateReaderPreferences(fontSize: 18, theme: 'sepia');
 
-    expect(store.coinBalance, initialCoins + 100);
+    expect(store.coinBalance, initialCoins + 80);
     expect(store.readerFontSize, 18);
     expect(store.readerTheme, 'sepia');
+
+    final unlockedChapters = jsonDecode(
+      preferences.getString('reading_library_unlocked_chapters')!,
+    ) as Map<String, dynamic>;
+    expect(unlockedChapters[novel.title], [2]);
+
+    var chapterToDrainCoins = 3;
+    while (store.coinBalance >= ReadingLibraryStore.chapterUnlockCost) {
+      await store.unlockChapter(novel.title, chapterToDrainCoins);
+      chapterToDrainCoins++;
+    }
+    final balanceBeforeInsufficientUnlock = store.coinBalance;
+    expect(
+      await store.unlockChapter(novel.title, chapterToDrainCoins),
+      isFalse,
+    );
+    expect(store.coinBalance, balanceBeforeInsufficientUnlock);
   });
 }

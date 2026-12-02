@@ -19,11 +19,13 @@ class DashboardScreen extends StatefulWidget {
     this.onProfileTap,
     this.onExploreTap,
     this.onTopUpTap,
+    this.authService,
   });
 
   final VoidCallback? onProfileTap;
   final VoidCallback? onExploreTap;
   final VoidCallback? onTopUpTap;
+  final AuthService? authService;
 
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
@@ -32,7 +34,7 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   String _selectedCategory = 'Semua';
   final ReadingLibraryStore _libraryStore = ReadingLibraryStore.instance;
-  final AuthService _authService = AuthService();
+  late final AuthService _authService;
   Map<String, dynamic> get _featuredNovel =>
       NovelCatalog.byTitle(_featuredNovelTitle);
 
@@ -96,6 +98,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
     super.initState();
+    _authService = widget.authService ?? AuthService();
     _libraryStore.addListener(_handleLibraryChange);
     _loadReadingProgress();
   }

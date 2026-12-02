@@ -36,7 +36,9 @@ class KisahKuApp extends StatelessWidget {
 // WIDGET NAVIGASI UTAMA (BOTTOM NAV)
 // ==========================================
 class MainNavigation extends StatefulWidget {
-  const MainNavigation({super.key});
+  const MainNavigation({super.key, this.authService});
+
+  final AuthService? authService;
 
   @override
   State<MainNavigation> createState() => _MainNavigationState();
@@ -67,18 +69,24 @@ class _MainNavigationState extends State<MainNavigation> {
         onProfileTap: () => _selectTab(4),
         onExploreTap: () => _selectTab(1),
         onTopUpTap: () => _selectTab(3),
+        authService: widget.authService,
       ),
       1 => ExploreScreen(
         key: _exploreKey,
         onTopUpTap: () => _selectTab(3),
         onProfileTap: () => _selectTab(4),
+        authService: widget.authService,
       ),
       2 => LibraryScreen(
         onTopUpTap: () => _selectTab(3),
         onProfileTap: () => _selectTab(4),
+        authService: widget.authService,
       ),
       3 => const TopUpScreen(),
-      4 => ProfileScreen(onLibraryTap: () => _selectTab(2)),
+      4 => ProfileScreen(
+        onLibraryTap: () => _selectTab(2),
+        authService: widget.authService,
+      ),
       _ => const SizedBox.shrink(),
     };
   }

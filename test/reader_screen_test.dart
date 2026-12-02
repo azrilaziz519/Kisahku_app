@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:kisahku_app/data/novel_catalog.dart';
 import 'package:kisahku_app/screens/reader_screen.dart';
+import 'package:kisahku_app/services/reading_library_store.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -66,6 +67,9 @@ void main() {
     );
     await tester.tap(lastChapter);
     await tester.pumpAndSettle();
+    expect(find.text('Buka bab terkunci?'), findsOneWidget);
+    await tester.tap(find.text('Buka Bab'));
+    await tester.pumpAndSettle();
 
     expect(find.text('BAB 20'), findsOneWidget);
     expect(find.text('Segel yang Baru'), findsOneWidget);
@@ -94,6 +98,9 @@ void main() {
     await tester.tap(find.byIcon(Icons.format_list_bulleted));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Bab 2: Foto Lama'));
+    await tester.pumpAndSettle();
+    expect(find.text('Buka bab terkunci?'), findsOneWidget);
+    await tester.tap(find.text('Buka Bab'));
     await tester.pumpAndSettle();
 
     expect(find.text('Foto Lama'), findsOneWidget);
@@ -127,8 +134,74 @@ void main() {
     );
     await tester.tap(lastChapter);
     await tester.pumpAndSettle();
+    expect(find.text('Buka bab terkunci?'), findsOneWidget);
+    await tester.tap(find.text('Buka Bab'));
+    await tester.pumpAndSettle();
 
     expect(find.text('BAB 20'), findsOneWidget);
     expect(find.text('Arus Baru'), findsOneWidget);
+  });
+
+  testWidgets('shows the selected story chapter illustration', (tester) async {
+    final novel = NovelCatalog.byTitle('Akademi Sihir Sagara');
+    final chapters = NovelCatalog.chaptersFor(novel);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ReaderScreen(
+          title: novel['title'] as String,
+          content: novel['content'] as String,
+          chapters: chapters,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final fallbackImages = tester.widgetList<Image>(
+      find.byWidgetPredicate((widget) {
+        if (widget is! Image) return false;
+        final provider = widget.image;
+        final imageProvider = provider is ResizeImage
+            ? provider.imageProvider
+            : provider;
+        return imageProvider is AssetImage &&
+            imageProvider.assetName ==
+                'assets/story_illustrations/akademi_sihir_sagara_bab_01.png';
+      }),
+    );
+    expect(fallbackImages, isNotEmpty);
+  });
+
+  testWidgets('offers top up when the reader has insufficient coins', (
+    tester,
+  ) async {
+    final store = ReadingLibraryStore.instance;
+    await store.load();
+    var chapterToUnlock = 2;
+    while (store.coinBalance >= ReadingLibraryStore.chapterUnlockCost) {
+      await store.unlockChapter('Cerita Penghabis Koin', chapterToUnlock);
+      chapterToUnlock++;
+    }
+
+    final novel = NovelCatalog.byTitle('Akademi Sihir Sagara');
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ReaderScreen(
+          title: novel['title'] as String,
+          content: novel['content'] as String,
+          chapters: NovelCatalog.chaptersFor(novel),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bab 2: Kapal Tanpa Layar'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Koin tidak cukup'), findsOneWidget);
+    await tester.tap(find.text('Top Up'));
+    await tester.pumpAndSettle();
+    expect(find.text('Top Up Koin'), findsOneWidget);
   });
 }

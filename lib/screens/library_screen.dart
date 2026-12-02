@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/novel_catalog.dart';
+import '../services/auth_service.dart';
 import '../services/reading_library_store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/coin_badge.dart';
@@ -9,10 +10,16 @@ import '../widgets/user_avatar.dart';
 import 'reader_screen.dart';
 
 class LibraryScreen extends StatefulWidget {
-  const LibraryScreen({super.key, this.onTopUpTap, this.onProfileTap});
+  const LibraryScreen({
+    super.key,
+    this.onTopUpTap,
+    this.onProfileTap,
+    this.authService,
+  });
 
   final VoidCallback? onTopUpTap;
   final VoidCallback? onProfileTap;
+  final AuthService? authService;
 
   @override
   State<LibraryScreen> createState() => _LibraryScreenState();
@@ -251,7 +258,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
           ),
           CoinBadge(compact: true, onTap: widget.onTopUpTap),
           const SizedBox(width: 8),
-          UserAvatar(radius: 16, onTap: widget.onProfileTap),
+          UserAvatar(
+            radius: 16,
+            onTap: widget.onProfileTap,
+            authService: widget.authService,
+          ),
         ],
       ),
     );

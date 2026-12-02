@@ -66,12 +66,15 @@ class ReadingLibraryStore extends ChangeNotifier {
   static const _progressKey = 'reading_library_progress';
   static const _recentKey = 'reading_library_recent';
   static const _coinsKey = 'reading_library_coins';
+  static const _unlockedChaptersKey = 'reading_library_unlocked_chapters';
   static const _fontSizeKey = 'reading_library_font_size';
   static const _readerThemeKey = 'reading_library_reader_theme';
   static const int defaultCoins = 340;
+  static const int chapterUnlockCost = 20;
 
   final Map<String, SavedNovel> _bookmarks = {};
   final Map<String, int> _progress = {};
+  final Map<String, Set<int>> _unlockedChapters = {};
   final List<String> _recentTitles = [];
   int _coinBalance = defaultCoins;
   double _readerFontSize = 16.0;
@@ -91,6 +94,9 @@ class ReadingLibraryStore extends ChangeNotifier {
   bool isBookmarked(String title) => _bookmarks.containsKey(title);
 
   int? lastReadChapter(String title) => _progress[title];
+
+  bool isChapterUnlocked(String title, int chapter) =>
+      chapter <= 1 || (_unlockedChapters[title]?.contains(chapter) ?? false);
 
   Future<void> load() async {
     if (_loaded) return;
@@ -122,6 +128,24 @@ class ReadingLibraryStore extends ChangeNotifier {
     final savedCoins = preferences.getInt(_coinsKey);
     if (savedCoins != null && savedCoins >= 0) {
       _coinBalance = savedCoins;
+    }
+
+    final unlockedChaptersJson = preferences.getString(_unlockedChaptersKey);
+    if (unlockedChaptersJson != null) {
+      final decodedChapters = jsonDecode(unlockedChaptersJson);
+      if (decodedChapters is! Map<String, dynamic>) {
+        throw const FormatException('Unlocked chapters must be a JSON object.');
+      }
+      for (final entry in decodedChapters.entries) {
+        final chapters = entry.value;
+        if (chapters is! List<dynamic> ||
+            chapters.any((chapter) => chapter is! int || chapter < 2)) {
+          throw FormatException(
+            'Unlocked chapters for "${entry.key}" are invalid.',
+          );
+        }
+        _unlockedChapters[entry.key] = chapters.cast<int>().toSet();
+      }
     }
 
     final savedFontSize = preferences.getDouble(_fontSizeKey);
@@ -236,6 +260,72 @@ class ReadingLibraryStore extends ChangeNotifier {
       rethrow;
     }
     notifyListeners();
+  }
+
+  Future<bool> unlockChapter(String title, int chapter) async {
+    if (title.trim().isEmpty || chapter < 1) {
+      throw ArgumentError('A title and positive chapter number are required.');
+    }
+    if (chapter == 1) return true;
+
+    await load();
+    if (isChapterUnlocked(title, chapter)) return true;
+    if (_coinBalance < chapterUnlockCost) return false;
+
+    final previousBalance = _coinBalance;
+    final previousChapters = {
+      for (final entry in _unlockedChapters.entries)
+        entry.key: Set<int>.from(entry.value),
+    };
+    final preferences = await SharedPreferences.getInstance();
+    final previousEncodedChapters = jsonEncode(
+      previousChapters.map(
+        (novelTitle, chapters) =>
+            MapEntry(novelTitle, (chapters.toList()..sort())),
+      ),
+    );
+    final unlocked = _unlockedChapters.putIfAbsent(title, () => <int>{});
+    unlocked.add(chapter);
+    _coinBalance -= chapterUnlockCost;
+    var chaptersSaved = false;
+    var balanceWriteAttempted = false;
+
+    try {
+      final encodedChapters = jsonEncode(
+        _unlockedChapters.map(
+          (novelTitle, chapters) =>
+              MapEntry(novelTitle, (chapters.toList()..sort())),
+        ),
+      );
+      if (!await preferences.setString(_unlockedChaptersKey, encodedChapters)) {
+        throw StateError('Could not save unlocked chapters.');
+      }
+      chaptersSaved = true;
+      balanceWriteAttempted = true;
+      if (!await preferences.setInt(_coinsKey, _coinBalance)) {
+        throw StateError('Could not save coin balance for chapter unlock.');
+      }
+    } catch (_) {
+      _coinBalance = previousBalance;
+      _unlockedChapters
+        ..clear()
+        ..addAll(previousChapters);
+      if (chaptersSaved &&
+          !await preferences.setString(
+            _unlockedChaptersKey,
+            previousEncodedChapters,
+          )) {
+        throw StateError('Could not roll back unlocked chapter data.');
+      }
+      if (balanceWriteAttempted &&
+          !await preferences.setInt(_coinsKey, previousBalance)) {
+        throw StateError('Could not roll back coin balance.');
+      }
+      rethrow;
+    }
+
+    notifyListeners();
+    return true;
   }
 
   Future<void> updateReaderPreferences({

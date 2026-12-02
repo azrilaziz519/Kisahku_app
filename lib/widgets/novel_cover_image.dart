@@ -110,7 +110,14 @@ class NovelCoverImage extends StatelessWidget {
         height: height,
         cacheWidth: _resolvedCacheWidth,
         fit: fit,
-        errorBuilder: (context, error, stackTrace) => _buildPlaceholder(),
+        errorBuilder: (context, error, stackTrace) => Image.asset(
+          'assets/novel_covers/image.png',
+          width: width,
+          height: height,
+          cacheWidth: _resolvedCacheWidth,
+          fit: fit,
+          errorBuilder: (context, error, stackTrace) => _buildPlaceholder(),
+        ),
       );
     }
 

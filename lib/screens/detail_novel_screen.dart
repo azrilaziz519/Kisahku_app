@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../data/novel_catalog.dart';
 import '../services/reading_library_store.dart';
 import '../theme/app_theme.dart';
+import '../widgets/chapter_unlock_prompt.dart';
 import '../widgets/novel_cover_image.dart';
 import 'reader_screen.dart';
 import 'topup_screen.dart';
@@ -62,7 +63,17 @@ class _DetailNovelScreenState extends State<DetailNovelScreen> {
     super.dispose();
   }
 
-  void _openChapter(int chapterNumber, {bool resumeProgress = false}) {
+  Future<void> _openChapter(
+    int chapterNumber, {
+    bool resumeProgress = false,
+  }) async {
+    final chapterAccessGranted = await requestChapterAccess(
+      context: context,
+      store: _libraryStore,
+      novelTitle: widget.title,
+      chapter: chapterNumber,
+    );
+    if (!chapterAccessGranted || !mounted) return;
     Navigator.push(
       context,
       MaterialPageRoute<void>(
@@ -425,6 +436,10 @@ class _DetailNovelScreenState extends State<DetailNovelScreen> {
           final chapterNum = index + 1;
           final chapter = chapterList[index];
           final isCurrent = lastRead == chapterNum;
+          final isUnlocked = _libraryStore.isChapterUnlocked(
+            widget.title,
+            chapterNum,
+          );
           return ListTile(
             onTap: () => _openChapter(chapterNum),
             title: Text(
@@ -435,11 +450,33 @@ class _DetailNovelScreenState extends State<DetailNovelScreen> {
                 fontWeight: isCurrent ? FontWeight.bold : FontWeight.w500,
               ),
             ),
-            trailing: Icon(
-              isCurrent ? Icons.play_arrow : Icons.chevron_right,
-              color: isCurrent ? AppTheme.accentGold : AppTheme.textSecondary,
-              size: 20,
-            ),
+            trailing: isCurrent && isUnlocked
+                ? const Icon(Icons.play_arrow, color: AppTheme.accentGold)
+                : isUnlocked
+                ? const Icon(
+                    Icons.chevron_right,
+                    color: AppTheme.textSecondary,
+                    size: 20,
+                  )
+                : Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '${ReadingLibraryStore.chapterUnlockCost}',
+                        style: const TextStyle(
+                          color: AppTheme.accentGold,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      const Icon(
+                        Icons.lock_outline,
+                        color: AppTheme.accentGold,
+                        size: 18,
+                      ),
+                    ],
+                  ),
           );
         },
       ),

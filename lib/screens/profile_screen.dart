@@ -8,21 +8,23 @@ import '../widgets/user_avatar.dart';
 import 'login_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({super.key, this.onLibraryTap});
+  const ProfileScreen({super.key, this.onLibraryTap, this.authService});
 
   final VoidCallback? onLibraryTap;
+  final AuthService? authService;
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  final _authService = AuthService();
+  late final AuthService _authService;
   final _libraryStore = ReadingLibraryStore.instance;
 
   @override
   void initState() {
     super.initState();
+    _authService = widget.authService ?? AuthService();
     _libraryStore.addListener(_onStoreChanged);
     _libraryStore.load().catchError((_) {});
   }

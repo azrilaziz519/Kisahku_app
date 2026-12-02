@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kisahku_app/screens/dashboard_screen.dart';
+import 'support/fake_auth_service.dart';
 
 void main() {
   testWidgets('shows catalog covers and omits placeholder dashboard entries', (
     tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: DashboardScreen()));
+    await tester.pumpWidget(
+      MaterialApp(home: DashboardScreen(authService: FakeAuthService())),
+    );
 
     final coverImages = tester.widgetList<Image>(
       find.byWidgetPredicate((widget) {
@@ -30,7 +33,9 @@ void main() {
   testWidgets('opens the selected catalog novel detail from the dashboard', (
     tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: DashboardScreen()));
+    await tester.pumpWidget(
+      MaterialApp(home: DashboardScreen(authService: FakeAuthService())),
+    );
 
     final novelTitle = find.text('Sang Permaisuri Tirani');
     await tester.scrollUntilVisible(
@@ -48,7 +53,9 @@ void main() {
   testWidgets('filters dashboard novels when selecting a category chip', (
     tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: DashboardScreen()));
+    await tester.pumpWidget(
+      MaterialApp(home: DashboardScreen(authService: FakeAuthService())),
+    );
 
     final romantisChip = find.text('Romantis');
     await tester.ensureVisible(romantisChip);

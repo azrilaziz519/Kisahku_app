@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kisahku_app/screens/dashboard_screen.dart';
 import 'package:kisahku_app/screens/login_screen.dart';
 import 'package:kisahku_app/screens/splash_screen.dart';
+import 'support/fake_auth_service.dart';
 
 void main() {
   testWidgets('routes from SplashScreen to LoginScreen when unauthenticated', (
@@ -13,6 +14,7 @@ void main() {
         home: SplashScreen(
           splashDuration: const Duration(milliseconds: 50),
           checkAutoLogin: () async => false,
+          authService: FakeAuthService(),
         ),
       ),
     );
@@ -31,6 +33,7 @@ void main() {
         home: SplashScreen(
           splashDuration: const Duration(milliseconds: 50),
           checkAutoLogin: () async => true,
+          authService: FakeAuthService(),
         ),
       ),
     );

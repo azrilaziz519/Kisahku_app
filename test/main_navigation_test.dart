@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:kisahku_app/main.dart';
+import 'support/fake_auth_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -13,7 +14,9 @@ void main() {
   testWidgets('Explore tab and system back restore the initial view', (
     tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: MainNavigation()));
+    await tester.pumpWidget(
+      MaterialApp(home: MainNavigation(authService: FakeAuthService())),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.byIcon(Icons.explore));

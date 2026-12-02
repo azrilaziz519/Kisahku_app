@@ -1,9 +1,11 @@
 # Prompt gambar novel KisahKu
 
 Cover Alkimia Jiwa Abadi sudah tersedia di `assets/novel_covers/alkimia_jiwa_abadi.jpg`.
-Buat cover dan ilustrasi berikut dengan gaya visual yang konsisten: ilustrasi digital
-novel webtoon semi-realistis, pencahayaan sinematik, detail ekspresi dan latar yang
-rapi, komposisi jelas pada layar ponsel, tanpa tulisan, logo, bingkai, atau watermark.
+Buat cover dan ilustrasi berikut dengan gaya visual yang konsisten: fotorealistis
+seperti still film live-action, anatomi dan ekspresi manusia alami, tekstur kulit,
+rambut, kain, dan lingkungan yang nyata, pencahayaan sinematik dan depth of field
+halus. Hindari anime, kartun, komik, vektor, lukisan, dan render 3D. Komposisi jelas
+pada layar ponsel, tanpa tulisan, logo, bingkai, atau watermark.
 
 ## Cover novel
 

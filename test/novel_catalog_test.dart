@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -76,10 +78,31 @@ void main() {
     expect(novel['image'], 'assets/novel_covers/peta_tanpa_nama.png');
     final coverData = await rootBundle.load(novel['image'] as String);
     expect(coverData.lengthInBytes, greaterThan(0));
-    expect(
-      chapters.first.illustration,
+    expect(chapters.take(8).map((chapter) => chapter.illustration), [
       'assets/story_illustrations/kota_yang_mengingat_nama_bab_01.png',
-    );
+      'assets/story_illustrations/kota_yang_mengingat_nama_bab_02.png',
+      'assets/story_illustrations/kota_yang_mengingat_nama_bab_03.png',
+      'assets/story_illustrations/kota_yang_mengingat_nama_bab_04.png',
+      'assets/story_illustrations/peta_tanpa_nama_bab_05.jpg',
+      'assets/story_illustrations/peta_tanpa_nama_bab_06.jpg',
+      'assets/story_illustrations/peta_tanpa_nama_bab_07.jpg',
+      'assets/story_illustrations/peta_tanpa_nama_bab_08.jpg',
+    ]);
+    for (final chapter in chapters.take(8)) {
+      final illustrationData = await rootBundle.load(chapter.illustration!);
+      expect(illustrationData.lengthInBytes, greaterThan(0));
+    }
+    for (final chapter in chapters.skip(4).take(4)) {
+      final illustrationData = await rootBundle.load(chapter.illustration!);
+      final codec = await ui.instantiateImageCodec(
+        illustrationData.buffer.asUint8List(),
+      );
+      final frame = await codec.getNextFrame();
+      expect(frame.image.width, 896);
+      expect(frame.image.height, 1200);
+      frame.image.dispose();
+      codec.dispose();
+    }
   });
 
   test('uses its own bundled cover for each generated story', () async {

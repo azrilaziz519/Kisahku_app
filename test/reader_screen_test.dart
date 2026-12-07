@@ -107,6 +107,46 @@ void main() {
     expect(find.text('Rania menemukan sebuah foto.'), findsOneWidget);
   });
 
+  testWidgets('returning to a previous chapter does not use coins', (
+    tester,
+  ) async {
+    const title = 'Cerita Mundur Gratis';
+    const chapters = [
+      NovelChapter(title: 'Bab Satu', content: 'Isi bab satu.'),
+      NovelChapter(title: 'Bab Dua', content: 'Isi bab dua.'),
+      NovelChapter(title: 'Bab Tiga', content: 'Isi bab tiga.'),
+    ];
+    final store = ReadingLibraryStore.instance;
+    await store.load();
+    final initialBalance = store.coinBalance;
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: ReaderScreen(
+          title: title,
+          content: 'Isi bab satu.',
+          chapters: chapters,
+          initialChapter: 3,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Buka bab terkunci?'), findsOneWidget);
+    await tester.tap(find.text('Buka Bab'));
+    await tester.pumpAndSettle();
+    expect(find.text('BAB 3'), findsOneWidget);
+    expect(store.coinBalance, initialBalance - 20);
+
+    await tester.tap(find.text('Sebelumnya'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('BAB 2'), findsOneWidget);
+    expect(find.text('Buka bab terkunci?'), findsNothing);
+    expect(store.coinBalance, initialBalance - 20);
+    expect(store.isChapterUnlocked(title, 2), isTrue);
+  });
+
   testWidgets('opens the twentieth chapter of a new catalog novel', (
     tester,
   ) async {

@@ -328,6 +328,42 @@ class ReadingLibraryStore extends ChangeNotifier {
     return true;
   }
 
+  Future<void> markPreviousChapterAccessible(String title, int chapter) async {
+    if (title.trim().isEmpty || chapter < 1) {
+      throw ArgumentError('A title and positive chapter number are required.');
+    }
+    if (chapter == 1) return;
+
+    await load();
+    if (isChapterUnlocked(title, chapter)) return;
+
+    final previousChapters = {
+      for (final entry in _unlockedChapters.entries)
+        entry.key: Set<int>.from(entry.value),
+    };
+    _unlockedChapters.putIfAbsent(title, () => <int>{}).add(chapter);
+
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      final encodedChapters = jsonEncode(
+        _unlockedChapters.map(
+          (novelTitle, chapters) =>
+              MapEntry(novelTitle, (chapters.toList()..sort())),
+        ),
+      );
+      if (!await preferences.setString(_unlockedChaptersKey, encodedChapters)) {
+        throw StateError('Could not save previous chapter access.');
+      }
+    } catch (_) {
+      _unlockedChapters
+        ..clear()
+        ..addAll(previousChapters);
+      rethrow;
+    }
+
+    notifyListeners();
+  }
+
   Future<void> updateReaderPreferences({
     double? fontSize,
     String? theme,

@@ -161,13 +161,31 @@ class _ReaderScreenState extends State<ReaderScreen> {
 
   Future<void> _changeChapter(int newChapter) async {
     if (newChapter < 1 || newChapter > _totalChapters) return;
-    final chapterAccessGranted = await requestChapterAccess(
-      context: context,
-      store: _libraryStore,
-      novelTitle: widget.title,
-      chapter: newChapter,
-    );
-    if (!chapterAccessGranted || !mounted) return;
+    if (newChapter < _currentChapter) {
+      try {
+        await _libraryStore.markPreviousChapterAccessible(
+          widget.title,
+          newChapter,
+        );
+      } catch (error, stackTrace) {
+        debugPrint('Failed to restore previous chapter access: $error');
+        debugPrintStack(stackTrace: stackTrace);
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Akses bab sebelumnya gagal disimpan.')),
+        );
+        return;
+      }
+    } else {
+      final chapterAccessGranted = await requestChapterAccess(
+        context: context,
+        store: _libraryStore,
+        novelTitle: widget.title,
+        chapter: newChapter,
+      );
+      if (!chapterAccessGranted || !mounted) return;
+    }
+    if (!mounted) return;
     setState(() => _currentChapter = newChapter);
     if (_scrollController.hasClients) {
       _scrollController.jumpTo(0);

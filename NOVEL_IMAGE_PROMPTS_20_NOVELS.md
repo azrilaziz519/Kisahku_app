@@ -16,7 +16,8 @@ tercantum.
    Jangan mengulang potret protagonis dengan pose yang sama.
 4. Tidak perlu memakai cover sebagai referensi karakter. Tafsirkan tampilan
    tokoh secara bebas dan tampilkan tokoh pendukung yang ada di adegan.
-5. Simpan PNG dengan nama dan lokasi persis yang tertera di atas prompt.
+5. Simpan gambar dengan nama dan lokasi persis yang tertera di atas prompt;
+   ikuti ekstensi `.jpg` atau `.png` yang tercantum.
 6. Cover berasio potret 2:3; ilustrasi bab berasio potret 3:4.
 
 ## Peta Tanpa Nama
@@ -61,7 +62,7 @@ Buat satu ilustrasi bab novel fotorealistis seperti still film live-action, deta
 
 ### Bab 5 — Rumah Arsip
 
-`assets/story_illustrations/kota_yang_mengingat_nama_bab_05.png`
+`assets/story_illustrations/peta_tanpa_nama_bab_05.jpg`
 
 ```text
 Buat satu ilustrasi bab novel fotorealistis seperti still film live-action, detail sinematik, anatomi proporsional dan tekstur kulit, rambut, kain, serta lingkungan yang alami; hindari anime, kartun, komik, vektor, lukisan, atau render 3D. Komposisi potret rasio 3:4. Fokus pada satu momen utama, bukan kolase. Tanpa tulisan, huruf, logo, bingkai, atau watermark. Jangan mengulang template potret atau pose yang sama; tafsirkan wajah dan pakaian tokoh secara bebas untuk ilustrasi ini, dan tampilkan tokoh pendukung bila mereka hadir dalam adegan. Gunakan sudut pandang tinggi; susun tokoh dan benda di lokasi agar membentuk pola visual yang menarik. Novel "Peta Tanpa Nama", bab 5 "Rumah Arsip", genre Fantasi • Misteri. Konteks isi bab: Mereka menyelinap ke rumah arsip yang telah dikunci selama puluhan tahun. Rak-raknya kosong, tetapi debu menyimpan bekas ribuan buku yang pernah diambil. Di ruang bawah tanah, Laras menemukan halaman ayahnya. Ia pernah tinggal di kota ini dan menulis nama seseorang yang tidak ingin disebut siapa pun. Pilih satu momen paling kuat dari konteks tersebut dan gambarkan aksi serta tokoh yang benar-benar ada di momen itu.
@@ -69,7 +70,7 @@ Buat satu ilustrasi bab novel fotorealistis seperti still film live-action, deta
 
 ### Bab 6 — Nama Sang Penjaga
 
-`assets/story_illustrations/kota_yang_mengingat_nama_bab_06.png`
+`assets/story_illustrations/peta_tanpa_nama_bab_06.jpg`
 
 ```text
 Buat satu ilustrasi bab novel fotorealistis seperti still film live-action, detail sinematik, anatomi proporsional dan tekstur kulit, rambut, kain, serta lingkungan yang alami; hindari anime, kartun, komik, vektor, lukisan, atau render 3D. Komposisi potret rasio 3:4. Fokus pada satu momen utama, bukan kolase. Tanpa tulisan, huruf, logo, bingkai, atau watermark. Jangan mengulang template potret atau pose yang sama; tafsirkan wajah dan pakaian tokoh secara bebas untuk ilustrasi ini, dan tampilkan tokoh pendukung bila mereka hadir dalam adegan. Gunakan komposisi asimetris dengan ruang kosong yang bermakna; arahkan perhatian ke konflik atau rahasia dalam adegan. Novel "Peta Tanpa Nama", bab 6 "Nama Sang Penjaga", genre Fantasi • Misteri. Konteks isi bab: Penjaga gerbang mengaku namanya Sura, lalu tersentak karena sudah puluhan tahun tidak mengucapkannya. Ia menjelaskan bahwa kota kehilangan nama setelah seorang wali mencoba menghapus perang dari sejarah. Sura tidak tahu siapa yang mengajarinya menjaga gerbang. Laras menulis namanya pada secarik kertas, dan untuk sesaat penjaga itu menangis lega. Pilih satu momen paling kuat dari konteks tersebut dan gambarkan aksi serta tokoh yang benar-benar ada di momen itu.
@@ -77,7 +78,7 @@ Buat satu ilustrasi bab novel fotorealistis seperti still film live-action, deta
 
 ### Bab 7 — Kamar yang Dikunci
 
-`assets/story_illustrations/kota_yang_mengingat_nama_bab_07.png`
+`assets/story_illustrations/peta_tanpa_nama_bab_07.jpg`
 
 ```text
 Buat satu ilustrasi bab novel fotorealistis seperti still film live-action, detail sinematik, anatomi proporsional dan tekstur kulit, rambut, kain, serta lingkungan yang alami; hindari anime, kartun, komik, vektor, lukisan, atau render 3D. Komposisi potret rasio 3:4. Fokus pada satu momen utama, bukan kolase. Tanpa tulisan, huruf, logo, bingkai, atau watermark. Jangan mengulang template potret atau pose yang sama; tafsirkan wajah dan pakaian tokoh secara bebas untuk ilustrasi ini, dan tampilkan tokoh pendukung bila mereka hadir dalam adegan. Gunakan cahaya dari belakang untuk membentuk siluet yang ekspresif, namun tetap perlihatkan gerak tubuh dan konteks tempat. Novel "Peta Tanpa Nama", bab 7 "Kamar yang Dikunci", genre Fantasi • Misteri. Konteks isi bab: Jejak ayah membawa Laras ke rumah kecil di ujung jalan. Di sana, sebuah kamar dikunci dari luar, sementara suara seseorang memanggil nama Laras dari balik pintu. Jati menahan tangannya agar tidak membuka. Suara itu milik ibunya, yang sudah meninggal sebelum Laras cukup besar untuk mengingat wajahnya. Pilih satu momen paling kuat dari konteks tersebut dan gambarkan aksi serta tokoh yang benar-benar ada di momen itu.
@@ -85,7 +86,7 @@ Buat satu ilustrasi bab novel fotorealistis seperti still film live-action, deta
 
 ### Bab 8 — Surat Ayah
 
-`assets/story_illustrations/kota_yang_mengingat_nama_bab_08.png`
+`assets/story_illustrations/peta_tanpa_nama_bab_08.jpg`
 
 ```text
 Buat satu ilustrasi bab novel fotorealistis seperti still film live-action, detail sinematik, anatomi proporsional dan tekstur kulit, rambut, kain, serta lingkungan yang alami; hindari anime, kartun, komik, vektor, lukisan, atau render 3D. Komposisi potret rasio 3:4. Fokus pada satu momen utama, bukan kolase. Tanpa tulisan, huruf, logo, bingkai, atau watermark. Jangan mengulang template potret atau pose yang sama; tafsirkan wajah dan pakaian tokoh secara bebas untuk ilustrasi ini, dan tampilkan tokoh pendukung bila mereka hadir dalam adegan. Gunakan komposisi diagonal yang dinamis; tekankan gerakan, arah pandang, atau perubahan mendadak dalam adegan. Novel "Peta Tanpa Nama", bab 8 "Surat Ayah", genre Fantasi • Misteri. Konteks isi bab: Laras menemukan surat ayahnya di sela papan lantai. Ia menulis bahwa kutukan tidak mengambil nama, melainkan membuat warga setuju untuk melupakan kesalahan mereka sendiri. Ayah Laras pernah membantu wali kota menghapus nama para korban kebakaran. Penanya menyimpan daftar asli yang dapat membuktikan semuanya. Pilih satu momen paling kuat dari konteks tersebut dan gambarkan aksi serta tokoh yang benar-benar ada di momen itu.

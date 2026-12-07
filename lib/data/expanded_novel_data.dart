@@ -56,6 +56,7 @@ class NovelStory {
           title: chapters[index].title,
           content: chapters[index].content,
           illustration:
+              chapters[index].illustration ??
               'assets/story_illustrations/${assetSlug}_bab_${(index + 1).toString().padLeft(2, '0')}.png',
         ),
     ],
@@ -74,48 +75,60 @@ const List<NovelStory> additionalNovelStories = [
     chapters: [
       NovelChapter(
         title: 'Peta Tanpa Nama',
+        illustration:
+            'assets/story_illustrations/kota_yang_mengingat_nama_bab_01.png',
         content: '''Laras menemukan peta tua di meja kerja ayahnya, dengan satu kota yang namanya sengaja dikikis. Saat ia menyebut nama itu, semua jam di rumah berhenti serentak.
 
 Di balik peta terselip catatan ayahnya: jangan datang sendirian. Laras tetap berangkat, membawa pena warisan yang tintanya berkilau setiap kali mendekati rahasia.''',
       ),
       NovelChapter(
         title: 'Gerbang yang Berbisik',
+        illustration:
+            'assets/story_illustrations/kota_yang_mengingat_nama_bab_02.png',
         content: '''Kota itu berdiri di balik hutan, tersembunyi oleh kabut dan pagar batu. Penjaga gerbang menatap Laras lama-lama, lalu bertanya siapa namanya seolah jawaban itu berbahaya.
 
 Ketika Laras menyebutnya, penjaga tersebut mengulang nama itu berkali-kali agar tidak lupa. Ia mengizinkan Laras masuk sebelum lonceng kota berbunyi.''',
       ),
       NovelChapter(
         title: 'Penduduk yang Lupa',
+        illustration:
+            'assets/story_illustrations/kota_yang_mengingat_nama_bab_03.png',
         content: '''Di pasar, orang-orang memperkenalkan diri dengan warna pakaian dan pekerjaan, bukan nama. Mereka takut kehilangan kata terakhir yang membuat mereka merasa sebagai diri sendiri.
 
 Laras bertemu Jati, pembuat jam yang masih mengingat semua orang. Ia menyimpan buku kecil berisi nama-nama yang perlahan menghilang dari batu nisan.''',
       ),
       NovelChapter(
         title: 'Tinta dari Sumur',
+        illustration:
+            'assets/story_illustrations/kota_yang_mengingat_nama_bab_04.png',
         content: '''Jati membawa Laras ke sumur tua di alun-alun. Airnya hitam seperti tinta, dan setiap pantulannya menunjukkan wajah orang yang pernah dilupakan kota.
 
 Pena Laras bergerak sendiri, menulis satu nama di permukaan air. Dari dasar sumur terdengar ketukan tiga kali, seperti seseorang meminta dibebaskan.''',
       ),
       NovelChapter(
         title: 'Rumah Arsip',
+        illustration: 'assets/story_illustrations/peta_tanpa_nama_bab_05.jpg',
         content: '''Mereka menyelinap ke rumah arsip yang telah dikunci selama puluhan tahun. Rak-raknya kosong, tetapi debu menyimpan bekas ribuan buku yang pernah diambil.
 
 Di ruang bawah tanah, Laras menemukan halaman ayahnya. Ia pernah tinggal di kota ini dan menulis nama seseorang yang tidak ingin disebut siapa pun.''',
       ),
       NovelChapter(
         title: 'Nama Sang Penjaga',
+        illustration: 'assets/story_illustrations/peta_tanpa_nama_bab_06.jpg',
         content: '''Penjaga gerbang mengaku namanya Sura, lalu tersentak karena sudah puluhan tahun tidak mengucapkannya. Ia menjelaskan bahwa kota kehilangan nama setelah seorang wali mencoba menghapus perang dari sejarah.
 
 Sura tidak tahu siapa yang mengajarinya menjaga gerbang. Laras menulis namanya pada secarik kertas, dan untuk sesaat penjaga itu menangis lega.''',
       ),
       NovelChapter(
         title: 'Kamar yang Dikunci',
+        illustration: 'assets/story_illustrations/peta_tanpa_nama_bab_07.jpg',
         content: '''Jejak ayah membawa Laras ke rumah kecil di ujung jalan. Di sana, sebuah kamar dikunci dari luar, sementara suara seseorang memanggil nama Laras dari balik pintu.
 
 Jati menahan tangannya agar tidak membuka. Suara itu milik ibunya, yang sudah meninggal sebelum Laras cukup besar untuk mengingat wajahnya.''',
       ),
       NovelChapter(
         title: 'Surat Ayah',
+        illustration: 'assets/story_illustrations/peta_tanpa_nama_bab_08.jpg',
         content: '''Laras menemukan surat ayahnya di sela papan lantai. Ia menulis bahwa kutukan tidak mengambil nama, melainkan membuat warga setuju untuk melupakan kesalahan mereka sendiri.
 
 Ayah Laras pernah membantu wali kota menghapus nama para korban kebakaran. Penanya menyimpan daftar asli yang dapat membuktikan semuanya.''',

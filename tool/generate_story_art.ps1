@@ -345,6 +345,10 @@ foreach ($match in $assetMatches) {
     $skipped++
     continue
   }
+  if ($relativePath -match '^assets/story_illustrations/peta_tanpa_nama_bab_0[5-8]\.jpg$') {
+    $skipped++
+    continue
+  }
 
   $outputPath = Join-Path $root ($relativePath -replace '/', '\')
   if ((Test-Path $outputPath) -and -not $Force) {

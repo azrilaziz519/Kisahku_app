@@ -36,6 +36,19 @@ void main() {
       find.textContaining('Kota itu berdiri di balik hutan'),
       findsOneWidget,
     );
+    expect(
+      find.byWidgetPredicate((widget) {
+        if (widget is! Image) return false;
+        final provider = widget.image;
+        final imageProvider = provider is ResizeImage
+            ? provider.imageProvider
+            : provider;
+        return imageProvider is AssetImage &&
+            imageProvider.assetName ==
+                'assets/story_illustrations/kota_yang_mengingat_nama_bab_02.png';
+      }),
+      findsOneWidget,
+    );
   });
 
   testWidgets('opens a matching chapter from an existing novel', (

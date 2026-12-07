@@ -67,13 +67,32 @@ class _DetailNovelScreenState extends State<DetailNovelScreen> {
     int chapterNumber, {
     bool resumeProgress = false,
   }) async {
-    final chapterAccessGranted = await requestChapterAccess(
-      context: context,
-      store: _libraryStore,
-      novelTitle: widget.title,
-      chapter: chapterNumber,
-    );
-    if (!chapterAccessGranted || !mounted) return;
+    final lastReadChapter = _libraryStore.lastReadChapter(widget.title);
+    if (lastReadChapter != null && chapterNumber < lastReadChapter) {
+      try {
+        await _libraryStore.markPreviousChapterAccessible(
+          widget.title,
+          chapterNumber,
+        );
+      } catch (error, stackTrace) {
+        debugPrint('Failed to restore previous chapter access: $error');
+        debugPrintStack(stackTrace: stackTrace);
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Akses bab sebelumnya gagal disimpan.')),
+        );
+        return;
+      }
+    } else {
+      final chapterAccessGranted = await requestChapterAccess(
+        context: context,
+        store: _libraryStore,
+        novelTitle: widget.title,
+        chapter: chapterNumber,
+      );
+      if (!chapterAccessGranted || !mounted) return;
+    }
+    if (!mounted) return;
     Navigator.push(
       context,
       MaterialPageRoute<void>(

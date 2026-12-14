@@ -40,7 +40,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
       ? widget.chapters
       : widget.useAlkimiaChapters
       ? NovelCatalog.chaptersFor(
-          NovelCatalog.byTitle(NovelCatalog.alkimiaTitle),
+          NovelCatalog.findByTitle(NovelCatalog.alkimiaTitle) ??
+              <String, dynamic>{},
         )
       : const [];
 
@@ -70,11 +71,13 @@ class _ReaderScreenState extends State<ReaderScreen> {
   }
 
   Widget _buildChapterIllustration(String? imageUrl) {
+    if (imageUrl == null || imageUrl.trim().isEmpty) {
+      return const SizedBox.shrink();
+    }
     final novelCover = NovelCatalog.findByTitle(widget.title)?['image'];
     final fallbackImage = novelCover is String
         ? novelCover
         : 'assets/novel_covers/image.png';
-    final illustration = imageUrl ?? fallbackImage;
 
     return Padding(
       padding: const EdgeInsets.only(top: 16),
@@ -83,7 +86,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
         child: AspectRatio(
           aspectRatio: 3 / 4,
           child: Image.asset(
-            illustration,
+            imageUrl,
             width: double.infinity,
             cacheWidth: 720,
             fit: BoxFit.contain,

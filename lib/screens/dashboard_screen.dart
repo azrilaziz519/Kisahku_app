@@ -11,8 +11,6 @@ import '../widgets/user_avatar.dart';
 import 'detail_novel_screen.dart';
 import 'reader_screen.dart';
 
-const _featuredNovelTitle = ReaderScreen.alkimiaNovelTitle;
-
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({
     super.key,
@@ -33,10 +31,14 @@ class DashboardScreen extends StatefulWidget {
 
 class _DashboardScreenState extends State<DashboardScreen> {
   String _selectedCategory = 'Semua';
+  int _recommendationIndex = 0;
+  final PageController _recommendationController = PageController(
+    viewportFraction: 1,
+  );
   final ReadingLibraryStore _libraryStore = ReadingLibraryStore.instance;
   late final AuthService _authService;
-  Map<String, dynamic> get _featuredNovel =>
-      NovelCatalog.byTitle(_featuredNovelTitle);
+  Map<String, dynamic>? get _featuredNovel =>
+      NovelCatalog.novels.isNotEmpty ? NovelCatalog.novels.first : null;
 
   List<Map<String, dynamic>> get _filteredCategoryNovels {
     if (_selectedCategory == 'Semua') return NovelCatalog.novels;
@@ -67,7 +69,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
           content: novel['content'] as String,
           chapters: NovelCatalog.chaptersFor(novel),
           resumeProgress: resumeProgress,
-          useAlkimiaChapters: title == _featuredNovelTitle,
           isVip: novel['isVip'] as bool?,
         ),
       ),
@@ -119,6 +120,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void dispose() {
     _libraryStore.removeListener(_handleLibraryChange);
+    _recommendationController.dispose();
     super.dispose();
   }
 
@@ -134,17 +136,60 @@ class _DashboardScreenState extends State<DashboardScreen> {
   // KONTEN BERANDA UTAMA
   // ==========================================
   Widget _buildHomeContent() {
+    final hasStories = NovelCatalog.novels.isNotEmpty;
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildAppBar(),
           _buildGreeting(),
-          _buildContinueReadingCard(),
-          _buildEditorsChoice(),
-          _buildKategoriFavorit(),
-          _buildNovelPopuler(),
-          _buildNovelLainnya(),
+          if (!hasStories)
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: SizedBox(
+                width: double.infinity,
+                child: Card(
+                  color: AppTheme.cardColor,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+                    child: Column(
+                      children: [
+                        Icon(
+                          Icons.menu_book_outlined,
+                          color: AppTheme.accentGold,
+                          size: 48,
+                        ),
+                        SizedBox(height: 12),
+                        Text(
+                          'Belum ada cerita',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(height: 6),
+                        Text(
+                          'Cerita baru akan tampil di sini.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: AppTheme.textSecondary,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            )
+          else ...[
+            _buildContinueReadingCard(),
+            _buildEditorsChoice(),
+            _buildKategoriFavorit(),
+            _buildNovelPopuler(),
+            _buildNovelLainnya(),
+          ],
           const SizedBox(height: 24),
         ],
       ),
@@ -285,8 +330,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final activeNovel =
         (recentTitle != null ? NovelCatalog.findByTitle(recentTitle) : null) ??
         _featuredNovel;
-    final activeTitle = activeNovel['title'] as String;
-    final totalChapters = activeNovel['availableChapters'] as int? ?? 20;
+    if (activeNovel == null) return const SizedBox.shrink();
+    final activeTitle = activeNovel['title'] as String?;
+    if (activeTitle == null) return const SizedBox.shrink();
+    final totalChapters = activeNovel['availableChapters'] as int? ?? 10;
     final lastRead = _libraryStore.lastReadChapter(activeTitle) ?? 0;
     final displayedChapter = lastRead == 0 ? 1 : lastRead;
 
@@ -440,9 +487,149 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
+  Widget _buildRecommendationCard(Map<String, dynamic> novel) {
+    final title = novel['title'] as String;
+    final genre = novel['genre'] as String;
+    final synopsis = novel['synopsis'] as String;
+    final rating = novel['rating'] as String;
+    final votes = novel['votes'] as String;
+
+    return InkWell(
+      onTap: () => _openNovelDetails(novel),
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        height: 180,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          color: AppTheme.cardColor,
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              _buildCover(
+                imageUrl: novel['image'] as String,
+                fallbackTitle: title,
+              ),
+              Positioned(
+                top: 12,
+                left: 12,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppTheme.accentGold,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: const Text(
+                    'Pilihan KisahKu',
+                    style: TextStyle(
+                      fontSize: 9,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                bottom: 0,
+                left: 0,
+                right: 0,
+                child: Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.only(
+                      bottomLeft: Radius.circular(16),
+                      bottomRight: Radius.circular(16),
+                    ),
+                    gradient: LinearGradient(
+                      colors: [
+                        Colors.transparent,
+                        Colors.black.withValues(alpha: 0.9),
+                      ],
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '#$genre',
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: AppTheme.primary.withValues(alpha: 0.8),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        title,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        synopsis,
+                        style: const TextStyle(
+                          fontSize: 10,
+                          color: Colors.grey,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.star,
+                            size: 12,
+                            color: AppTheme.accentGold,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            'Rating $rating',
+                            style: const TextStyle(
+                              fontSize: 10,
+                              color: Colors.grey,
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+                          const Icon(Icons.book, size: 12, color: Colors.grey),
+                          const SizedBox(width: 4),
+                          Text(
+                            '$votes ulasan',
+                            style: const TextStyle(
+                              fontSize: 10,
+                              color: Colors.grey,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   // 4. PILIHAN EDITOR
   Widget _buildEditorsChoice() {
-    final novel = _featuredNovel;
+    final novels = NovelCatalog.novels;
+    if (novels.isEmpty) return const SizedBox.shrink();
+    if (_recommendationIndex >= novels.length) {
+      _recommendationIndex = 0;
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -475,142 +662,41 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
         ),
         const SizedBox(height: 12),
-        InkWell(
-          onTap: () => _openNovelDetails(novel),
-          borderRadius: BorderRadius.circular(16),
-          child: Container(
-            margin: const EdgeInsets.symmetric(horizontal: 16),
-            height: 180,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              color: AppTheme.cardColor,
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(16),
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  _buildCover(
-                    imageUrl: novel['image'] as String,
-                    fallbackTitle: novel['title'] as String,
-                  ),
-                  Positioned(
-                    top: 12,
-                    left: 12,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppTheme.accentGold,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: const Text(
-                        'Pilihan KisahKu',
-                        style: TextStyle(
-                          fontSize: 9,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black,
-                        ),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    child: Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.only(
-                          bottomLeft: Radius.circular(16),
-                          bottomRight: Radius.circular(16),
-                        ),
-                        gradient: LinearGradient(
-                          colors: [
-                            Colors.transparent,
-                            Colors.black.withValues(alpha: 0.9),
-                          ],
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                        ),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Text(
-                                '#${novel['genre']}',
-                                style: TextStyle(
-                                  fontSize: 10,
-                                  color: AppTheme.primary.withValues(
-                                    alpha: 0.8,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            novel['title'] as String,
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            novel['synopsis'] as String,
-                            style: const TextStyle(
-                              fontSize: 10,
-                              color: Colors.grey,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          const SizedBox(height: 8),
-                          Row(
-                            children: [
-                              const Icon(
-                                Icons.star,
-                                size: 12,
-                                color: AppTheme.accentGold,
-                              ),
-                              const SizedBox(width: 4),
-                              Text(
-                                'Rating ${novel['rating']}',
-                                style: const TextStyle(
-                                  fontSize: 10,
-                                  color: Colors.grey,
-                                ),
-                              ),
-                              const SizedBox(width: 16),
-                              const Icon(
-                                Icons.book,
-                                size: 12,
-                                color: Colors.grey,
-                              ),
-                              const SizedBox(width: 4),
-                              Text(
-                                '${novel['votes']} ulasan',
-                                style: const TextStyle(
-                                  fontSize: 10,
-                                  color: Colors.grey,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+        SizedBox(
+          height: 204,
+          child: PageView.builder(
+            controller: _recommendationController,
+            itemCount: novels.length,
+            onPageChanged: (index) {
+              setState(() => _recommendationIndex = index);
+            },
+            itemBuilder: (context, index) {
+              final novel = novels[index];
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: _buildRecommendationCard(novel),
+              );
+            },
           ),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: List.generate(novels.length, (index) {
+            final isActive = index == _recommendationIndex;
+            return AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              margin: const EdgeInsets.symmetric(horizontal: 3),
+              width: isActive ? 18 : 6,
+              height: 6,
+              decoration: BoxDecoration(
+                color: isActive
+                    ? AppTheme.accentGold
+                    : AppTheme.textSecondary.withValues(alpha: 0.5),
+                borderRadius: BorderRadius.circular(3),
+              ),
+            );
+          }),
         ),
       ],
     );

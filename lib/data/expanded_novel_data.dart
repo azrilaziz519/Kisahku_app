@@ -49,15 +49,13 @@ class NovelStory {
     'isVip': isVip,
     'status': 'Tamat',
     'synopsis': synopsis,
-    'content': chapters.first.content,
+    'content': chapters.isEmpty ? '' : chapters.first.content,
     'chapterData': [
       for (var index = 0; index < chapters.length; index++)
         NovelChapter(
           title: chapters[index].title,
           content: chapters[index].content,
-          illustration:
-              chapters[index].illustration ??
-              'assets/story_illustrations/${assetSlug}_bab_${(index + 1).toString().padLeft(2, '0')}.png',
+          illustration: chapters[index].illustration,
         ),
     ],
   };
@@ -65,2596 +63,11163 @@ class NovelStory {
 
 const List<NovelStory> additionalNovelStories = [
   NovelStory(
-    title: 'Peta Tanpa Nama',
-    assetSlugOverride: 'kota_yang_mengingat_nama',
-    coverAssetSlugOverride: 'peta_tanpa_nama',
-    author: 'Nara Wisesa',
-    genre: 'Fantasi • Misteri',
-    synopsis: 'Juru tulis muda menemukan kota yang menghapus nama warganya dari ingatan. Untuk menghentikan kutukan, ia harus menulis kembali sejarah yang sengaja disembunyikan.',
-    isVip: false,
-    chapters: [
-      NovelChapter(
-        title: 'Peta Tanpa Nama',
-        illustration:
-            'assets/story_illustrations/kota_yang_mengingat_nama_bab_01.png',
-        content: '''Laras menemukan peta tua di meja kerja ayahnya, dengan satu kota yang namanya sengaja dikikis. Saat ia menyebut nama itu, semua jam di rumah berhenti serentak.
-
-Di balik peta terselip catatan ayahnya: jangan datang sendirian. Laras tetap berangkat, membawa pena warisan yang tintanya berkilau setiap kali mendekati rahasia.''',
-      ),
-      NovelChapter(
-        title: 'Gerbang yang Berbisik',
-        illustration:
-            'assets/story_illustrations/kota_yang_mengingat_nama_bab_02.png',
-        content: '''Kota itu berdiri di balik hutan, tersembunyi oleh kabut dan pagar batu. Penjaga gerbang menatap Laras lama-lama, lalu bertanya siapa namanya seolah jawaban itu berbahaya.
-
-Ketika Laras menyebutnya, penjaga tersebut mengulang nama itu berkali-kali agar tidak lupa. Ia mengizinkan Laras masuk sebelum lonceng kota berbunyi.''',
-      ),
-      NovelChapter(
-        title: 'Penduduk yang Lupa',
-        illustration:
-            'assets/story_illustrations/kota_yang_mengingat_nama_bab_03.png',
-        content: '''Di pasar, orang-orang memperkenalkan diri dengan warna pakaian dan pekerjaan, bukan nama. Mereka takut kehilangan kata terakhir yang membuat mereka merasa sebagai diri sendiri.
-
-Laras bertemu Jati, pembuat jam yang masih mengingat semua orang. Ia menyimpan buku kecil berisi nama-nama yang perlahan menghilang dari batu nisan.''',
-      ),
-      NovelChapter(
-        title: 'Tinta dari Sumur',
-        illustration:
-            'assets/story_illustrations/kota_yang_mengingat_nama_bab_04.png',
-        content: '''Jati membawa Laras ke sumur tua di alun-alun. Airnya hitam seperti tinta, dan setiap pantulannya menunjukkan wajah orang yang pernah dilupakan kota.
-
-Pena Laras bergerak sendiri, menulis satu nama di permukaan air. Dari dasar sumur terdengar ketukan tiga kali, seperti seseorang meminta dibebaskan.''',
-      ),
-      NovelChapter(
-        title: 'Rumah Arsip',
-        illustration: 'assets/story_illustrations/peta_tanpa_nama_bab_05.jpg',
-        content: '''Mereka menyelinap ke rumah arsip yang telah dikunci selama puluhan tahun. Rak-raknya kosong, tetapi debu menyimpan bekas ribuan buku yang pernah diambil.
-
-Di ruang bawah tanah, Laras menemukan halaman ayahnya. Ia pernah tinggal di kota ini dan menulis nama seseorang yang tidak ingin disebut siapa pun.''',
-      ),
-      NovelChapter(
-        title: 'Nama Sang Penjaga',
-        illustration: 'assets/story_illustrations/peta_tanpa_nama_bab_06.jpg',
-        content: '''Penjaga gerbang mengaku namanya Sura, lalu tersentak karena sudah puluhan tahun tidak mengucapkannya. Ia menjelaskan bahwa kota kehilangan nama setelah seorang wali mencoba menghapus perang dari sejarah.
-
-Sura tidak tahu siapa yang mengajarinya menjaga gerbang. Laras menulis namanya pada secarik kertas, dan untuk sesaat penjaga itu menangis lega.''',
-      ),
-      NovelChapter(
-        title: 'Kamar yang Dikunci',
-        illustration: 'assets/story_illustrations/peta_tanpa_nama_bab_07.jpg',
-        content: '''Jejak ayah membawa Laras ke rumah kecil di ujung jalan. Di sana, sebuah kamar dikunci dari luar, sementara suara seseorang memanggil nama Laras dari balik pintu.
-
-Jati menahan tangannya agar tidak membuka. Suara itu milik ibunya, yang sudah meninggal sebelum Laras cukup besar untuk mengingat wajahnya.''',
-      ),
-      NovelChapter(
-        title: 'Surat Ayah',
-        illustration: 'assets/story_illustrations/peta_tanpa_nama_bab_08.jpg',
-        content: '''Laras menemukan surat ayahnya di sela papan lantai. Ia menulis bahwa kutukan tidak mengambil nama, melainkan membuat warga setuju untuk melupakan kesalahan mereka sendiri.
-
-Ayah Laras pernah membantu wali kota menghapus nama para korban kebakaran. Penanya menyimpan daftar asli yang dapat membuktikan semuanya.''',
-      ),
-      NovelChapter(
-        title: 'Lonceng Ketujuh',
-        content: '''Lonceng kota hanya berbunyi enam kali setiap senja. Malam itu, bunyi ketujuh mengguncang jendela dan membuat warga berhenti di tengah jalan.
-
-Nama-nama mulai terlepas dari ingatan mereka. Jati lupa nama adiknya sendiri, sementara tinta pada pena Laras berubah merah dan menuntunnya ke menara lonceng.''',
-      ),
-      NovelChapter(
-        title: 'Tangga Menara',
-        content: '''Di dalam menara, Laras dan Jati menemukan daftar nama yang dicoret dengan tinta serupa. Setiap nama diikuti tanggal kebakaran besar yang tak tercatat di buku sejarah.
-
-Penjaga Sura muncul dan mengakui ia membakar arsip demi melindungi wali kota. Ia meminta Laras membawa daftar itu ke alun-alun, meski kebenaran dapat menghancurkan kota.''',
-      ),
-      NovelChapter(
-        title: 'Pengakuan Sura',
-        content: '''Sura menceritakan bahwa ia kehilangan keluarganya dalam kebakaran. Wali kota menawarkan keselamatan dengan syarat para penyintas sepakat melupakan siapa yang bertanggung jawab.
-
-Ia menerima karena takut kehilangan semua yang tersisa. Kini ia menyerahkan kunci menara kepada Laras dan memilih menghadapi warga dengan nama aslinya.''',
-      ),
-      NovelChapter(
-        title: 'Wali Kota Tanpa Bayangan',
-        content: '''Wali kota menyambut Laras di balai kota yang penuh cermin. Namun bayangannya tidak tampak di mana pun, seolah ia telah lama menghapus dirinya dari sejarah.
-
-Ia menuduh Laras hendak memecah kedamaian. Laras menjawab bahwa damai yang dibangun dari nama korban hanyalah cara lain untuk mengubur mereka.''',
-      ),
-      NovelChapter(
-        title: 'Buku yang Terbakar',
-        content: '''Wali kota membakar buku catatan sebelum Laras dapat meraihnya. Api berwarna biru menjalar tanpa panas, tetapi setiap halaman yang lenyap membuat satu warga kehilangan ingatan.
-
-Jati menyelamatkan sampul buku dan menyerahkannya kepada Laras. Di balik kulitnya terdapat tulisan kecil: nama para korban disimpan di bawah batu pertama alun-alun.''',
-      ),
-      NovelChapter(
-        title: 'Batu Pertama',
-        content: '''Mereka menggali alun-alun di tengah malam dan menemukan kotak berisi lencana para korban. Setiap lencana terukir nama serta pesan terakhir yang tak pernah sampai kepada keluarga.
-
-Warga datang membawa lentera. Mereka mengenali benda-benda itu, meski belum mampu mengingat orang yang memilikinya.''',
-      ),
-      NovelChapter(
-        title: 'Suara Para Korban',
-        content: '''Saat Laras membacakan nama dari lencana, angin membawa suara-suara yang lama terkunci. Warga mulai mengingat malam kebakaran dan pintu yang sengaja ditutup dari luar.
-
-Wali kota memerintahkan penjaga menangkap Laras. Sura menolak, lalu menyebut nama para korban dengan lantang untuk pertama kalinya.''',
-      ),
-      NovelChapter(
-        title: 'Pilihan Jati',
-        content: '''Jati menyadari nama adiknya ada di daftar korban, tetapi ia tidak mengingat wajahnya. Laras menawarkan untuk berhenti membaca agar ia tidak dipaksa menerima duka.
-
-Jati memilih mendengar sampai akhir. Ingatan tentang sebuah lagu pengantar tidur kembali, dan ia menyanyikannya sambil membantu Laras menata lencana.''',
-      ),
-      NovelChapter(
-        title: 'Sidang di Alun-alun',
-        content: '''Warga berkumpul dan meminta wali kota menjelaskan kebakaran. Ia mengakui keputusan menutup pintu, tetapi mengklaim tindakannya menyelamatkan lebih banyak orang.
-
-Sura bersaksi tentang perintah yang ia jalankan. Laras tidak meminta balas dendam; ia meminta nama setiap korban dipahat kembali.''',
-      ),
-      NovelChapter(
-        title: 'Pena yang Retak',
-        content: '''Pena Laras retak ketika ia menulis nama terakhir. Kutukan melawan, menarik setiap huruf dari batu dan mengaburkan ingatan warga sekali lagi.
-
-Ayah Laras muncul dari kerumunan, mengakui ia membuat pena itu untuk menebus kesalahannya. Ia meminta putrinya menyelesaikan tulisan bersama dirinya.''',
-      ),
-      NovelChapter(
-        title: 'Nama yang Kembali',
-        content: '''Laras dan ayahnya menulis nama-nama korban di batu alun-alun. Warga mengulang setiap nama, satu demi satu, sampai lonceng berbunyi tanpa menghapus siapa pun.
-
-Bayangan kembali ke tubuh wali kota. Ia menyerahkan jabatan dan menerima pengadilan, sementara Sura berdiri di gerbang dengan kepala tegak.''',
-      ),
-      NovelChapter(
-        title: 'Kota Mengingat',
-        content: '''Kota membuka arsip dan membangun taman kecil untuk para korban. Jati mengukir nama adiknya pada jam yang ia perbaiki, agar waktu tidak lagi menghapus cerita.
-
-Laras menyimpan peta ayahnya, kini penuh nama. Di gerbang, Sura menyambutnya sebagai warga, bukan orang asing; kota itu akhirnya mengingat dirinya sendiri.''',
-      ),
-    ],
-  ),
-  NovelStory(
-    title: 'Penjaga Gerbang Embun',
-    author: 'Mira Andalas',
-    genre: 'Fantasi • Petualangan',
-    synopsis: 'Seorang penjaga muda mewarisi gerbang yang menghubungkan desa-desa di pegunungan. Saat embun berhenti turun, ia menelusuri sumber sihir dan menemukan janji lama keluarganya.',
-    isVip: false,
-    chapters: [
-      NovelChapter(
-        title: 'Pagi Tanpa Embun',
-        content: '''Setiap pagi, embun menyelimuti ladang Desa Arunika. Namun pada hari ulang tahun Nara, daun-daun tetap kering dan sumur tua memantulkan langit berwarna tembaga.
-
-Neneknya memberikan sebuah kunci perunggu. "Gerbang di puncak hanya terbuka untuk penjaganya," katanya, lalu meminta Nara membawa air terakhir dari mata air.''',
-      ),
-      NovelChapter(
-        title: 'Kunci Perunggu',
-        content: '''Nara mendaki sebelum matahari terbenam. Kunci itu terasa hangat setiap kali ia mendekati jalur yang tertutup semak, seakan menunjukkan jalan yang tidak ada di peta.
-
-Di puncak ia menemukan lengkungan batu tanpa pintu. Ketika kunci diputar di udara, embun berkumpul membentuk gerbang dan sebuah suara memanggilnya masuk.''',
-      ),
-      NovelChapter(
-        title: 'Desa di Balik Kabut',
-        content: '''Di seberang gerbang terdapat desa lain yang sama-sama kehilangan embun. Penduduknya menyimpan kendi kosong dan menolak menyebut nama penjaga terdahulu.
-
-Nara bertemu Banyu, pengantar air yang kehilangan adiknya saat kabut terakhir turun. Ia bersedia menunjukkan jalur menuju menara sumber, asal Nara berjanji tidak menutup gerbang lagi.''',
-      ),
-      NovelChapter(
-        title: 'Menara Mata Air',
-        content: '''Menara itu berdiri di antara dua lembah, dikelilingi saluran batu yang mengering. Pada dindingnya terukir lambang dua keluarga yang pernah menjaga mata air bersama.
-
-Nara mengenali satu lambang dari cincin neneknya. Di bawahnya terukir kalimat: air mengalir hanya ketika kedua penjaga berbagi beban.''',
-      ),
-      NovelChapter(
-        title: 'Janji yang Patah',
-        content: '''Banyu mengaku keluarganya dulu menjaga sisi gerbang yang lain. Leluhurnya pergi setelah penjaga Arunika mengambil seluruh air untuk menyelamatkan desanya sendiri.
-
-Nara ingin menyangkal, tetapi buku catatan keluarga membenarkan kisah itu. Ia meminta maaf atas nama keluarganya dan menawarkan untuk mencari saluran yang hilang bersama Banyu.''',
-      ),
-      NovelChapter(
-        title: 'Sungai Bawah Tanah',
-        content: '''Mereka mengikuti suara air sampai ke gua sempit. Di sana, aliran jernih tertahan oleh batu besar yang penuh ukiran tangan manusia.
-
-Ketika Nara menyentuhnya, ia melihat kenangan dua penjaga yang bertengkar. Kunci perunggu membelah menjadi dua, memberi Nara dan Banyu masing-masing satu bagian.''',
-      ),
-      NovelChapter(
-        title: 'Penjaga Kedua',
-        content: '''Banyu menolak menyebut dirinya penjaga karena keluarganya pernah meninggalkan tugas. Namun pecahan kunci di tangannya berdenyut mengikuti langkah Nara.
-
-Di desa, seorang anak jatuh sakit karena kekeringan. Banyu akhirnya menerima pecahan itu, dan gerbang kembali tampak di dinding gua.''',
-      ),
-      NovelChapter(
-        title: 'Suara dari Sumur',
-        content: '''Nara mendengar suara neneknya dari sumur desa seberang. Suara itu memintanya pulang dan mengunci gerbang sebelum sesuatu yang berbahaya keluar.
-
-Banyu curiga pesan itu bukan berasal dari nenek. Mereka memeriksa batu sumur dan menemukan ukiran yang sama dengan menara, mengarah ke lembah terlarang.''',
-      ),
-      NovelChapter(
-        title: 'Lembah Terlarang',
-        content: '''Kabut kelabu menggantung di lembah yang tak pernah disentuh matahari. Mereka menemukan pilar-pilar patah dan jejak air yang mengalir ke bawah tanah.
-
-Di antara reruntuhan, Nara melihat bayangan besar bergerak di balik kabut. Ia tidak menyerang, hanya menjaga sebuah mata air yang telah ditutup dengan rantai.''',
-      ),
-      NovelChapter(
-        title: 'Raksasa Embun',
-        content: '''Makhluk itu memperkenalkan diri sebagai Ranu, penjaga lama mata air. Ia menutup aliran setelah manusia mencoba membagi air dengan paksa dan merusak gerbang.
-
-Nara dan Banyu menjelaskan bahwa mereka ingin memulihkan janji, bukan mengambil kuasa. Ranu memberi mereka satu malam untuk membuktikan bahwa kedua desa bersedia berbagi.''',
-      ),
-      NovelChapter(
-        title: 'Kendi Terakhir',
-        content: '''Ranu meminta mereka membawa kendi terakhir ke kedua desa tanpa menumpahkan setetes pun. Perjalanan melewati lereng licin dan jembatan rapuh menguji kepercayaan mereka.
-
-Saat Nara terpeleset, Banyu menahan kendi dan menariknya ke tempat aman. Mereka tiba dengan air masih utuh, tetapi warga mulai berebut sebelum penjelasan selesai.''',
-      ),
-      NovelChapter(
-        title: 'Dua Desa',
-        content: '''Nara membagi air ke dalam dua wadah dan mengundang para tetua kedua desa untuk menyaksikan. Sebagian warga menolak, takut pihak lain menerima lebih banyak.
-
-Banyu menyerahkan bagian keluarganya terlebih dahulu. Kejujuran itu membuat warga Arunika mengakui kesalahan lama dan menawarkan tenaga untuk memperbaiki saluran.''',
-      ),
-      NovelChapter(
-        title: 'Badai di Puncak',
-        content: '''Langit tiba-tiba gelap ketika mereka kembali ke gerbang. Angin menyeret kabut ke arah desa, membawa ranting dan debu ke jalan-jalan.
-
-Ranu menjelaskan bahwa mata air tidak dapat dibuka selama gerbang retak. Nara dan Banyu harus berdiri pada dua sisi lengkungan sambil menyelaraskan pecahan kunci.''',
-      ),
-      NovelChapter(
-        title: 'Dua Bagian Kunci',
-        content: '''Pecahan kunci bergetar, tetapi Nara dan Banyu memiliki ingatan berbeda tentang cara menggunakannya. Nara ingin memutar, sementara Banyu ingin menariknya keluar.
-
-Mereka mendengar suara nenek Nara dalam kenangan lama: kedua penjaga harus memilih bersama. Mereka berhenti berdebat dan menyentuhkan pecahan kunci pada saat yang sama.''',
-      ),
-      NovelChapter(
-        title: 'Harga Sebuah Gerbang',
-        content: '''Gerbang terbuka, tetapi arus embun mengalir terlalu deras dan mengancam menenggelamkan desa. Nara menyadari seseorang harus menahan pintu dari dalam.
-
-Banyu hendak mengambil tempatnya, namun Nara menolak mengulang pengorbanan sepihak leluhur mereka. Mereka membagi tugas: Banyu menjaga aliran, Nara membuka saluran ke ladang.''',
-      ),
-      NovelChapter(
-        title: 'Saluran yang Hilang',
-        content: '''Nara mengikuti saluran batu menuju ladang kering. Di bawah tanah, ia menemukan pintu air yang tertutup akar dan sisa-sisa alat yang pernah dipakai keluarganya.
-
-Ia memotong akar satu demi satu sementara Banyu menahan arus. Ketika pintu bergerak, air mengalir ke dua desa tanpa meluap.''',
-      ),
-      NovelChapter(
-        title: 'Janji di Hadapan Ranu',
-        content: '''Ranu menguji warga dengan meminta mereka menyusun aturan pembagian air sendiri. Kedua desa berdebat, lalu sepakat menjaga aliran secara bergiliran dan membuka catatan penggunaan.
-
-Nara menuliskan janji itu pada batu menara. Banyu menambahkan lambang keluarganya di samping lambang Arunika, memulihkan ikatan yang lama terputus.''',
-      ),
-      NovelChapter(
-        title: 'Jejak Matahari',
-        content: '''Setelah air mengalir, Nara melihat garis cahaya bergerak ke arah lereng timur. Banyu menemukan tanda ukiran yang mengarah ke saluran kedua, tersembunyi di bawah akar tua.
-
-Mereka memutuskan memeriksa jalur itu sebelum menutup gerbang. Di balik akar, sebuah pintu batu menunggu untuk dibuka bersama.''',
-      ),
-      NovelChapter(
-        title: 'Embun Kembali',
-        content: '''Pagi berikutnya, embun turun perlahan di kedua desa. Anak-anak menadahnya dengan telapak tangan, sementara para tetua membuka saluran dan memastikan air terbagi merata.
-
-Nara menerima kabar bahwa neneknya telah pulih. Ia memahami pesan dari sumur berasal dari bayangan gerbang, lalu memutuskan menjaga jalur bersama Banyu.''',
-      ),
-      NovelChapter(
-        title: 'Penjaga Bersama',
-        content: '''Nara dan Banyu memperbaiki menara mata air dan membuat jalur aman melewati lembah. Ranu kembali menjadi penjaga, tetapi kali ini manusia ikut bertanggung jawab.
-
-Saat embun menyentuh kunci perunggu, kedua bagiannya menyatu kembali. Gerbang tetap terbuka, bukan sebagai jalan untuk menguasai, melainkan pengingat bahwa dua desa hanya bertahan jika saling menjaga.''',
-      ),
-    ],
-  ),
-  NovelStory(
-    title: 'Surat Terakhir di Stasiun Senja',
-    author: 'Dina Prameswari',
-    genre: 'Romansa • Drama',
-    synopsis: 'Dua sahabat lama kembali bertemu di stasiun kecil yang akan ditutup. Surat-surat yang tak pernah terkirim membantu mereka berdamai dengan pilihan dan perasaan masa lalu.',
-    isVip: false,
-    chapters: [
-      NovelChapter(
-        title: 'Kereta Pukul Lima',
-        content: '''Alya kembali ke kota kecilnya untuk mengurus rumah nenek. Di stasiun Senja, ia melihat Bima, sahabat yang dulu pergi tanpa pamit, berdiri di bawah papan jadwal yang hampir pudar.
-
-Kereta terakhir tiba terlambat seperti biasa. Bima menyapa seolah tahun-tahun yang hilang hanya jeda singkat, tetapi Alya masih menyimpan tiket yang pernah ia tinggalkan.''',
-      ),
-      NovelChapter(
-        title: 'Kotak Surat Biru',
-        content: '''Petugas stasiun memberi Alya kotak surat biru yang ditemukan saat ruang arsip dibersihkan. Isinya surat-surat lama tanpa perangko, semuanya ditulis dengan tulisan tangan Bima.
-
-Bima meminta Alya tidak membacanya dulu. Ia ingin menjelaskan, tetapi kereta datang dan membawa pergi satu-satunya kesempatan untuk berbicara tenang.''',
-      ),
-      NovelChapter(
-        title: 'Jadwal yang Dihapus',
-        content: '''Stasiun akan ditutup dalam sebulan dan jadwal keberangkatan dicoret satu per satu. Alya membantu petugas mendata barang lama, sementara Bima memperbaiki jam dinding yang berhenti.
-
-Di balik jam ditemukan foto mereka saat sekolah. Di belakangnya tertulis tanggal keberangkatan Bima, sehari setelah ayahnya jatuh sakit.''',
-      ),
-      NovelChapter(
-        title: 'Surat Pertama',
-        content: '''Alya akhirnya membuka surat paling lama. Bima menulis bahwa ia ingin berpamitan, tetapi takut membuat Alya memilih antara mimpinya dan keluarganya.
-
-Ia membaca surat itu berulang kali, mencoba mengingat hari ketika Bima pergi. Yang ia ingat hanya ruang tunggu kosong dan janji yang tidak pernah dijelaskan.''',
-      ),
-      NovelChapter(
-        title: 'Kafe Peron Dua',
-        content: '''Mereka bertemu di kafe peron dua yang dulu menjadi tempat belajar. Bima bercerita bahwa ia pulang untuk merawat ayahnya, lalu tidak tahu cara kembali menjadi sahabat.
-
-Alya mengaku menafsirkan kepergiannya sebagai penolakan. Mereka tertawa kecil saat menyadari sama-sama menunggu pihak lain memulai percakapan.''',
-      ),
-      NovelChapter(
-        title: 'Hari Terakhir Pak Seno',
-        content: '''Pak Seno, kepala stasiun, mengumumkan bahwa ia pensiun sebelum jalur ditutup. Ia menyerahkan buku catatan keberangkatan kepada Alya, penuh nama orang yang pernah singgah.
-
-Bima menemukan nama ibunya di halaman lama. Ternyata Pak Seno menyimpan surat titipan yang ibunya kirim saat Bima masih sekolah.''',
-      ),
-      NovelChapter(
-        title: 'Pesan dari Ibu',
-        content: '''Surat itu berisi pesan singkat dari ibu Bima, meminta Pak Seno menyampaikan bahwa ia bangga pada putranya. Bima menyimpan surat tersebut tanpa pernah tahu ibunya sempat mengirimnya.
-
-Alya menemani Bima duduk di bangku peron. Ia tidak berusaha menghibur dengan kata-kata; ia hanya tinggal sampai kereta berikutnya tiba.''',
-      ),
-      NovelChapter(
-        title: 'Kota yang Berubah',
-        content: '''Mereka berjalan menyusuri kota dan menemukan toko buku tempat mereka dulu bertukar novel. Pemiliknya akan pindah karena jalan utama segera dibangun ulang.
-
-Alya menyadari banyak hal berubah tanpa menunggu mereka. Bima menawarkan bantuan mengemas buku, dan untuk pertama kalinya sejak pulang ia merasa menjadi bagian kota lagi.''',
-      ),
-      NovelChapter(
-        title: 'Surat yang Tak Selesai',
-        content: '''Di kotak biru, Alya menemukan surat tanpa akhir. Kalimat terakhirnya terhenti setelah Bima menulis, "Jika kau bertanya apakah aku ingin tinggal..."
-
-Bima mengaku menulisnya malam sebelum berangkat, tetapi ayahnya membutuhkan bantuan dan ia pergi tanpa sempat menyelesaikan. Alya menyimpan surat itu, bukan sebagai jawaban, melainkan pertanyaan yang masih terbuka.''',
-      ),
-      NovelChapter(
-        title: 'Peta Jalur Lama',
-        content: '''Pak Seno menunjukkan peta jalur lama yang menghubungkan stasiun dengan desa pesisir. Pemerintah ingin menutupnya karena penumpang sedikit, padahal warga masih bergantung pada kereta pagi.
-
-Alya mengusulkan pameran cerita stasiun sebelum penutupan. Bima menghubungi teman-teman lama untuk membantu, meski belum tahu apakah ia akan menetap.''',
-      ),
-      NovelChapter(
-        title: 'Pameran Kenangan',
-        content: '''Warga membawa tiket, foto, dan cerita perjalanan untuk pameran. Alya menata surat-surat yang telah mendapat izin, sementara Bima memperbaiki papan jadwal.
-
-Seorang perempuan tua mengenali tulisan pada amplop dan menyebut nama ibu Bima. Rupanya ia pernah menitipkan surat balasan yang tidak pernah sampai.''',
-      ),
-      NovelChapter(
-        title: 'Balasan yang Hilang',
-        content: '''Perempuan itu memberikan salinan surat yang selama ini tersimpan di rumahnya. Ibu Bima menulis bahwa ia ingin anaknya tetap mengejar sekolah, meski keluarga sedang kesulitan.
-
-Bima menyadari ia pergi karena merasa harus, bukan karena diminta. Alya menggenggam tangannya ketika ia membaca kalimat itu dalam diam.''',
-      ),
-      NovelChapter(
-        title: 'Rencana Alya',
-        content: '''Alya mendapat tawaran pekerjaan di kota lain yang selama ini ia impikan. Ia belum menjawab karena takut meninggalkan rumah nenek sebelum semua urusan selesai.
-
-Bima menyarankan agar ia tidak mengorbankan kesempatan hanya demi menjaga kenangan. Alya membalas bahwa ia ingin memilih karena dirinya sendiri, bukan karena rasa bersalah.''',
-      ),
-      NovelChapter(
-        title: 'Kereta yang Terlewat',
-        content: '''Bima tertidur di ruang arsip setelah bekerja semalaman dan melewatkan kereta menuju kota tempat ia bekerja. Ia mengira kejadian itu pertanda buruk, namun Alya mengingatkan bahwa satu kereta bukan seluruh masa depan.
-
-Ia menghubungi kantornya dan meminta waktu untuk menyelesaikan urusan ayah. Untuk pertama kalinya, Bima meminta sesuatu tanpa merasa harus meminta maaf.''',
-      ),
-      NovelChapter(
-        title: 'Malam di Peron',
-        content: '''Hujan deras membuat listrik stasiun padam. Alya dan Bima menyalakan lampu darurat, lalu membaca surat-surat yang tidak pernah mereka kirim satu sama lain.
-
-Mereka menemukan banyak kalimat serupa: rindu, takut, dan harapan untuk bertemu lagi. Alya bertanya apakah Bima masih ingin tinggal, dan ia menjawab bahwa ia sedang belajar memilihnya.''',
-      ),
-      NovelChapter(
-        title: 'Hari Penutupan',
-        content: '''Hari penutupan stasiun tiba, tetapi warga memenuhi peron untuk perjalanan terakhir. Pak Seno membunyikan lonceng keberangkatan dan menyerahkan kunci ruang arsip kepada Alya.
-
-Bima memutuskan kembali ke kota untuk menyelesaikan pekerjaannya dari jarak jauh. Ia dan Alya sepakat tidak membuat janji besar, hanya saling mengabari dengan jujur.''',
-      ),
-      NovelChapter(
-        title: 'Perjalanan Terakhir',
-        content: '''Kereta bergerak perlahan meninggalkan stasiun Senja. Alya berdiri di dekat jendela bersama Bima, memandangi bangku dan papan jadwal yang pernah menyimpan banyak rahasia.
-
-Di dalam kotak biru, mereka meletakkan surat-surat yang telah dibalas. Tak semua pertanyaan terjawab, tetapi tak ada lagi yang harus disembunyikan.''',
-      ),
-      NovelChapter(
-        title: 'Surat untuk Esok',
-        content: '''Alya memutuskan menerima pekerjaan barunya dan membantu merawat rumah nenek dari jauh. Bima mendukung pilihannya, sementara ia mengatur waktu pulang lebih sering.
-
-Mereka menulis surat baru di kursi kereta, kali ini dengan alamat tujuan yang jelas. Alya merasa masa depan tidak menghapus masa lalu; ia hanya memberi ruang untuk cerita selanjutnya.''',
-      ),
-      NovelChapter(
-        title: 'Stasiun Baru',
-        content: '''Beberapa bulan kemudian, jalur kereta dibuka kembali sebagai layanan komunitas setelah warga mengajukan rencana baru. Alya pulang pada akhir pekan dan menemukan Bima membantu Pak Seno mengatur jadwal.
-
-Mereka berjalan menyusuri peron yang kini ramai. Bima mengulurkan surat terakhir, bukan untuk berpamitan, melainkan mengajak Alya membangun hidup yang tidak menahan siapa pun.''',
-      ),
-      NovelChapter(
-        title: 'Senja yang Sama',
-        content: '''Matahari turun di balik rel saat kereta terakhir tiba. Alya dan Bima berdiri berdampingan, tidak lagi bersembunyi di balik surat yang belum terkirim.
-
-Mereka tahu jalan hidup masih dapat membawa mereka ke kota berbeda. Kali ini, setiap perpisahan akan disertai kata-kata, dan setiap kepulangan menjadi pilihan yang mereka buat bersama.''',
-      ),
-    ],
-  ),
-  NovelStory(
-    title: 'Sumpah Pendekar Terakhir',
-    author: 'Bima Adikara',
-    genre: 'Wuxia • Aksi',
-    synopsis: 'Murid terakhir perguruan kecil berusaha menyatukan para pendekar setelah kitab jurus pusaka dicuri. Ia harus membuktikan bahwa kehormatan lebih kuat daripada dendam.',
-    isVip: false,
-    chapters: [
-      NovelChapter(
-        title: 'Perguruan Sunyi',
-        content: '''Raka kembali ke Perguruan Awan setelah gurunya wafat. Aula latihan kosong, dan kitab pusaka yang menjadi kebanggaan mereka telah dicuri.
-
-Di lantai, ia menemukan bekas tapak menuju hutan. Gurunya meninggalkan catatan pendek: jangan mengejar kitab sebelum kau tahu siapa yang benar-benar membutuhkannya.''',
-      ),
-      NovelChapter(
-        title: 'Jejak di Bambu',
-        content: '''Raka mengikuti jejak di hutan bambu dan menemukan gelang murid perguruan lawan. Pemiliknya, Sari, mengaku sedang mencari kitab yang sama untuk menyelamatkan adiknya.
-
-Raka menolak mempercayainya, tetapi membiarkannya berjalan bersama. Mereka sepakat tidak menghunus senjata sebelum mengetahui siapa pencurinya.''',
-      ),
-      NovelChapter(
-        title: 'Tantangan di Jembatan',
-        content: '''Sekelompok pendekar menghadang mereka di jembatan batu. Pemimpinnya menuduh Raka membawa kitab dan menuntut duel untuk mengembalikan kehormatan perguruan.
-
-Raka menolak bertarung demi nama. Ia mengalihkan serangan untuk menyelamatkan seorang pedagang yang jatuh ke sungai, membuat lawannya kehilangan alasan untuk menyerang.''',
-      ),
-      NovelChapter(
-        title: 'Surat Sang Guru',
-        content: '''Di penginapan, Raka membaca surat gurunya yang diselipkan dalam sarung pedang. Guru itu mengaku pernah mengajarkan jurus terlarang kepada seorang murid yang kini menjadi pemimpin sekte.
-
-Nama murid itu adalah Damar. Raka mengingatnya sebagai kakak seperguruan yang pergi setelah berselisih tentang penggunaan kitab.''',
-      ),
-      NovelChapter(
-        title: 'Kota Para Pendekar',
-        content: '''Raka dan Sari tiba di kota yang dipenuhi perguruan. Setiap kelompok menuduh yang lain mencuri kitab, sementara para pedagang menjual kabar palsu.
-
-Mereka menemukan adik Sari bekerja di klinik dan menerima obat dari tabib asing. Tabib itu memiliki lambang sekte Damar di balik lengan bajunya.''',
-      ),
-      NovelChapter(
-        title: 'Jurus yang Dilarang',
-        content: '''Tabib mengaku obat itu berasal dari Damar, tetapi tidak mengetahui kitab pusaka. Ia memperingatkan bahwa sekte tersebut mengumpulkan jurus untuk menguasai jalur perdagangan.
-
-Raka mencoba mengingat jurus terlarang yang diajarkan gurunya. Ia sadar jurus itu tidak dirancang untuk menyerang, melainkan menahan banyak lawan tanpa melukai mereka.''',
-      ),
-      NovelChapter(
-        title: 'Malam di Rumah Teh',
-        content: '''Mereka mengintai rumah teh tempat utusan Damar bertemu para pemimpin perguruan. Raka mendengar rencana agar setiap kelompok saling menyerang sebelum sekte mengambil alih.
-
-Sari tertangkap saat mencoba mengambil surat. Raka bisa mengejar utusan atau menyelamatkannya; ia memilih menyelamatkan, membiarkan bukti dibawa pergi.''',
-      ),
-      NovelChapter(
-        title: 'Saudara yang Hilang',
-        content: '''Sari mengaku pernah meninggalkan perguruan demi mencari obat adiknya. Ia merasa berutang kepada Damar karena sekte itu membantu, meski kini ia melihat harga yang harus dibayar.
-
-Raka tidak menghakiminya. Ia berkata bahwa sumpah bukan rantai, dan seseorang berhak mengubah pilihan ketika mengetahui kebenaran.''',
-      ),
-      NovelChapter(
-        title: 'Lembah Kabut',
-        content: '''Petunjuk dari tabib membawa mereka ke lembah tempat Damar menyimpan para murid. Mereka menemukan latihan keras dan persediaan senjata, tetapi tak ada tanda kitab.
-
-Di dinding gua terukir lambang guru Raka. Damar mungkin tidak mencuri kitab untuk dirinya; ia sedang mencari sesuatu yang disembunyikan gurunya.''',
-      ),
-      NovelChapter(
-        title: 'Rahasia Kitab Pusaka',
-        content: '''Damar muncul dan mengaku mengambil kitab sebelum jatuh ke tangan para pemimpin tamak. Ia ingin menghancurkan halaman jurus yang dapat dipakai untuk mencederai banyak orang.
-
-Raka menuntut kitab dikembalikan. Damar menolak, sebab ia percaya satu-satunya cara mencegah penyalahgunaan adalah melenyapkan semua pengetahuan.''',
-      ),
-      NovelChapter(
-        title: 'Duel Tanpa Pemenang',
-        content: '''Raka menantang Damar bukan untuk merebut kitab, melainkan meminta kesempatan menjelaskan. Duel mereka berlangsung cepat, namun keduanya menahan serangan terakhir.
-
-Saat pedang bersentuhan, Raka mengenali pola jurus gurunya. Damar menyadari Raka tidak datang untuk membalas dendam, dan pertarungan berhenti sebelum salah satu terluka.''',
-      ),
-      NovelChapter(
-        title: 'Serangan Sekte',
-        content: '''Pemimpin sekte mengirim pasukan ke lembah setelah mendengar Damar menyimpan kitab. Para murid terjebak di antara dua kelompok pendekar yang saling curiga.
-
-Raka menggunakan jurus penahan untuk melindungi mereka, sementara Sari mengatur jalan keluar. Damar memilih menyerahkan diri agar anak buahnya dapat pergi.''',
-      ),
-      NovelChapter(
-        title: 'Aliansi yang Rapuh',
-        content: '''Raka meminta para perguruan bekerja sama menghadapi sekte. Mereka setuju hanya setelah ia menyerahkan kitab, tetapi Damar mengungkap bahwa kitab tidak pernah berada di lembah.
-
-Kitab disembunyikan gurunya di kuil gunung, dan hanya murid dari dua perguruan yang dapat membukanya. Sari dan Raka harus memimpin kelompok yang belum saling percaya.''',
-      ),
-      NovelChapter(
-        title: 'Kuil di Puncak',
-        content: '''Pendakian menuju kuil menguji kesabaran mereka. Para pendekar dari perguruan berbeda berbagi bekal dan membantu yang terluka, perlahan melihat satu sama lain sebagai manusia.
-
-Di gerbang kuil terdapat dua tempat untuk meletakkan senjata. Mereka harus masuk tanpa membawa pedang, meninggalkan kebanggaan yang selama ini mereka jaga.''',
-      ),
-      NovelChapter(
-        title: 'Catatan Sang Guru',
-        content: '''Di balik altar kuil, Raka menemukan catatan terakhir gurunya. Guru itu menulis bahwa kitab pusaka hanya boleh dibuka setelah para pendekar bersedia duduk tanpa senjata.
-
-Damar mengakui ia belum pernah membaca pesan tersebut. Mereka membawa catatan itu ke halaman dan meminta semua kelompok mendengarkan sebelum melanjutkan pertikaian.''',
-      ),
-      NovelChapter(
-        title: 'Isi Kitab',
-        content: '''Kitab itu berisi catatan para guru, bukan jurus rahasia. Halaman terakhir mengajarkan cara menghentikan serangan dengan memahami tujuan lawan sebelum membalas.
-
-Damar terdiam membaca tulisan gurunya sendiri. Ia sadar ia mencuri kitab karena takut, sementara ketakutannya mendorong sekte melakukan pengejaran.''',
-      ),
-      NovelChapter(
-        title: 'Pengkhianat di Dalam',
-        content: '''Seorang tetua perguruan mengaku mengirim kabar kepada sekte demi menjaga wilayahnya. Ia tidak menyangka Damar akan dituduh dan para murid terancam.
-
-Raka menawarkan pengadilan terbuka setelah ancaman selesai. Para pendekar setuju menahan amarah dan menyiapkan pertahanan bersama.''',
-      ),
-      NovelChapter(
-        title: 'Pertempuran di Gerbang',
-        content: '''Sekte menyerbu kuil saat fajar. Raka memimpin barisan, meminta tiap perguruan menjaga satu jalur dan tidak mengejar lawan yang mundur.
-
-Sari melindungi adiknya dan para tabib. Damar menghadapi pemimpin sekte, tetapi meletakkan pedangnya ketika melihat lawan terluka.''',
-      ),
-      NovelChapter(
-        title: 'Sumpah Baru',
-        content: '''Pemimpin sekte kehilangan dukungan setelah anak buahnya menolak melanjutkan pertempuran. Para perguruan menahannya untuk diadili, bukan dibunuh.
-
-Raka dan Damar berdamai tanpa menghapus kesalahan masa lalu. Mereka sepakat menjaga kitab sebagai catatan bersama, bukan milik satu perguruan.''',
-      ),
-      NovelChapter(
-        title: 'Perguruan Terbuka',
-        content: '''Raka membuka kembali Perguruan Awan untuk murid dari berbagai daerah. Sari menjadi pengajar, sementara adiknya pulih dan membantu mengurus klinik.
-
-Kitab pusaka disalin agar tak seorang pun dapat menguasainya sendirian. Raka mengingat sumpah gurunya dan memahami bahwa pendekar terakhir bukan yang paling kuat, melainkan yang memilih menghentikan dendam.''',
-      ),
-    ],
-  ),
-  NovelStory(
-    title: 'Akademi Sihir Sagara',
-    author: 'Kirana Maheswari',
-    genre: 'Fantasi • Akademi',
-    synopsis: 'Murid beasiswa tanpa sihir diterima di akademi terapung Sagara. Ia menemukan bahwa badai yang mengancam sekolah berasal dari rahasia para pendirinya.',
-    isVip: false,
-    chapters: [
-      NovelChapter(
-        title: 'Surat Penerimaan',
-        content: '''Mira menerima surat dari Akademi Sagara, sekolah yang mengapung di atas laut. Ia tidak memiliki sihir, tetapi surat itu memanggil namanya dan meminta datang sebelum bulan purnama.
-
-Ibunya ingin ia menolak. Mira berangkat juga, membawa kompas tua milik ayahnya yang hilang di laut bertahun-tahun lalu.''',
-      ),
-      NovelChapter(
-        title: 'Kapal Tanpa Layar',
-        content: '''Kapal akademi bergerak tanpa layar, dituntun cahaya biru di bawah permukaan air. Mira bertemu Toma, murid yang mengendalikan angin tetapi takut pada badai.
-
-Saat gelombang besar menghantam, kompas Mira berputar dan menunjukkan jalur aman. Para guru heran, sebab alat itu seharusnya hanya menunjuk utara.''',
-      ),
-      NovelChapter(
-        title: 'Asrama Karang',
-        content: '''Mira ditempatkan di asrama karang bersama murid dari berbagai pulau. Teman sekamarnya, Lani, memamerkan sihir air dan bertanya bagaimana Mira bisa lolos seleksi.
-
-Mira mengaku tidak tahu. Malam itu, ia mendengar suara dari dinding karang yang menyebut nama ayahnya.''',
-      ),
-      NovelChapter(
-        title: 'Kelas Pertama',
-        content: '''Guru sihir dasar meminta setiap murid menyalakan bola cahaya. Semua berhasil kecuali Mira, yang hanya melihat bayangan arus berputar di telapak tangannya.
-
-Alih-alih mengeluarkannya, guru itu memberinya tugas memetakan aliran sihir sekolah. Kompas ayahnya kembali bergerak ketika didekatkan ke peta.''',
-      ),
-      NovelChapter(
-        title: 'Peta yang Bergerak',
-        content: '''Garis pada peta berubah setiap malam, menunjukkan lorong yang tidak ada di denah resmi. Mira dan Lani mengikuti salah satu jalur hingga menemukan pintu menuju ruang mesin.
-
-Di sana, mereka mendengar bunyi retakan dari dasar laut. Sebuah lambang pada pintu cocok dengan ukiran di belakang kompas.''',
-      ),
-      NovelChapter(
-        title: 'Ruang Mesin',
-        content: '''Toma membantu mereka masuk ke ruang mesin yang dilarang. Kristal besar di tengahnya menahan sekolah tetap terapung, tetapi cahayanya semakin redup.
-
-Mira menyentuh kristal dan melihat kenangan seorang penjaga yang mengorbankan kompas untuk menyelamatkan akademi. Penjaga itu memakai wajah ayahnya.''',
-      ),
-      NovelChapter(
-        title: 'Ujian Arus',
-        content: '''Ujian praktik mengharuskan murid melewati lorong air berputar. Toma kehilangan kendali saat mendengar gemuruh badai, sementara arus mengancam menyeretnya.
-
-Mira membaca pola ombak dari kompas dan menunjukkan celah aman. Toma berhasil keluar, tetapi salah satu guru memperingatkan Mira agar tidak mencampuri urusan sihir.''',
-      ),
-      NovelChapter(
-        title: 'Nama di Arsip',
-        content: '''Lani menyelinap ke arsip dan menemukan catatan bahwa ayah Mira pernah menjadi penjaga kristal. Namanya dicoret setelah ia membawa kompas keluar dari akademi.
-
-Mira merasa keluarganya menyembunyikan sesuatu. Ia menulis kepada ibunya, namun surat balasan meminta agar ia tidak mencari jawaban di laut.''',
-      ),
-      NovelChapter(
-        title: 'Badai Mendekat',
-        content: '''Awan hitam menutup langit meski ramalan cuaca menyatakan laut tenang. Kristal ruang mesin berdenyut, dan kapal-kapal kecil mulai kehilangan arah.
-
-Kepala akademi menyebutnya badai biasa. Mira melihat pusaran yang sama pada peta bergerak dan menyadari sekolah sedang menuju pusat badai.''',
-      ),
-      NovelChapter(
-        title: 'Rahasia Pendiri',
-        content: '''Di ruang arsip tersembunyi, Mira menemukan jurnal pendiri akademi. Kristal itu berasal dari makhluk laut purba yang dijanjikan akan dilepaskan setelah sekolah aman.
-
-Para pendiri memutuskan menahan makhluk tersebut selamanya demi menjaga pulau-pulau. Kini ikatannya melemah, sementara akademi memilih menutup informasi.''',
-      ),
-      NovelChapter(
-        title: 'Panggilan dari Laut',
-        content: '''Mira bermimpi berdiri di dasar laut bersama seekor paus bercahaya. Makhluk itu tidak meminta dibebaskan, hanya meminta para penjaga berhenti mengambil tenaganya tanpa izin.
-
-Ketika terbangun, ia menemukan kompas ayahnya menunjuk ke bawah kapal. Toma dan Lani berjanji membantu menyampaikan kebenaran kepada murid lain.''',
-      ),
-      NovelChapter(
-        title: 'Sidang Murid',
-        content: '''Mira meminta kepala akademi membuka jurnal pendiri di depan seluruh murid. Ia menunjukkan kristal yang retak dan menjelaskan bahwa sihir sekolah berasal dari perjanjian yang dilupakan.
-
-Sebagian murid menuduhnya mengancam keselamatan mereka. Toma membela Mira dan mengakui ketakutannya sendiri pada badai.''',
-      ),
-      NovelChapter(
-        title: 'Jalur ke Dasar',
-        content: '''Mira, Toma, dan Lani mengikuti kompas melalui lorong servis menuju dasar laut. Pakaian sihir mereka hanya memberi waktu sebentar sebelum tekanan air terlalu kuat.
-
-Mereka menemukan rantai cahaya yang melilit paus purba. Setiap kali kristal akademi menyala, rantai itu menarik energi dari makhluk tersebut.''',
-      ),
-      NovelChapter(
-        title: 'Pilihan Kepala Akademi',
-        content: '''Kepala akademi menyusul dan mengaku leluhurnya mengikat paus itu setelah badai besar menghancurkan pulau. Ia takut melepaskannya akan mengulang bencana.
-
-Mira menunjukkan bahwa badai sekarang justru terjadi karena ikatan dipaksa terlalu lama. Kepala akademi bersedia membantu, tetapi meminta rencana yang tidak membahayakan murid.''',
-      ),
-      NovelChapter(
-        title: 'Jaringan Cahaya',
-        content: '''Lani menghubungkan kristal kecil dari setiap asrama menjadi jaringan baru. Toma mengatur arus angin agar energi sekolah menyebar, bukan ditarik dari paus.
-
-Rantai mulai melonggar, tetapi satu simpul tetap terkunci pada kompas Mira. Ia sadar ayahnya meninggalkan alat itu sebagai kunci untuk perjanjian terakhir.''',
-      ),
-      NovelChapter(
-        title: 'Kompas Ayah',
-        content: '''Mira memutar jarum kompas mengikuti arus, bukan arah mata angin. Ukiran pada tutupnya terbuka dan menampilkan pesan ayahnya: laut bukan milik siapa pun.
-
-Ia mengucapkan janji baru di hadapan paus, menawarkan kerja sama dan bukan pengekangan. Makhluk itu menjawab dengan cahaya yang mengalir ke seluruh jaringan.''',
-      ),
-      NovelChapter(
-        title: 'Badai Terakhir',
-        content: '''Badai mencapai akademi ketika simpul terakhir terlepas. Ombak mengangkat sekolah tinggi, dan murid-murid bekerja bersama untuk menjaga kapal tetap seimbang.
-
-Toma menuntun angin dengan tenang. Mira mengarahkan jaringan cahaya, sementara kepala akademi membuka semua pintu agar energi laut mengalir bebas.''',
-      ),
-      NovelChapter(
-        title: 'Sekolah di Pantai',
-        content: '''Akademi turun perlahan ke teluk yang aman. Paus berenang mengitari sekolah sebelum pergi ke laut lepas, meninggalkan jejak cahaya di permukaan.
-
-Para guru mengakui kesalahan para pendiri dan menyusun pelajaran baru tentang perjanjian. Mira tetap tidak memakai sihir seperti murid lain, tetapi kini ia memahami arus yang menghubungkan mereka.''',
-      ),
-      NovelChapter(
-        title: 'Surat untuk Ibu',
-        content: '''Ibunya datang mengunjungi Mira dan menceritakan bahwa ayahnya pergi untuk mencari cara memulihkan perjanjian. Ia tidak kembali, tetapi meninggalkan kompas sebagai warisan, bukan beban.
-
-Mira memaafkan ibunya karena merahasiakan kisah itu. Mereka sepakat menjaga ingatan tentang ayah tanpa menjadikan kepergiannya sebagai larangan untuk bermimpi.''',
-      ),
-      NovelChapter(
-        title: 'Arus Baru',
-        content: '''Mira menjadi penjaga hubungan akademi dan masyarakat pesisir. Toma mengajar navigasi badai, sementara Lani memimpin pemulihan terumbu karang.
-
-Setiap pagi, kompas menunjuk arah berbeda sesuai perubahan arus. Mira tersenyum; ia akhirnya tahu bahwa kekuatannya bukan mengendalikan laut, melainkan mendengarkannya.''',
-      ),
-    ],
-  ),
-  NovelStory(
-    title: 'Reinkarnasi di Dunia Tanpa Matahari',
-    author: 'Damar Prakoso',
+    title: 'Takdir di Dunia yang Terulang',
+    assetSlugOverride: 'takdir_di_dunia_yang_terulang',
+    coverAssetSlugOverride: 'takdir_di_dunia_yang_terulang',
+    author: 'Penulis KisahKu',
     genre: 'Isekai • Fantasi',
-    synopsis: 'Seorang penjaga mercusuar terbangun di dunia yang kehilangan matahari. Dengan kemampuan membaca cahaya kecil, ia memimpin kelompok pengelana mencari penyebab malam abadi.',
+    synopsis: 'Ren Ardhian adalah pemuda berusia 19 tahun yang terbangun di dunia bernama Elarion. Dengan kemampuan Chrono Trace, ia dapat kembali ke titik waktu tertentu setelah kegagalan, tetapi setiap penggunaannya mengubah dunia di sekitarnya.',
     isVip: false,
     chapters: [
       NovelChapter(
-        title: 'Terbangun di Salju Hitam',
-        content: '''Reno terbangun di hamparan salju hitam dengan ingatan tentang mercusuar dan badai. Langit di atasnya gelap, tetapi sebuah cahaya kecil berdenyut di telapak tangannya.
+        title: 'Terbangun di Dunia Asing',
+        illustration: 'assets/story_illustrations/takdir_di_dunia_yang_terulang_bab_01.png',
+        content: '''Suara burung terdengar dari kejauhan.
 
-Seorang gadis bernama Sera menemukannya dan berkata matahari sudah lama padam. Reno mengikuti rombongan menuju kota terakhir yang masih memiliki api.''',
+Angin pagi menyentuh wajah seorang pemuda yang terbaring di atas rerumputan. Perlahan, matanya terbuka. Cahaya matahari membuatnya menyipitkan mata sebelum akhirnya ia mencoba bangkit.
+
+"Di mana... ini?"
+
+Pemuda itu memegang kepalanya. Namanya Ren Ardhian. Ia berusia sembilan belas tahun dan seharusnya berada di kamarnya, di sebuah kota yang ramai.
+
+Namun, sekarang ia berada di tengah padang rumput yang sangat luas. Tidak ada gedung tinggi. Tidak ada kendaraan. Tidak ada suara mesin. Hanya hamparan rumput, pepohonan, dan pegunungan di kejauhan.
+
+Ren berdiri sambil membersihkan pakaiannya.
+
+"Ini bukan tempat yang kukenal."
+
+Ia memeriksa saku celananya. Ponselnya masih ada, tetapi tidak memiliki sinyal. Baterainya bahkan menunjukkan angka nol meskipun beberapa saat sebelumnya masih penuh.
+
+"Bagus. Bahkan ponselku ikut mati."
+
+Ren berjalan mengikuti jalan setapak. Setelah beberapa menit, ia menemukan papan kayu dengan tulisan yang tidak dikenalnya. Anehnya, ketika ia memperhatikan tulisan itu, maknanya perlahan muncul di dalam pikirannya.
+
+SELAMAT DATANG DI WILAYAH KERAJAAN ELDORIA.
+
+Ren berhenti.
+
+"Kerajaan?"
+
+Suara seseorang terdengar dari belakang.
+
+"Hei! Kamu!"
+
+Seorang gadis berambut perak berdiri beberapa meter darinya. Gadis itu mengenakan mantel biru tua dan membawa tas kecil.
+
+"Siapa kamu? Kenapa berdiri sendirian di jalan perbatasan?"
+
+Ren menunjuk dirinya sendiri.
+
+"Aku?"
+
+"Tentu saja. Memangnya ada orang lain?"
+
+Namanya Ren. Ia tersesat. Gadis itu memperkenalkan diri sebagai Livia dan mengajaknya menuju kota Eldoria.
+
+Sepanjang perjalanan, Livia menjelaskan bahwa dunia tersebut bernama Elarion. Ada lima kerajaan besar, dan setiap kerajaan memiliki sistem sihir yang berbeda.
+
+Ketika matahari mulai tenggelam, mereka melihat kota besar dengan tembok batu menjulang tinggi.
+
+"Itu Eldoria," kata Livia.
+
+Namun, sebelum mereka mencapai gerbang, sebuah suara terdengar di dalam kepala Ren.
+
+[SYSTEM NOTICE]
+
+Kemampuan baru terdeteksi.
+
+Nama: Chrono Trace
+
+Status: Terkunci
+
+Kondisi aktivasi: Belum diketahui.
+
+Ren berhenti.
+
+"Apa tadi?"
+
+Livia menoleh.
+
+"Kenapa?"
+
+Ren menggeleng. "Tidak apa-apa."
+
+Ia kembali melihat gerbang kota. Tanpa disadarinya, perjalanan yang baru dimulai itu akan mengubah seluruh kehidupannya.
+
+Akhir Chapter 1''',
       ),
       NovelChapter(
-        title: 'Kota Lentera',
-        content: '''Kota itu menyalakan ribuan lentera agar tanaman tidak mati. Penjaganya meminta Reno menyerahkan cahaya di tangannya, karena semua energi asing dianggap berbahaya.
+        title: 'Kota yang Tidak Dikenal',
+        content: '''Gerbang Eldoria terbuka lebar. Para penjaga memeriksa setiap orang yang hendak masuk.
 
-Sera menyembunyikannya di rumah kaca. Di sana, benih yang disentuh Reno tumbuh satu daun kecil, sesuatu yang belum pernah terjadi sejak malam abadi dimulai.''',
+Livia berjalan lebih dahulu, sementara Ren mengikutinya dari belakang.
+
+"Jangan terlalu banyak bicara kepada penjaga," bisik Livia.
+
+"Memangnya kenapa?"
+
+"Mereka tidak terlalu suka orang asing yang tidak memiliki dokumen."
+
+Ketika giliran mereka tiba, seorang penjaga bertubuh besar mengangkat tangannya.
+
+"Berhenti. Identitas?"
+
+Livia mengeluarkan kartu kecil. "Penduduk wilayah utara. Aku hanya mengantar orang ini."
+
+"Namamu?"
+
+"Ren."
+
+"Asal?"
+
+Ren terdiam. Ia tidak mungkin menjelaskan bahwa dirinya berasal dari dunia lain.
+
+"Dari desa yang cukup jauh."
+
+Setelah Livia menjelaskan bahwa Ren hanya membutuhkan tempat untuk beristirahat, mereka diizinkan masuk.
+
+Kota Eldoria jauh lebih ramai daripada perkiraan Ren. Pedagang menjual berbagai makanan. Para petualang membawa senjata. Beberapa orang menggunakan sihir untuk membantu pekerjaan sehari-hari.
+
+Ren berhenti di depan sebuah toko yang menjual kristal bercahaya.
+
+"Apakah itu batu ajaib?"
+
+"Namanya mana crystal. Biasanya digunakan sebagai sumber energi sihir."
+
+"Jadi, sihir benar-benar ada di sini?"
+
+Livia tertawa kecil.
+
+Mereka menuju sebuah penginapan sederhana. Livia membayar kamar untuk satu malam dan memberikan sepotong roti kepada Ren.
+
+"Makanlah. Besok kamu harus mencari pekerjaan kalau ingin tinggal lebih lama."
+
+Malam semakin larut. Di dalam kamar, Ren duduk di tepi tempat tidur sambil memikirkan kemampuan misteriusnya.
+
+"Chrono Trace?"
+
+Tidak ada reaksi.
+
+"Status?"
+
+Tetap tidak ada jawaban.
+
+Ren menghela napas dan berbaring. Namun, sebelum tertidur, cahaya kecil berwarna biru muncul di telapak tangannya. Cahaya itu membentuk sebuah simbol menyerupai jam.
+
+Kemudian terdengar suara yang sama seperti sebelumnya.
+
+[Chrono Trace: 1%]
+
+Ren langsung bangkit.
+
+"Apa sebenarnya kemampuan ini?"
+
+Di luar jendela, bulan bersinar terang. Jauh di suatu tempat di dalam kota, seseorang mengamati kamar tempat Ren berada.
+
+Akhir Chapter 2''',
       ),
       NovelChapter(
-        title: 'Benih dari Utara',
-        content: '''Daun kecil itu memiliki pola seperti peta. Para tetua menyebutnya benih utara, peninggalan penjaga matahari yang hilang.
+        title: 'Pertemuan dengan Gadis Berambut Perak',
+        content: '''Pagi datang lebih cepat dari perkiraan Ren.
 
-Reno ingin mencari asalnya, meski belum paham bagaimana ia berpindah dunia. Sera dan mekanik tua bernama Oru memilih ikut, membawa lentera yang hampir kehabisan minyak.''',
+Ia turun menuju ruang makan penginapan dan menemukan Livia sedang duduk sendirian.
+
+"Kamu terlambat," kata Livia.
+
+"Memangnya kita punya janji?"
+
+"Tentu saja. Aku akan membawamu ke Guild Petualang."
+
+Ren duduk di hadapannya.
+
+"Guild Petualang?"
+
+"Tempat para petualang menerima pekerjaan. Kalau kamu tidak punya uang, itu salah satu cara terbaik untuk bertahan hidup."
+
+Setelah sarapan, mereka berjalan menuju bangunan besar dengan papan bertuliskan Adventurer Guild. Di dalamnya terdapat banyak orang dengan perlengkapan berbeda.
+
+Livia membawa Ren menuju meja pendaftaran.
+
+"Dia ingin mendaftar," katanya kepada petugas.
+
+Petugas memberikan formulir.
+
+"Nama?"
+
+"Ren Ardhian."
+
+"Usia?"
+
+"Sembilan belas."
+
+"Jenis kemampuan?"
+
+Ren terdiam. Ia tidak tahu apakah dirinya memiliki kemampuan sihir.
+
+Petugas tersenyum.
+
+"Kalau belum tahu, kita bisa melakukan pemeriksaan mana."
+
+Ren mengikuti petugas menuju ruangan kecil. Di tengah ruangan terdapat kristal transparan.
+
+"Letakkan tanganmu di atas kristal."
+
+Ren menurut. Awalnya tidak terjadi apa-apa. Namun beberapa detik kemudian, kristal mengeluarkan cahaya biru yang semakin terang.
+
+Petugas terkejut.
+
+"Mustahil..."
+
+"Ada apa?"
+
+Petugas memanggil seorang penyihir senior. Setelah memeriksa kristal, penyihir itu berkata pelan.
+
+"Ini bukan mana biasa. Ada sesuatu yang bercampur dengan aliran waktunya."
+
+Penyihir menatap Ren cukup lama.
+
+"Katakan, anak muda. Dari mana asalmu sebenarnya?"
+
+Ren tidak menjawab.
+
+Untuk pertama kalinya, ia menyadari bahwa keberadaannya mungkin bukan sesuatu yang biasa.
+
+Akhir Chapter 3''',
       ),
       NovelChapter(
-        title: 'Jalan Tanpa Fajar',
-        content: '''Mereka menyeberangi dataran dengan mengikuti jamur bercahaya. Setiap malam, bayangan bergerak menjauhi cahaya dan berbisik memakai suara orang yang mereka rindukan.
+        title: 'Rahasia di Balik Lorong Kota',
+        content: '''Setelah pemeriksaan, Ren mendapatkan kartu petualang tingkat paling rendah. Livia mengajaknya berkeliling kota untuk mencari perlengkapan.
 
-Reno mendengar suara ibunya, tetapi ia terus berjalan. Ia belajar bahwa cahaya di tangannya menguat saat ia mengingat alasan untuk bertahan.''',
+Namun, ketika mereka melewati lorong sempit, seorang anak kecil berlari sambil meminta pertolongan.
+
+"Tolong! Kakakku diculik!"
+
+Livia langsung menghentikan langkah.
+
+"Apa yang terjadi?"
+
+Anak itu menunjuk ke arah bangunan tua. Ren dan Livia saling berpandangan sebelum mengikuti anak tersebut.
+
+Mereka menemukan pintu kayu yang sedikit terbuka. Dari dalam terdengar suara beberapa orang sedang berbicara.
+
+Livia mengeluarkan tongkat sihirnya.
+
+"Kita harus berhati-hati."
+
+Di dalam, mereka menemukan seorang gadis dikurung. Sebelum Livia mendekat, beberapa orang muncul dari balik ruangan.
+
+"Siapa kalian?"
+
+"Orang-orang yang akan menghentikan kalian."
+
+Pertarungan pun dimulai. Ren tidak memiliki kemampuan bertarung dan hanya berusaha melindungi anak kecil.
+
+Ketika salah satu penjahat mendekat, cahaya biru muncul di mata Ren.
+
+[Chrono Trace terdeteksi.]
+
+[Sinkronisasi waktu: 3%.]
+
+Ren melihat gerakan lawannya seolah menjadi lebih lambat. Ia berhasil menghindar. Livia menggunakan sihir angin untuk menjatuhkan para penjahat.
+
+Setelah semuanya selesai, mereka membebaskan gadis tersebut. Anak kecil itu memeluk kakaknya.
+
+"Terima kasih!"
+
+Ren tersenyum, tetapi ia masih memikirkan kejadian yang baru saja dialaminya. Kemampuan itu benar-benar bisa melihat sesuatu yang tidak bisa dilihat orang lain.
+
+Akhir Chapter 4''',
       ),
       NovelChapter(
-        title: 'Kampung yang Membeku',
-        content: '''Di kampung utara, penduduk berlindung di bawah tanah. Mereka menolak membantu karena percaya perjalanan Reno akan membawa makhluk gelap ke rumah mereka.
+        title: 'Kemampuan yang Tidak Dipahami',
+        content: '''Beberapa hari setelah kejadian di lorong kota, Ren mulai berlatih menggunakan mana. Livia membantunya memahami dasar-dasar sihir.
 
-Sera memperbaiki pemanas kampung dan mendapatkan kepercayaan warga. Seorang anak menyerahkan pecahan kaca yang memantulkan warna keemasan.''',
+"Mana adalah energi yang mengalir dalam tubuh setiap makhluk hidup," jelas Livia.
+
+"Kalau begitu, kenapa aku tidak bisa menggunakannya?"
+
+"Bukan berarti kamu tidak bisa. Mungkin kamu hanya belum menemukan caranya."
+
+Ren mencoba mengumpulkan energi pada telapak tangannya. Tidak berhasil. Ia mencoba lagi. Tetap gagal.
+
+"Kamu terlalu memaksakan diri."
+
+Ren duduk sambil menghela napas.
+
+"Di dunia asalku, aku tidak pernah membayangkan harus belajar sihir."
+
+Livia memperhatikannya.
+
+"Kamu memang menyimpan banyak rahasia."
+
+Malam itu, ketika Livia tertidur, Ren kembali mencoba membuka kemampuannya. Sebuah layar bercahaya muncul.
+
+CHRONO TRACE
+
+- Sinkronisasi: 5%
+- Kemampuan utama: Terkunci
+- Kemampuan pasif: Pengamatan waktu
+- Kemampuan khusus: Belum diketahui
+
+Tiba-tiba sebuah kalimat baru muncul.
+
+[Peringatan: Keberadaan pengguna telah terdeteksi.]
+
+Ren membeku.
+
+"Siapa yang mendeteksiku?"
+
+Tidak ada jawaban. Di luar penginapan, seorang pria berjubah hitam berdiri di atas atap bangunan.
+
+"Jadi, pewaris waktu akhirnya muncul."
+
+Akhir Chapter 5''',
       ),
       NovelChapter(
-        title: 'Kaca Matahari',
-        content: '''Oru mengenali pecahan itu sebagai bagian lensa mercusuar purba. Lensa tersebut tersebar setelah matahari padam dan mungkin dapat memusatkan kembali cahaya.
+        title: 'Malam Penuh Misteri',
+        content: '''Malam berikutnya, kota Eldoria mengadakan festival tahunan. Lampion memenuhi jalanan, musik terdengar dari alun-alun, dan para pedagang menjual berbagai makanan.
 
-Catatan di baliknya menyebut sebuah observatorium di puncak. Reno menyadari desain mercusuar di dunianya mirip bangunan yang digambarkan pada catatan.''',
+Livia mengajak Ren menikmati festival. Untuk pertama kalinya sejak datang ke dunia tersebut, Ren merasa sedikit bahagia.
+
+Namun, suasana berubah ketika seluruh lampion tiba-tiba padam. Orang-orang mulai panik.
+
+Dari arah gerbang terdengar ledakan. Livia segera mengeluarkan tongkatnya.
+
+"Ada sesuatu yang menyerang kota!"
+
+Di langit muncul lingkaran hitam yang perlahan membesar. Dari dalamnya keluar makhluk dengan tubuh seperti bayangan.
+
+Livia menarik tangan Ren.
+
+"Kita harus pergi!"
+
+Namun Ren melihat seorang anak kecil yang terpisah dari keluarganya. Ia berlari untuk menolong anak itu.
+
+Makhluk bayangan bergerak mendekatinya. Ren mencoba menghindar, tetapi tubuhnya terasa berat.
+
+Kemudian simbol jam muncul di tangannya.
+
+[Chrono Trace mencapai 10%.]
+
+Dunia mendadak terasa sunyi. Suara, gerakan, dan debu di udara seolah berhenti sesaat.
+
+Ren melihat jalan keluar yang sebelumnya tidak ia sadari. Ia membawa anak itu menuju tempat aman.
+
+Ketika waktu kembali normal, Livia terkejut.
+
+"Ren! Bagaimana kamu bisa sampai di sana?"
+
+Ren hanya memandangi tangannya. Ia mulai memahami bahwa kekuatannya memiliki hubungan langsung dengan aliran waktu.
+
+Akhir Chapter 6''',
       ),
       NovelChapter(
-        title: 'Serigala Bayangan',
-        content: '''Serigala gelap mengepung rombongan saat mereka melewati celah gunung. Reno memancarkan cahaya, tetapi makhluk itu hanya mundur sesaat sebelum kembali.
+        title: 'Pengkhianatan di Tengah Perjalanan',
+        content: '''Setelah serangan misterius, kerajaan mengirimkan pasukan untuk menyelidiki sumber gangguan. Ren dan Livia diminta membantu penyihir bernama Varen.
 
-Sera melihat serigala terluka oleh rantai yang menempel di kakinya. Mereka memotong rantai, dan hewan itu membawa mereka menuju jalur aman.''',
+Sepanjang perjalanan, Varen terlihat sangat ramah. Namun, Ren merasa ada sesuatu yang tidak beres.
+
+Pada malam ketiga, ketika mereka beristirahat, Ren mendengar percakapan.
+
+"Apakah pemuda itu benar-benar memiliki kemampuan tersebut?"
+
+"Benar. Kami sudah memastikannya."
+
+"Kalau begitu, bawa dia hidup-hidup."
+
+Ren membangunkan Livia. Namun semuanya sudah terlambat.
+
+Varen berdiri di depan mereka dengan tongkat sihir terangkat.
+
+"Maaf, Ren. Ada sesuatu yang harus kuambil darimu."
+
+Livia berdiri melindungi Ren.
+
+"Jadi selama ini kamu hanya memanfaatkan kami?"
+
+"Aku hanya menjalankan perintah."
+
+Ren mencoba menggunakan Chrono Trace, tetapi kemampuannya belum cukup kuat. Mereka berhasil melarikan diri setelah Livia menggunakan sihir penghalang.
+
+Di tengah hutan, Ren bertanya.
+
+"Kenapa mereka mengincarku?"
+
+"Karena kekuatanmu mungkin berkaitan dengan sesuatu yang jauh lebih besar daripada kerajaan ini."
+
+Akhir Chapter 7''',
       ),
       NovelChapter(
-        title: 'Observatorium Runtuh',
-        content: '''Observatorium di puncak telah runtuh, menyisakan kubah retak yang menghadap langit kosong. Di bawah puing, mereka menemukan lensa kedua dan peta jalur menuju menara pusat.
+        title: 'Ingatan yang Hilang',
+        content: '''Ren dan Livia menemukan tempat perlindungan di desa bernama Arvendale. Mereka bertemu perempuan tua bernama Elara yang bersedia membantu mereka.
 
-Ukiran di dinding menyebut nama penjaga terakhir: Aksa, orang yang membuka gerbang ke dunia lain. Reno merasa nama itu pernah ia dengar dalam mimpi.''',
+Ketika melihat simbol di tangan Ren, Elara terkejut.
+
+"Sudah lama sekali aku tidak melihat tanda seperti itu."
+
+"Anda tahu apa artinya?"
+
+"Tanda itu milik para penjaga waktu."
+
+Menurut Elara, ratusan tahun lalu pernah ada kelompok penyihir yang bertugas menjaga keseimbangan waktu. Kelompok itu menghilang setelah sebuah peristiwa besar.
+
+Ren bertanya apakah kemampuan itu bisa membawanya kembali ke dunia asal.
+
+"Ada kemungkinan," jawab Elara.
+
+"Bagaimana caranya?"
+
+"Kamu harus menemukan Menara Waktu. Tetapi tempat itu sudah lama tersegel."
+
+Elara memberikan sebuah buku tua. Di dalamnya terdapat gambar lima kristal yang tersebar di berbagai wilayah.
+
+"Kelima kristal itu adalah kunci untuk membuka menara."
+
+Ren membuka halaman berikutnya dan menemukan gambar seorang pria yang sangat mirip dengannya. Di bawah gambar tertulis nama: Ardhian — Penjaga Waktu Pertama.
+
+Mengapa nama keluarganya tercatat dalam sejarah dunia ini?
+
+Akhir Chapter 8''',
       ),
       NovelChapter(
-        title: 'Kenangan Aksa',
-        content: '''Saat menyentuh lensa, Reno melihat kenangan Aksa. Penjaga itu membuka gerbang demi menyelamatkan dunia, tetapi cahaya yang dipinjam tak pernah dikembalikan.
+        title: 'Rahasia Sang Penjaga Waktu',
+        content: '''Ren mempelajari buku yang diberikan Elara. Ia menemukan bahwa para penjaga waktu dahulu memiliki kemampuan untuk melihat berbagai kemungkinan masa depan.
 
-Reno memahami bahwa ia mungkin reinkarnasi Aksa. Ia menolak menerima kesalahan tanpa tahu seluruh cerita dan memilih mencari catatan di menara pusat.''',
+Kemampuan tersebut menghilang setelah seorang penjaga bernama Ardhian mengorbankan kekuatannya untuk menyegel sesuatu yang disebut Kekosongan.
+
+Livia membaca halaman berikutnya.
+
+"Jadi, kekuatan yang ada di tubuhmu mungkin berasal dari penjaga pertama?"
+
+Ren mengangguk.
+
+"Tapi kenapa aku bisa berada di dunia ini?"
+
+Elara menjelaskan bahwa Menara Waktu pernah menciptakan celah antara dunia yang berbeda. Ren mungkin merupakan bagian dari peristiwa tersebut.
+
+Sebelum pembicaraan berlanjut, tanah bergetar.
+
+Dari kejauhan muncul cahaya merah. Sebuah suara menggema di seluruh desa.
+
+"Penjaga waktu telah kembali."
+
+Elara langsung berdiri.
+
+"Dia sudah menemukan kalian."
+
+Dari balik kabut muncul pria berjubah hitam yang sebelumnya mengawasi Ren.
+
+"Akhirnya kita bertemu, pewaris Ardhian."
+
+Ren mengangkat tangannya.
+
+"Siapa kamu?"
+
+Pria itu membuka tudung kepalanya.
+
+"Aku adalah seseorang yang pernah menjadi penjaga waktu."
+
+Ia tersenyum.
+
+"Dan aku datang untuk mengakhiri semuanya."
+
+Akhir Chapter 9''',
       ),
       NovelChapter(
-        title: 'Kota di Bawah Es',
-        content: '''Jalur menuju menara melewati kota yang tertimbun es. Di ruang arsip, Sera menemukan catatan bahwa para penjaga pernah menyimpan sebagian cahaya di bumi untuk menghindari perang.
+        title: 'Takdir yang Berubah',
+        content: '''Pertemuan dengan pria berjubah hitam menjadi awal pertarungan terbesar Ren. Pria itu memperkenalkan dirinya sebagai Noctis, mantan penjaga waktu yang telah kehilangan kepercayaannya terhadap dunia.
 
-Oru menyadari matahari tidak padam; cahayanya tersegel di bawah kota. Mereka harus membuka segel tanpa membanjiri dunia dengan panas.''',
-      ),
-      NovelChapter(
-        title: 'Sang Penjaga Tidur',
-        content: '''Di ruang terdalam, seorang penjaga tidur di dalam kristal. Ia terbangun dan menyebut Reno sebagai Aksa, lalu menuduhnya meninggalkan tugas.
+Menurut Noctis, waktu adalah sumber seluruh penderitaan. Ia ingin menghancurkan Menara Waktu agar manusia tidak lagi terikat oleh takdir.
 
-Reno mengakui kenangan yang ia lihat, tetapi bukan semua pilihan Aksa. Penjaga itu akhirnya mendengar penjelasan dan memberi mereka kunci menuju ruang segel.''',
-      ),
-      NovelChapter(
-        title: 'Kunci Tiga Cahaya',
-        content: '''Kunci memerlukan tiga sumber cahaya: lentera kota, benih utara, dan cahaya Reno. Sera menyumbangkan lentera terakhir, walau itu membuat kota asal mereka kehilangan penerangan.
+"Kalau kamu ingin mengubah dunia, kenapa harus menghancurkannya?" tanya Ren.
 
-Oru menanam benih di celah batu dan merawatnya dengan sisa air. Tunasnya tumbuh, memancarkan cahaya hijau yang menyatu dengan kunci.''',
-      ),
-      NovelChapter(
-        title: 'Pintu di Bawah Dunia',
-        content: '''Pintu segel terbuka ke ruang luas yang berisi bola cahaya redup. Bayangan berkumpul di sekelilingnya, bukan menyerang, melainkan mencoba melindungi cahaya dari tangan manusia.
+"Karena dunia ini tidak pernah memberikan kesempatan kedua kepada mereka yang menderita."
 
-Reno menyadari makhluk itu adalah penjaga yang berubah setelah terlalu lama terkurung. Ia meminta kelompoknya tidak menyerang.''',
-      ),
-      NovelChapter(
-        title: 'Perjanjian yang Hilang',
-        content: '''Penjaga bayangan menunjukkan kenangan bahwa manusia pernah berjanji menjaga cahaya bersama. Para pemimpin kemudian mengambilnya untuk kota masing-masing, memicu perang yang menutup matahari.
+Livia berdiri di samping Ren.
 
-Sera menawarkan agar cahaya dibagi ke seluruh wilayah. Penjaga meminta bukti bahwa manusia tidak akan mengulang keserakahan.''',
-      ),
-      NovelChapter(
-        title: 'Sidang Para Kota',
-        content: '''Reno mengirim pesan melalui jaringan lensa kepada kota-kota yang masih bertahan. Para pemimpin berkumpul dan mengakui setiap wilayah telah mengambil bagian cahaya untuk dirinya sendiri.
+"Jangan dengarkan dia. Kita masih punya pilihan."
 
-Mereka sepakat membentuk penjaga bersama, dengan catatan penggunaan terbuka. Oru menyusun alat agar aliran cahaya dapat diukur oleh siapa pun.''',
-      ),
-      NovelChapter(
-        title: 'Badai Cahaya',
-        content: '''Saat segel dibuka, cahaya memancar terlalu kuat dan mengancam membakar ruang bawah tanah. Reno menahan aliran dengan kedua tangan, sementara Sera mengatur lensa.
+Noctis mengangkat tangannya. Cahaya hitam menyelimuti desa.
 
-Penjaga bayangan membantu menyalurkan energi ke jaringan kota. Semua orang bekerja bersama, menahan diri agar tidak memonopoli satu sumber.''',
-      ),
-      NovelChapter(
-        title: 'Fajar Pertama',
-        content: '''Cahaya menyebar ke langit dan menyalakan garis tipis di ufuk. Salju hitam mulai mencair, memperlihatkan tanah yang masih dapat ditanami.
+Ren merasakan Chrono Trace bereaksi.
 
-Reno tidak merasa menjadi penyelamat tunggal. Sera, Oru, para kota, dan penjaga bayangan semuanya mengambil bagian untuk mengembalikan fajar.''',
-      ),
-      NovelChapter(
-        title: 'Nama yang Dipilih',
-        content: '''Reno menerima kenangan Aksa tanpa membiarkannya menentukan seluruh hidupnya. Ia memilih tetap memakai namanya sendiri dan menceritakan sejarah yang sebenarnya.
+[Sinkronisasi mencapai 25%.]
 
-Sera kembali ke kota lentera untuk menyalakan rumah kaca. Oru tinggal di menara pusat, merawat jaringan cahaya agar tetap adil.''',
-      ),
-      NovelChapter(
-        title: 'Gerbang Pulang',
-        content: '''Di bawah mercusuar tua yang ternyata terhubung dengan dunia ini, Reno menemukan gerbang pulang. Cahaya memanggilnya, tetapi tidak menuntut ia pergi.
+[Kemampuan baru terbuka: Temporal Step.]
 
-Ia memilih tinggal sampai kota-kota mampu menjaga fajar sendiri. Gerbang dibiarkan terbuka sebagai jalur pertukaran, bukan jalan untuk melarikan diri.''',
-      ),
-      NovelChapter(
-        title: 'Matahari Bersama',
-        content: '''Musim pertama di bawah matahari baru membawa tantangan dan harapan. Warga menanam kebun, sementara penjaga bayangan belajar hidup tanpa rantai.
+Ren akhirnya mampu mengendalikan aliran waktunya untuk bergerak menghindari serangan, tetapi kekuatan Noctis jauh lebih besar.
 
-Reno berdiri di menara saat cahaya pagi menyentuh wajahnya. Dunia ini tidak lagi menunggu seorang pahlawan; ia belajar menjaga terang bersama-sama.''',
+Pertarungan berlangsung hingga malam. Ketika Ren hampir kehabisan tenaga, Livia menggabungkan sihirnya dengan kekuatan Ren.
+
+Cahaya biru dan putih memenuhi langit. Noctis akhirnya mundur.
+
+Sebelum menghilang, ia meninggalkan pesan.
+
+"Temuilah aku di Menara Waktu. Di sana kamu akan mengetahui siapa sebenarnya dirimu."
+
+Setelah semuanya selesai, Ren dan Livia duduk di atas bukit.
+
+"Kamu masih ingin kembali ke dunia asalmu?" tanya Livia.
+
+Ren memandang langit.
+
+"Aku belum tahu."
+
+"Kenapa?"
+
+"Karena sekarang ada seseorang yang ingin kulindungi di dunia ini."
+
+Livia tersenyum tipis.
+
+Jauh di balik pegunungan, Menara Waktu mulai memancarkan cahaya.
+
+"Pewaris telah ditemukan. Siklus berikutnya akan segera dimulai."
+
+TAMAT — BUKU PERTAMA''',
       ),
     ],
   ),
   NovelStory(
-    title: 'Kedai Roti Pukul Enam',
-    author: 'Ayu Larasati',
+    title: 'Bintang yang Jatuh untuk Kita',
+    assetSlugOverride: 'bintang_yang_jatuh_untuk_kita',
+    coverAssetSlugOverride: 'bintang_yang_jatuh_untuk_kita',
+    author: 'Penulis KisahKu',
+    genre: 'Romantis • Drama',
+    synopsis: 'Adrian dan Kirana bertemu di ruang musik kampus dan menemukan keberanian untuk mengejar mimpi serta cinta melalui lagu-lagu sederhana.',
+    isVip: false,
+    chapters: [
+      NovelChapter(
+        title: 'Lagu di Ruang Kosong',
+        content: '''Sore itu, hujan turun cukup deras di sekitar Universitas Arunika. Sebagian mahasiswa sudah meninggalkan kampus, sementara beberapa lainnya masih sibuk menyelesaikan tugas.
+
+Di lantai tiga gedung kesenian, terdapat sebuah ruangan musik yang jarang digunakan. Ruangan itu tidak terlalu luas, dengan beberapa alat musik yang tersusun rapi di sudut ruangan.
+
+Di dalamnya, seorang pemuda sedang duduk sendirian.
+
+Namanya Adrian Pratama.
+
+Ia mengenakan jaket hitam sederhana dengan gitar akustik di pangkuannya. Jari-jarinya perlahan memetik senar gitar, menghasilkan melodi yang terdengar tenang.
+
+Namun, setiap kali mencoba menyelesaikan lagu tersebut, ia selalu berhenti pada bagian yang sama.
+
+"Kenapa selalu berhenti di sini?" gumamnya.
+
+Adrian menatap buku catatan di atas meja. Beberapa halaman dipenuhi coretan lirik, tetapi tidak ada satu pun yang benar-benar selesai.
+
+Dulu, ia sangat menyukai musik. Bahkan, ia pernah bercita-cita menjadi musisi profesional.
+
+Namun, semuanya berubah setelah ia gagal dalam sebuah kompetisi musik tahun lalu.
+
+Sejak saat itu, ia mulai meragukan kemampuannya sendiri.
+
+Tiba-tiba, suara pintu terbuka membuatnya menoleh.
+
+"Maaf, aku mengganggu?"
+
+Seorang perempuan berdiri di ambang pintu sambil membawa beberapa buku dan payung basah.
+
+Adrian menggeleng.
+
+"Enggak. Ada perlu?"
+
+"Aku cuma mau berteduh. Di bawah hujannya deras banget."
+
+Perempuan itu masuk dan duduk di kursi dekat jendela.
+
+Namanya Kirana.
+
+Setelah meletakkan buku-bukunya, Kirana memperhatikan gitar yang berada di pangkuan Adrian.
+
+"Kamu bisa main gitar?"
+
+"Sedikit."
+
+"Sedikit? Tadi aku dengar dari luar. Menurutku bagus."
+
+Adrian hanya tersenyum tipis.
+
+"Belum selesai lagunya."
+
+"Memangnya lagu itu tentang apa?"
+
+Adrian terdiam sebentar.
+
+"Entahlah. Aku juga belum tahu."
+
+Kirana tertawa kecil.
+
+"Bagaimana bisa membuat lagu kalau belum tahu ceritanya?"
+
+"Kadang melodi muncul duluan. Ceritanya menyusul."
+
+Ruangan kembali hening. Hanya suara hujan yang terdengar dari luar jendela.
+
+Beberapa menit kemudian, Kirana mulai bersenandung pelan. Suaranya terdengar lembut dan jernih.
+
+Adrian yang awalnya sibuk merapikan gitar langsung berhenti.
+
+"Suaramu bagus."
+
+Kirana menghentikan senandungnya.
+
+"Ah, enggak juga."
+
+"Serius. Kamu pernah ikut kompetisi menyanyi?"
+
+Kirana menggeleng.
+
+"Enggak pernah."
+
+"Kenapa?"
+
+Perempuan itu memainkan ujung lengan bajunya.
+
+"Aku enggak terlalu suka menyanyi di depan banyak orang."
+
+Adrian tidak langsung menjawab. Entah mengapa, kalimat itu terasa dekat dengan keadaan dirinya sendiri.
+
+Ia memiliki kemampuan bermain musik, tetapi kehilangan keberanian untuk menunjukkannya.
+
+Sementara Kirana memiliki suara indah, tetapi takut didengar banyak orang.
+
+"Kamu sering ke sini?" tanya Kirana.
+
+"Kadang-kadang."
+
+"Besok masih ke sini?"
+
+"Mungkin."
+
+Kirana berdiri dan mengambil kembali buku-bukunya.
+
+"Kalau begitu, sampai besok."
+
+Adrian sedikit terkejut.
+
+"Memangnya kamu mau ke sini lagi?"
+
+Kirana tersenyum.
+
+"Kalau ruangannya enggak dikunci."
+
+Setelah Kirana pergi, Adrian kembali melihat buku catatannya.
+
+Perlahan, ia menuliskan sebuah kalimat di halaman kosong.
+
+*Ada seseorang yang datang ketika lagu ini belum selesai.*
+
+Untuk pertama kalinya setelah sekian lama, Adrian kembali memainkan gitarnya.
+
+Melodi yang sebelumnya selalu terhenti kini terdengar sedikit berbeda.''',
+      ),
+      NovelChapter(
+        title: 'Gadis dengan Suara Indah',
+        content: '''Keesokan harinya, Adrian kembali datang ke ruang musik. Ia sendiri tidak yakin mengapa memutuskan untuk datang lebih awal dari biasanya.
+
+Mungkin karena ingin melanjutkan lagu yang kemarin.
+
+Atau mungkin karena seseorang pernah mengatakan akan datang lagi.
+
+"Kamu benar-benar datang."
+
+Adrian menoleh. Kirana berdiri sambil membawa dua minuman.
+
+"Katanya mungkin," jawab Adrian.
+
+"Berarti hari ini kemungkinanmu jadi kenyataan."
+
+Kirana meletakkan satu minuman di atas meja.
+
+"Ini buat kamu."
+
+"Kenapa?"
+
+"Anggap saja ucapan terima kasih karena kemarin sudah mengizinkan aku berteduh."
+
+Keduanya mulai berbincang sambil menikmati minuman.
+
+Setelah beberapa saat, Kirana memperhatikan gitar Adrian.
+
+"Kamu sedang membuat lagu?"
+
+"Iya."
+
+"Sudah ada judulnya?"
+
+"Belum."
+
+Kirana berpikir sebentar.
+
+"Bagaimana kalau judulnya Ruang Kosong?"
+
+"Kenapa?"
+
+"Karena lagu ini dibuat di ruangan kosong."
+
+Adrian tersenyum.
+
+"Judul yang sederhana."
+
+"Memangnya harus rumit?"
+
+Adrian kemudian mulai memainkan melodi yang dibuatnya.
+
+Kirana mendengarkan dengan saksama.
+
+Ketika melodi hampir selesai, Kirana tiba-tiba bersenandung mengikuti nada gitar.
+
+Adrian menghentikan permainannya.
+
+"Kamu bisa mengikuti nadanya?"
+
+Kirana terlihat malu.
+
+"Sedikit."
+
+"Coba ulangi."
+
+"Enggak."
+
+"Kenapa?"
+
+"Aku malu."
+
+Adrian meletakkan gitarnya.
+
+"Aku juga sebenarnya sudah lama enggak memainkan lagu di depan orang lain."
+
+Kirana menatapnya.
+
+"Kenapa?"
+
+Adrian akhirnya menceritakan kegagalannya dalam kompetisi tahun lalu. Ia merasa penampilannya tidak cukup bagus dan sejak saat itu kehilangan keberanian untuk tampil.
+
+Kirana mendengarkan tanpa menyela.
+
+Setelah selesai, ia berkata, "Berarti kamu berhenti karena takut gagal lagi?"
+
+Adrian mengangguk.
+
+"Kurang lebih begitu."
+
+Kirana tersenyum kecil.
+
+"Kalau begitu, kita punya masalah yang sama."
+
+"Apa maksudnya?"
+
+"Kamu takut bermain musik di depan orang lain, sedangkan aku takut menyanyi di depan banyak orang."
+
+Keduanya tertawa kecil.
+
+"Bagaimana kalau kita mencoba sesuatu?" kata Kirana.
+
+"Apa?"
+
+"Kamu bermain gitar, aku bernyanyi. Enggak perlu ada penonton. Cuma kita berdua."
+
+Adrian berpikir beberapa saat.
+
+"Oke. Kita coba."
+
+Adrian mulai memainkan melodi dari awal. Kali ini, Kirana mengikuti nada tersebut dengan suara lembut.
+
+Mereka beberapa kali melakukan kesalahan. Adrian salah memainkan kunci, sementara Kirana terkadang kehilangan nada.
+
+Namun, tidak ada yang mempermasalahkannya.
+
+Mereka hanya mengulang dan mencoba lagi.
+
+Sampai akhirnya, sebuah melodi sederhana berhasil dimainkan dari awal hingga akhir.
+
+Kirana tersenyum puas.
+
+"Ternyata menyenangkan juga."
+
+Adrian mengangguk.
+
+"Iya."
+
+Untuk pertama kalinya setelah sekian lama, Adrian merasa bahwa musik bukan lagi sesuatu yang harus ia takuti.''',
+      ),
+      NovelChapter(
+        title: 'Tawaran Membuat Musik',
+        content: '''Hari-hari berikutnya, ruang musik mulai menjadi tempat favorit Adrian dan Kirana.
+
+Hampir setiap sore mereka bertemu. Adrian membawa gitar, sementara Kirana membawa buku catatan kecil berisi beberapa ide lirik.
+
+Suatu siang, Adrian sedang duduk di kantin bersama sahabatnya, Rafael.
+
+"Bro, akhir-akhir ini kamu sering menghilang," kata Rafael sambil mengaduk minumannya.
+
+"Memangnya kenapa?"
+
+"Biasanya pulang kuliah langsung ke parkiran. Sekarang malah sering ke gedung kesenian."
+
+Adrian hanya mengangkat bahu.
+
+"Main gitar."
+
+Rafael menatapnya curiga.
+
+"Sendirian?"
+
+Adrian terdiam.
+
+Rafael langsung menyeringai.
+
+"Oalah."
+
+"Apaan?"
+
+"Jangan-jangan ada seseorang."
+
+"Enggak ada."
+
+"Jawaban orang yang sedang menyembunyikan sesuatu."
+
+Adrian menggeleng sambil tertawa.
+
+Sebelum Rafael melanjutkan godaannya, ponsel Adrian berbunyi. Sebuah pesan masuk dari Kirana.
+
+*Adrian, nanti sore bisa ke ruang musik? Ada sesuatu yang mau aku tunjukkan.*
+
+Adrian membalas singkat.
+
+*Bisa.*
+
+Sore harinya, Adrian tiba di ruang musik. Kirana sudah menunggunya sambil memegang selembar kertas.
+
+"Aku punya kabar," kata Kirana.
+
+"Kabar apa?"
+
+"Kampus mengadakan festival musik bulan depan."
+
+Adrian mengangguk.
+
+"Terus?"
+
+Kirana menunjukkan kertas pengumuman.
+
+"Aku berpikir kita bisa ikut."
+
+Adrian langsung terdiam.
+
+"Ikut festival?"
+
+"Iya. Kita tampil bersama."
+
+Adrian menggeleng pelan.
+
+"Aku belum siap."
+
+"Kita masih punya waktu satu bulan."
+
+"Aku sudah bilang, aku enggak yakin bisa."
+
+Kirana menatapnya dengan tenang.
+
+"Aku juga belum yakin bisa bernyanyi di depan banyak orang. Tapi kalau kita terus menunggu sampai benar-benar siap, mungkin kita enggak akan pernah mencoba."
+
+Adrian tidak menjawab.
+
+Kirana kemudian meletakkan kertas itu di atas meja.
+
+"Enggak harus sekarang menjawabnya. Pikirkan dulu."
+
+Beberapa hari kemudian, Adrian masih belum memberikan keputusan.
+
+Sampai suatu sore, Rafael datang ke ruang musik untuk mencari Adrian.
+
+Ia melihat Kirana sedang mencoba menyanyikan lagu yang mereka buat.
+
+"Jadi ini orang yang bikin kamu sering menghilang?" kata Rafael.
+
+Kirana terkejut.
+
+Adrian langsung menoleh.
+
+"Rafael!"
+
+Rafael tertawa.
+
+"Tenang, aku cuma bercanda."
+
+Setelah berkenalan, Rafael mulai mendengarkan rencana mereka mengikuti festival.
+
+"Menurutku kalian harus ikut," katanya.
+
+Adrian menghela napas.
+
+"Kamu gampang ngomong."
+
+"Memang. Karena aku enggak perlu naik panggung."
+
+Kirana tertawa mendengar jawaban itu.
+
+Rafael kemudian menepuk bahu Adrian.
+
+"Bro, dulu kamu selalu cerita ingin punya lagu sendiri. Sekarang kamu sudah mulai membuatnya lagi. Masa berhenti di tengah jalan?"
+
+Adrian memandang gitarnya.
+
+Ia teringat semua latihan yang sudah dilakukan bersama Kirana.
+
+Akhirnya, ia mengangkat kepala.
+
+"Baiklah. Kita ikut."
+
+Kirana tersenyum lebar.
+
+"Serius?"
+
+Adrian mengangguk.
+
+"Tapi kita harus latihan lebih rajin."
+
+Kirana mengulurkan tangannya.
+
+"Sepakat."
+
+Adrian menyambut tangannya.
+
+Tanpa mereka sadari, sebuah keputusan kecil itu akan membawa mereka menuju perjalanan yang jauh lebih besar.''',
+      ),
+      NovelChapter(
+        title: 'Melodi Pertama',
+        content: '''Sejak memutuskan mengikuti festival musik, kegiatan Adrian dan Kirana semakin padat.
+
+Mereka harus membuat lagu sendiri, menentukan aransemen, dan mempersiapkan penampilan.
+
+Awalnya, semua berjalan lancar.
+
+Adrian membuat melodi, sementara Kirana mencoba menulis lirik.
+
+Namun, setelah beberapa hari, mereka mulai mengalami kesulitan.
+
+"Bagian ini masih kurang cocok," kata Adrian sambil memainkan gitar.
+
+Kirana membaca kembali liriknya.
+
+"Menurutku sudah bagus."
+
+"Melodinya terlalu cepat untuk bagian ini."
+
+"Kalau diperlambat, lagunya jadi membosankan."
+
+Adrian menghela napas.
+
+"Kita sudah mengulang bagian ini berkali-kali."
+
+Kirana meletakkan pensilnya.
+
+"Kalau kamu punya ide yang lebih bagus, bilang saja."
+
+Adrian terdiam.
+
+Suasana ruang musik mendadak terasa canggung.
+
+Beberapa menit berlalu tanpa ada yang berbicara.
+
+Akhirnya, Kirana berdiri.
+
+"Aku mau beli minum dulu."
+
+Ia keluar dari ruangan.
+
+Adrian menatap kertas lirik di atas meja. Ia sadar bahwa dirinya terlalu memaksakan pendapat.
+
+Tidak lama kemudian, Kirana kembali.
+
+Adrian langsung berkata, "Maaf."
+
+Kirana berhenti.
+
+"Untuk apa?"
+
+"Aku terlalu keras kepala."
+
+Kirana tersenyum tipis.
+
+"Aku juga. Seharusnya kita cari jalan tengah."
+
+Mereka kembali duduk.
+
+Kali ini, Adrian mencoba memainkan melodi dengan tempo lebih lambat. Kirana mulai menyesuaikan liriknya.
+
+Satu jam berlalu.
+
+Dua jam berlalu.
+
+Hingga akhirnya, mereka menemukan susunan lagu yang terasa cocok.
+
+Adrian memainkan gitar, lalu Kirana mulai bernyanyi.
+
+Lagu itu menceritakan dua orang yang pernah kehilangan arah, tetapi perlahan menemukan alasan untuk melanjutkan perjalanan.
+
+Ketika lagu selesai, keduanya saling memandang.
+
+"Ini dia," kata Kirana.
+
+Adrian mengangguk.
+
+"Sepertinya sudah cocok."
+
+"Judulnya apa?"
+
+Adrian berpikir sebentar.
+
+"Bagaimana kalau Melodi Pertama?"
+
+Kirana tersenyum.
+
+"Setuju."
+
+Mereka kemudian merekam lagu itu menggunakan ponsel Adrian.
+
+Hasil rekamannya masih sederhana. Ada beberapa bagian yang kurang rapi, tetapi mereka merasa puas.
+
+Malamnya, Adrian mengirim rekaman itu kepada Rafael.
+
+Beberapa menit kemudian, Rafael membalas.
+
+*BRO, INI BAGUS BANGET. KALIAN HARUS TAMPIL!*
+
+Adrian tertawa membaca pesan tersebut.
+
+Ia kemudian mengirim pesan kepada Kirana.
+
+*Rekaman kita ternyata lumayan.*
+
+Kirana membalas.
+
+*Bukan lumayan. Ini awal dari sesuatu yang bagus.*
+
+Adrian membaca pesan itu beberapa kali.
+
+Lalu tanpa sadar, ia tersenyum sendiri.''',
+      ),
+      NovelChapter(
+        title: 'Festival Kampus',
+        content: '''Hari festival musik akhirnya tiba.
+
+Halaman utama Universitas Arunika dipenuhi mahasiswa. Panggung besar berdiri di tengah lapangan, dihiasi lampu dan dekorasi berwarna-warni.
+
+Berbagai kelompok musik sudah bersiap menampilkan kemampuan mereka.
+
+Di belakang panggung, Adrian sedang memeriksa gitarnya.
+
+Sementara Kirana duduk di kursi sambil membaca lirik lagu mereka.
+
+"Kamu gugup?" tanya Adrian.
+
+Kirana mengangguk.
+
+"Banget."
+
+Adrian tersenyum kecil.
+
+"Aku juga."
+
+"Padahal kamu pernah ikut kompetisi."
+
+"Justru karena itu."
+
+Kirana menutup buku catatannya.
+
+"Kita sudah latihan berhari-hari. Apa pun hasilnya, setidaknya kita sudah mencoba."
+
+Adrian mengangguk.
+
+Tak lama kemudian, Rafael datang membawa dua botol air mineral.
+
+"Ini untuk para calon bintang kampus."
+
+Adrian menerima salah satunya.
+
+"Jangan berlebihan."
+
+"Kalau kalian menang, jangan lupa traktir aku."
+
+Kirana tertawa.
+
+Satu per satu peserta mulai tampil.
+
+Semakin dekat giliran mereka, semakin terasa gugupnya Adrian.
+
+Ketika panitia memanggil nama mereka, Kirana berdiri perlahan.
+
+"Siap?"
+
+Adrian mengangguk.
+
+Mereka naik ke atas panggung.
+
+Lampu panggung menyinari wajah keduanya. Dari atas sana, Adrian bisa melihat ratusan mahasiswa yang memenuhi halaman kampus.
+
+Tangannya terasa sedikit kaku saat memegang gitar.
+
+Kirana berdiri di sampingnya.
+
+"Adrian," bisiknya.
+
+Adrian menoleh.
+
+"Kita nyanyi untuk diri kita sendiri dulu."
+
+Kalimat sederhana itu membuat Adrian sedikit lebih tenang.
+
+Ia mulai memainkan melodi pertama.
+
+Suara gitar terdengar memenuhi panggung.
+
+Kirana menarik napas dan mulai bernyanyi.
+
+Awalnya suaranya sedikit bergetar. Namun, setelah beberapa baris, ia mulai menemukan kepercayaan dirinya.
+
+Adrian mengikuti setiap nada dengan permainan gitar yang stabil.
+
+Mereka membawakan lagu berjudul Melodi Pertama.
+
+Ketika lagu selesai, suasana hening sesaat.
+
+Kemudian tepuk tangan terdengar dari seluruh penjuru lapangan.
+
+Kirana terlihat terkejut.
+
+Adrian tersenyum kepadanya.
+
+Mereka membungkukkan badan sebagai tanda terima kasih.
+
+Setelah turun dari panggung, Rafael langsung menghampiri mereka.
+
+"WOI! KALIAN KEREN BANGET!"
+
+Kirana tertawa sambil menutupi wajahnya.
+
+"Aku tadi hampir lupa lirik."
+
+"Tapi enggak ada yang tahu," jawab Rafael.
+
+Adrian memandang panggung yang masih dipenuhi peserta.
+
+Untuk pertama kalinya setelah sekian lama, ia berhasil tampil di depan banyak orang tanpa merasa harus melarikan diri.
+
+Mereka memang tidak memenangkan festival tersebut.
+
+Namun, bagi Adrian dan Kirana, penampilan hari itu adalah kemenangan tersendiri.''',
+      ),
+      NovelChapter(
+        title: 'Perasaan di Balik Lirik',
+        content: '''Setelah festival berakhir, hubungan Adrian dan Kirana menjadi semakin dekat.
+
+Mereka tidak hanya bertemu untuk latihan musik, tetapi juga mulai menghabiskan waktu bersama di luar kegiatan kampus.
+
+Suatu sore, keduanya duduk di taman universitas.
+
+Kirana sedang membaca sebuah buku, sementara Adrian sibuk memainkan gantungan kunci berbentuk gitar.
+
+"Adrian."
+
+"Hm?"
+
+"Kamu pernah suka sama seseorang?"
+
+Adrian hampir menjatuhkan gantungan kuncinya.
+
+"Kenapa tiba-tiba bertanya begitu?"
+
+"Enggak apa-apa. Cuma penasaran."
+
+Adrian berpikir sejenak.
+
+"Pernah."
+
+"Siapa?"
+
+"Rahasia."
+
+Kirana tertawa.
+
+"Pel it."
+
+Adrian balik bertanya.
+
+"Kalau kamu?"
+
+Kirana menutup bukunya.
+
+"Pernah juga."
+
+"Siapa?"
+
+"Rahasia."
+
+Keduanya tertawa.
+
+Namun, setelah beberapa saat, Kirana kembali berbicara.
+
+"Menurutmu, bagaimana cara mengetahui kalau kita benar-benar menyukai seseorang?"
+
+Adrian memandang langit sore.
+
+"Mungkin ketika kita mulai memikirkan orang itu bahkan saat sedang melakukan hal lain."
+
+Kirana terdiam.
+
+"Seperti apa?"
+
+"Misalnya, ketika menemukan sesuatu yang menarik, kita langsung ingin menceritakannya kepada orang tersebut."
+
+Kirana menunduk sambil tersenyum kecil.
+
+"Kalau begitu, mungkin aku mengerti."
+
+Adrian menoleh.
+
+"Maksudnya?"
+
+"Enggak jadi."
+
+Beberapa hari kemudian, Kirana mulai menulis lirik baru.
+
+Berbeda dari lagu sebelumnya, lirik kali ini terasa lebih personal.
+
+Ia menulis tentang seseorang yang datang tanpa direncanakan, tetapi perlahan menjadi bagian penting dalam hidupnya.
+
+Saat Adrian membacanya, ia terdiam cukup lama.
+
+"Lirik ini bagus," katanya.
+
+Kirana tersenyum.
+
+"Benarkah?"
+
+"Iya. Terasa lebih jujur."
+
+Adrian kemudian memainkan beberapa nada untuk menyesuaikan lirik tersebut.
+
+Mereka menghabiskan sore dengan menyusun lagu baru.
+
+Tanpa disadari, Adrian mulai menyadari sesuatu.
+
+Ia merasa lebih bersemangat ketika bertemu Kirana.
+
+Ia selalu menantikan pesan darinya.
+
+Dan setiap kali mereka berpisah, ia berharap waktu bisa berjalan sedikit lebih lambat.
+
+Namun, Adrian belum berani mengatakan apa pun.
+
+Ia takut jika perasaannya mengubah hubungan mereka.
+
+Sementara Kirana juga menyimpan sesuatu yang belum berani ia ungkapkan.''',
+      ),
+      NovelChapter(
+        title: 'Kesempatan yang Datang',
+        content: '''Suatu pagi, Adrian mendapatkan pesan dari salah satu panitia festival musik sebelumnya.
+
+Pesan tersebut berisi informasi mengenai sebuah program pencarian musisi muda yang diadakan oleh perusahaan rekaman independen.
+
+Program itu memberikan kesempatan kepada peserta terpilih untuk mengikuti pelatihan dan rekaman profesional.
+
+Adrian membaca pesan tersebut berulang kali.
+
+Ia tidak menyangka bisa mendapatkan kesempatan seperti itu.
+
+"Kenapa serius banget?" tanya Rafael yang duduk di sebelahnya.
+
+Adrian menunjukkan ponselnya.
+
+Rafael langsung membelalakkan mata.
+
+"Ini kesempatan besar, bro!"
+
+"Iya, tapi seleksinya di Jakarta."
+
+"Terus?"
+
+"Kalau lolos, aku harus tinggal di sana beberapa bulan."
+
+Rafael mengangguk.
+
+"Memangnya itu buruk?"
+
+Adrian terdiam.
+
+Ia tahu kesempatan seperti ini tidak datang setiap hari. Namun, ia juga mulai memikirkan Kirana.
+
+Sore harinya, Adrian menceritakan hal tersebut kepada Kirana.
+
+Kirana tampak senang.
+
+"Adrian, ini bagus banget!"
+
+"Kamu benar-benar berpikir begitu?"
+
+"Tentu. Kamu sudah lama ingin menjadi musisi profesional."
+
+"Tapi kalau aku lolos, aku mungkin harus pergi."
+
+Kirana terdiam sebentar.
+
+Kemudian ia tersenyum.
+
+"Kalau itu memang impianmu, kamu harus mencoba."
+
+Adrian memandangnya.
+
+"Kamu enggak keberatan?"
+
+Kirana menggeleng.
+
+"Aku mungkin akan kangen latihan bersama kamu. Tapi aku enggak mau menjadi alasan kamu melewatkan kesempatan."
+
+Adrian tidak tahu harus menjawab apa.
+
+Beberapa hari kemudian, ia mengirimkan formulir pendaftaran beserta rekaman musiknya.
+
+Setelah melewati tahap seleksi awal, Adrian mendapatkan undangan audisi langsung.
+
+Ia berhasil lolos ke tahap berikutnya.
+
+Kabar tersebut membuat Rafael sangat senang.
+
+Namun, ada satu hal yang belum diketahui Adrian.
+
+Pada hari yang sama, Kirana juga menerima pesan dari sebuah komunitas musik yang sedang mencari penyanyi untuk program pelatihan di kota lain.
+
+Kirana memandang pesan itu cukup lama.
+
+Ia ingin mencoba, tetapi belum yakin dengan kemampuannya.
+
+Untuk pertama kalinya, keduanya memiliki kesempatan besar yang mungkin membawa mereka ke arah berbeda.''',
+      ),
+      NovelChapter(
+        title: 'Jalan yang Berbeda',
+        content: '''Hari-hari menjelang keberangkatan Adrian terasa berbeda.
+
+Mereka masih bertemu di ruang musik, tetapi pembicaraan tentang masa depan mulai sering muncul.
+
+Adrian harus mempersiapkan audisi di Jakarta.
+
+Sementara Kirana mulai mempertimbangkan tawaran pelatihan menyanyi di Bandung.
+
+Awalnya, mereka berusaha bersikap biasa.
+
+Namun, semakin dekat waktunya, semakin sulit menyembunyikan perasaan masing-masing.
+
+Suatu sore, Kirana datang terlambat ke ruang musik.
+
+Adrian sedang memainkan gitar ketika ia masuk.
+
+"Maaf, tadi ada urusan."
+
+"Enggak apa-apa."
+
+Kirana duduk di kursinya.
+
+Adrian memperhatikan wajahnya.
+
+"Kamu kenapa?"
+
+Kirana mengeluarkan ponselnya dan menunjukkan sebuah pesan.
+
+"Aku dapat tawaran pelatihan musik di Bandung."
+
+Adrian terdiam.
+
+"Serius?"
+
+Kirana mengangguk.
+
+"Programnya berlangsung beberapa bulan."
+
+"Itu bagus."
+
+"Tapi aku masih bingung."
+
+"Kenapa?"
+
+Kirana memainkan ujung rambutnya.
+
+"Aku takut enggak bisa."
+
+Adrian meletakkan gitarnya.
+
+"Kirana, kamu ingat waktu pertama kali bernyanyi di ruang ini?"
+
+Kirana mengangguk.
+
+"Waktu itu kamu bahkan enggak berani menyelesaikan satu lagu."
+
+"Iya."
+
+"Tapi sekarang kamu sudah tampil di depan banyak orang. Kamu sudah berkembang jauh."
+
+Kirana tersenyum tipis.
+
+"Kamu juga."
+
+Adrian mengangguk.
+
+Mereka terdiam cukup lama.
+
+Akhirnya, Kirana berkata, "Sepertinya kita akan sibuk dengan jalan masing-masing."
+
+"Sepertinya begitu."
+
+"Takut?"
+
+Adrian tertawa kecil.
+
+"Jujur, iya."
+
+Kirana menatapnya.
+
+"Aku juga."
+
+Adrian ingin mengatakan bahwa ia tidak ingin berjauhan. Namun, ia tahu mereka tidak boleh mengorbankan impian hanya karena takut menghadapi perubahan.
+
+"Kita tetap bisa saling mendukung," kata Adrian.
+
+Kirana mengangguk.
+
+"Iya."
+
+Malam itu, mereka membuat kesepakatan sederhana.
+
+Apa pun yang terjadi, mereka tidak akan berhenti membuat musik.
+
+Jarak mungkin akan mengubah kebiasaan mereka, tetapi tidak harus menghapus semua hal yang telah mereka bangun.''',
+      ),
+      NovelChapter(
+        title: 'Lagu untuk Seseorang',
+        content: '''Adrian akhirnya berangkat ke Jakarta untuk mengikuti program musik.
+
+Sementara Kirana memulai pelatihan menyanyinya di Bandung.
+
+Hari-hari mereka menjadi lebih sibuk.
+
+Adrian harus mengikuti jadwal latihan, belajar teknik produksi musik, dan membuat beberapa lagu baru.
+
+Kirana juga memiliki jadwal latihan vokal yang padat.
+
+Awalnya, mereka masih sering bertukar pesan.
+
+Namun, seiring berjalannya waktu, percakapan mereka mulai berkurang.
+
+Bukan karena bertengkar, melainkan karena kesibukan masing-masing.
+
+Suatu malam, Adrian duduk sendirian di kamar tempat tinggalnya.
+
+Ia membuka buku catatan lama yang selalu dibawanya.
+
+Di halaman pertama, terdapat kalimat yang pernah ia tulis setelah bertemu Kirana.
+
+*Ada seseorang yang datang ketika lagu ini belum selesai.*
+
+Adrian tersenyum kecil.
+
+Ia mengambil gitar dan mulai menyusun melodi baru.
+
+Kali ini, ia tidak ingin membuat lagu tentang kehilangan atau kegagalan.
+
+Ia ingin membuat lagu tentang seseorang yang telah membantunya menemukan kembali keberanian.
+
+Seseorang yang membuat ruang musik kosong terasa lebih hidup.
+
+Adrian menulis lirik demi lirik hingga larut malam.
+
+Beberapa hari kemudian, ia mengirimkan rekaman lagu tersebut kepada Kirana.
+
+Pesannya sederhana.
+
+*Aku membuat lagu baru. Coba dengarkan.*
+
+Kirana menerima rekaman itu saat sedang beristirahat setelah latihan.
+
+Ia memasang earphone dan mulai mendengarkan.
+
+Melodi pertama membuatnya terdiam.
+
+Liriknya terasa begitu dekat dengan perjalanan mereka.
+
+Ketika lagu selesai, Kirana langsung menghubungi Adrian.
+
+"Halo?"
+
+"Adrian."
+
+"Iya?"
+
+"Aku sudah dengar lagunya."
+
+"Bagaimana?"
+
+Kirana tersenyum.
+
+"Bagus banget."
+
+Adrian menghela napas lega.
+
+"Syukurlah."
+
+"Judulnya apa?"
+
+Adrian terdiam sebentar.
+
+"Belum ada."
+
+Kirana melihat layar ponselnya sambil berpikir.
+
+"Bagaimana kalau Lagu untuk Seseorang?"
+
+Adrian tersenyum.
+
+"Kenapa?"
+
+"Karena rasanya memang seperti lagu yang dibuat untuk seseorang."
+
+Adrian tidak langsung menjawab.
+
+Kemudian ia berkata pelan, "Memang."
+
+Kirana terdiam.
+
+Untuk beberapa saat, tidak ada yang berbicara.
+
+Akhirnya, Adrian mengumpulkan keberanian.
+
+"Kirana, ada sesuatu yang ingin aku sampaikan."
+
+"Apa?"
+
+"Aku senang pernah bertemu kamu. Kalau waktu itu kamu enggak datang ke ruang musik, mungkin aku masih belum berani bermain gitar sampai sekarang."
+
+Kirana tersenyum.
+
+"Aku juga senang bertemu kamu."
+
+Adrian menarik napas.
+
+"Dan sepertinya, perasaanku ke kamu sudah lebih dari sekadar teman bermusik."
+
+Di seberang telepon, Kirana terdiam.
+
+Beberapa detik kemudian, ia menjawab.
+
+"Adrian, aku juga merasakan hal yang sama."
+
+Adrian tersenyum lega.
+
+Mereka tidak membuat janji yang berlebihan.
+
+Mereka hanya sepakat untuk saling mengenal lebih jauh dan tetap mendukung impian masing-masing.
+
+Malam itu, Adrian kembali membuka buku catatannya.
+
+Ia menambahkan satu kalimat di bawah lirik yang telah dibuatnya.
+
+*Tidak semua pertemuan harus berakhir ketika dua orang berjalan ke arah berbeda.*''',
+      ),
+      NovelChapter(
+        title: 'Bintang yang Jatuh untuk Kita',
+        content: '''Enam bulan berlalu sejak Adrian dan Kirana memulai perjalanan masing-masing.
+
+Banyak hal berubah selama waktu itu.
+
+Adrian berhasil menyelesaikan program musiknya di Jakarta. Ia mendapatkan kesempatan untuk merekam sebuah lagu secara profesional.
+
+Sementara Kirana berhasil menyelesaikan pelatihan menyanyinya di Bandung dan mulai berani tampil dalam beberapa acara musik.
+
+Keduanya semakin berkembang.
+
+Namun, ada satu hal yang belum berubah.
+
+Mereka masih menyimpan impian untuk membuat lagu bersama.
+
+Suatu hari, Adrian mendapatkan kabar bahwa Universitas Arunika akan mengadakan festival musik tahunan.
+
+Ia langsung menghubungi Kirana.
+
+"Kirana, kamu sudah lihat pengumuman kampus?"
+
+"Belum. Memangnya ada apa?"
+
+"Festival musik tahunan. Bagaimana kalau kita tampil lagi?"
+
+Kirana tertawa kecil.
+
+"Kamu mau mengulang kenangan lama?"
+
+"Bukan cuma mengulang. Kali ini kita harus membuat sesuatu yang lebih bagus."
+
+Kirana berpikir sebentar.
+
+"Baiklah. Aku ikut."
+
+Beberapa minggu kemudian, mereka kembali bertemu di kampus.
+
+Ruang musik yang dahulu menjadi tempat pertemuan pertama mereka kini terasa berbeda.
+
+Adrian berdiri di dekat jendela sambil memegang gitar.
+
+Kirana masuk dengan membawa buku catatan.
+
+"Sudah lama enggak ke sini," katanya.
+
+Adrian tersenyum.
+
+"Iya. Banyak kenangan di tempat ini."
+
+Kirana duduk di kursi yang sama seperti dulu.
+
+"Jadi, lagu apa yang mau kita buat?"
+
+Adrian membuka buku catatannya.
+
+"Aku sebenarnya sudah punya konsep."
+
+Ia menunjukkan beberapa halaman berisi lirik dan melodi.
+
+Kirana mulai membacanya.
+
+Judulnya tertulis besar di bagian atas halaman.
+
+**Bintang yang Jatuh untuk Kita.**
+
+Kirana tersenyum.
+
+"Judulnya bagus."
+
+"Aku ingin lagu ini menceritakan perjalanan kita."
+
+"Perjalanan yang mana?"
+
+"Dua orang yang awalnya sama-sama takut mengejar impian, lalu saling membantu untuk berani mencoba."
+
+Kirana mengangguk.
+
+"Sepertinya aku suka."
+
+Mereka mulai mengerjakan lagu tersebut.
+
+Kali ini, prosesnya terasa jauh lebih mudah. Adrian sudah lebih percaya diri memainkan musik, sementara Kirana tidak lagi terlalu takut menggunakan suaranya.
+
+Hari demi hari berlalu hingga lagu itu akhirnya selesai.
+
+Pada malam festival, halaman kampus dipenuhi mahasiswa.
+
+Lampu panggung menyala terang.
+
+Adrian dan Kirana berdiri di belakang panggung, menunggu giliran tampil.
+
+"Masih gugup?" tanya Adrian.
+
+Kirana mengangguk.
+
+"Sedikit."
+
+Adrian tersenyum.
+
+"Dulu kamu juga mengatakan hal yang sama."
+
+"Dan kamu juga."
+
+Mereka tertawa.
+
+Ketika nama mereka dipanggil, keduanya naik ke atas panggung.
+
+Adrian duduk di kursi yang telah disediakan. Kirana berdiri di sampingnya.
+
+Sebelum mulai bermain, Adrian mendekatkan mikrofon.
+
+"Selamat malam semuanya. Lagu yang akan kami bawakan malam ini memiliki cerita yang cukup berarti bagi kami."
+
+Ia menoleh sebentar kepada Kirana.
+
+"Lagu ini tentang keberanian, impian, dan seseorang yang hadir ketika kita hampir menyerah."
+
+Kirana tersenyum.
+
+Adrian mulai memetik gitar.
+
+Melodi pertama terdengar memenuhi lapangan.
+
+Kirana mulai bernyanyi.
+
+Kali ini, suaranya terdengar jauh lebih kuat dibandingkan penampilan pertama mereka.
+
+Adrian memainkan gitar dengan penuh percaya diri.
+
+Di tengah lagu, Kirana menatap Adrian sambil tersenyum.
+
+Adrian membalas senyum itu.
+
+Mereka tidak lagi menjadi dua orang yang takut menunjukkan kemampuan masing-masing.
+
+Mereka telah tumbuh menjadi pribadi yang lebih berani.
+
+Ketika lagu selesai, tepuk tangan memenuhi seluruh halaman kampus.
+
+Adrian dan Kirana membungkukkan badan.
+
+Malam itu, mereka berhasil memenangkan penghargaan penampilan terbaik.
+
+Namun, penghargaan tersebut bukanlah hal terpenting bagi mereka.
+
+Setelah acara selesai, keduanya berjalan menuju taman kampus.
+
+Langit malam terlihat cerah. Beberapa bintang tampak menghiasi langit.
+
+Kirana berhenti dan menatap ke atas.
+
+"Adrian."
+
+"Hm?"
+
+"Menurutmu, apakah semua impian bisa terwujud?"
+
+Adrian berpikir sebentar.
+
+"Mungkin enggak semuanya. Tapi selama kita mau mencoba, setidaknya kita punya kesempatan untuk mendekatinya."
+
+Kirana tersenyum.
+
+"Dulu aku bahkan enggak berani bernyanyi di depan satu orang."
+
+"Dan sekarang kamu sudah tampil di depan banyak orang."
+
+"Karena ada seseorang yang selalu percaya padaku."
+
+Adrian menatap Kirana.
+
+"Aku juga bisa kembali bermain musik karena seseorang."
+
+Keduanya saling tersenyum.
+
+Adrian kemudian mengulurkan tangannya.
+
+"Kirana, mau terus berjalan bersama denganku? Bukan hanya sebagai teman bermusik, tetapi juga sebagai seseorang yang ingin aku perjuangkan."
+
+Kirana menerima uluran tangannya.
+
+"Selama kita tetap saling mendukung, aku mau."
+
+Adrian tersenyum.
+
+Mereka kembali berjalan menyusuri taman kampus.
+
+Di atas sana, sebuah bintang melintas sebentar di langit malam.
+
+Kirana menunjuk ke arahnya.
+
+"Lihat! Bintang jatuh!"
+
+Adrian ikut melihat ke atas.
+
+"Katanya kalau melihat bintang jatuh, kita boleh membuat permintaan."
+
+Kirana tertawa.
+
+"Kamu mau meminta apa?"
+
+Adrian menatapnya sebentar sebelum menjawab.
+
+"Aku sudah mendapatkan sesuatu yang dulu tidak pernah terpikirkan."
+
+"Apa?"
+
+"Keberanian untuk mengejar impian, dan seseorang yang membuat perjalanan ini terasa lebih berarti."
+
+Kirana tersenyum.
+
+Malam itu, mereka tidak tahu seperti apa masa depan yang menunggu.
+
+Mungkin akan ada kesulitan baru, jarak, kegagalan, dan banyak hal yang harus diperjuangkan.
+
+Namun, mereka tidak lagi takut menghadapinya.
+
+Karena sekarang mereka mengerti bahwa cinta bukan berarti harus menghentikan impian seseorang.
+
+Cinta adalah tentang saling mendukung agar masing-masing dapat tumbuh menjadi pribadi yang lebih baik.
+
+Dan di antara jutaan bintang yang menghiasi langit malam, ada satu cerita sederhana tentang dua orang yang menemukan jalan mereka melalui musik.
+
+**Tamat.**''',
+      ),
+    ],
+  ),
+  NovelStory(
+    title: 'Tidak Ada Jalan Keluar',
+    assetSlugOverride: 'tidak_ada_jalan_keluar',
+    coverAssetSlugOverride: 'tidak_ada_jalan_keluar',
+    author: 'Penulis KisahKu',
+    genre: 'Psychological Horror • Supernatural • Mystery • Survival',
+    synopsis: 'Arka dan teman-temannya memasuki kota Elaris yang tidak tercatat di peta. Untuk bertahan hidup, mereka harus patuh pada aturan jimat pelindung saat makhluk-makhluk bernama Smilers datang pada malam hari.',
+    isVip: false,
+    chapters: [
+      NovelChapter(
+        title: 'Kota yang Tidak Ada di Peta',
+        illustration:
+            'assets/story_illustrations/tidak_ada_jalan_keluar_bab_01.png',
+        content: '''Suara musik terdengar dari speaker mobil yang melaju di jalanan panjang.
+
+Arka duduk di kursi penumpang depan sambil memperhatikan pemandangan di luar jendela. Di kursi belakang, Reno sedang sibuk memainkan ponselnya, sementara Dika mengemudi dengan satu tangan.
+
+"Berapa lama lagi?" tanya Arka.
+
+Dika melirik layar navigasi.
+
+"Menurut GPS, sekitar dua jam."
+
+"Dari tadi dua jam terus."
+
+"Namanya juga perjalanan, Ka. Bukan teleportasi."
+
+Reno tertawa kecil dari belakang.
+
+"Kalau tahu begini, mending aku naik kereta."
+
+"Kalau kamu naik kereta, siapa yang bayar bensin?" balas Dika.
+
+Mereka bertiga tertawa.
+
+Perjalanan itu seharusnya sederhana. Mereka berencana mengunjungi sebuah kota wisata yang berada cukup jauh dari tempat tinggal mereka. Tidak ada yang istimewa dari perjalanan tersebut, setidaknya sampai mereka menemukan sebuah persimpangan yang tidak tercatat di GPS.
+
+"Eh, itu jalan baru?" tanya Reno.
+
+Dika memperlambat mobil.
+
+Di sebelah kiri terdapat jalan kecil yang diapit pepohonan tinggi. Sebuah papan kayu berdiri di pinggir jalan. Tulisan pada papan itu sudah hampir hilang dimakan usia.
+
+Arka mencondongkan tubuhnya.
+
+"ELARIS?"
+
+"Ada yang tahu tempat itu?" tanya Dika.
+
+Reno melihat ponselnya.
+
+"Nggak ada sinyal. Tapi nama kotanya juga nggak muncul di peta."
+
+Dika mengangkat bahu.
+
+"Mungkin jalan pintas."
+
+"Jangan sembarangan," kata Arka.
+
+Namun Dika sudah membelokkan mobil.
+
+Lima belas menit kemudian, mereka tiba di sebuah kota kecil. Bangunannya tua, tetapi masih terawat. Ada toko kelontong, restoran kecil, kantor polisi, dan beberapa rumah dengan halaman luas.
+
+Yang aneh adalah suasananya. Tidak ada kendaraan melintas. Tidak ada anak-anak bermain. Bahkan tidak terdengar suara anjing.
+
+Hanya ada beberapa orang yang berdiri di depan rumah masing-masing. Mereka memperhatikan mobil Arka dengan tatapan aneh.
+
+"Kenapa mereka melihat kita begitu?" tanya Reno.
+
+"Mungkin jarang ada pendatang," jawab Dika.
+
+Arka tidak menjawab. Ia memperhatikan seorang pria tua yang berdiri di depan sebuah toko. Pria itu menatap mobil mereka tanpa berkedip.
+
+Ketika mobil berhenti di depan sebuah restoran, seorang perempuan muda keluar menghampiri.
+
+"Pendatang baru?"
+
+Dika mengangguk. "Iya. Kami mencari jalan menuju kota sebelah."
+
+Perempuan itu terdiam.
+
+"Kalian datang dari mana?"
+
+"Jalan utama."
+
+Kemudian ia bertanya serius.
+
+"Kalian sudah mencoba keluar?"
+
+"Belum. Memangnya kenapa?"
+
+"Namaku Nadia. Sebaiknya kalian jangan pergi dulu."
+
+Dika menganggap perkataan Nadia sebagai lelucon. Ia kembali masuk ke mobil dan meminta Arka menunjukkan arah melalui GPS.
+
+Mereka memilih jalan yang sama dengan jalur kedatangan. Lima belas menit berlalu, lalu dua puluh menit. Tiba-tiba Arka melihat papan kayu yang sama.
+
+Di depan mereka tertulis: SELAMAT DATANG DI ELARIS.
+
+Dika memutar mobil dan mencoba jalan lain. Jalan lurus, jalan menanjak, bahkan jalan kecil di antara pepohonan. Hasilnya selalu sama. Mereka kembali ke kota.
+
+"Ini tidak masuk akal!" Dika memukul kemudi.
+
+Matahari mulai tenggelam. Langit berubah menjadi jingga gelap. Mereka akhirnya kembali ke pusat kota.
+
+Nadia sudah menunggu di depan restoran.
+
+"Kalian sudah mengerti sekarang?"
+
+"Apa sebenarnya tempat ini?"
+
+Nadia memandang langit.
+
+"Kalian harus mencari rumah untuk malam ini."
+
+Sebelum Nadia menjawab alasan mereka, lonceng terdengar dari menara kota.
+
+Dong. Dong. Dong.
+
+Penduduk langsung menghentikan kegiatan dan berlari ke rumah masing-masing. Nadia menarik Arka.
+
+"Masuk! Sekarang!"
+
+Mereka berlari menuju rumah besar dekat restoran. Nadia membuka pintu, menyuruh mereka masuk, lalu mengunci pintu dan menutup tirai.
+
+Di dekat pintu tergantung sebuah batu pipih dengan ukiran aneh.
+
+"Itu jimat pelindung," kata Nadia. "Selama benda itu tergantung di rumah, mereka tidak bisa masuk."
+
+"Mereka siapa?" tanya Reno.
+
+Nadia tidak menjawab. Malam semakin gelap.
+
+Tiba-tiba terdengar ketukan.
+
+Tok. Tok. Tok.
+
+Suara perempuan terdengar dari balik pintu.
+
+"Permisi... Apakah ada orang di dalam?"
+
+Kemudian suara itu memanggil, "Arka..."
+
+Arka membeku. Suara lain memanggil Reno, seolah ibunya sendiri berada di luar.
+
+Dari balik jendela terlihat seorang perempuan bergaun putih. Wajahnya pucat, rambutnya panjang, dan senyumannya terlalu lebar.
+
+"Jangan pernah melihat mereka terlalu lama," kata Nadia.
+
+Ketukan dan panggilan terus terdengar hingga menjelang pagi. Ketika matahari muncul, jalanan kembali kosong.
+
+Di seberang jalan, perempuan bergaun putih masih menatap Arka. Ia menunjuk ke arah jendela, lalu mengucapkan tanpa suara:
+
+"Kita bertemu lagi."
+
+Nadia menatap jalanan cukup lama.
+
+"Sepertinya mereka sudah mengenalmu."
+
+— AKHIR CHAPTER 1 —''',
+      ),
+      NovelChapter(
+        title: 'Lonceng Ketiga',
+        content: '''Pagi hari di Elaris terasa berbeda dari malam sebelumnya. Burung berkicau dan penduduk mulai beraktivitas seolah tidak pernah terjadi apa pun.
+
+Bagi Arka dan kedua temannya, pagi itu adalah awal mimpi buruk yang panjang.
+
+Dika duduk di meja makan sambil menatap Nadia.
+
+"Aku mau penjelasan."
+
+Nadia menuangkan air ke gelas.
+
+"Penjelasan tentang apa?"
+
+"Tempat ini. Monster itu. Jimat. Semuanya."
+
+Nadia meletakkan teko.
+
+"Kalian tidak akan langsung memahami semuanya dalam satu pagi."
+
+"Setidaknya beri tahu kami cara keluar."
+
+"Kalau ada cara keluar, menurutmu kenapa kami masih di sini?"
+
+Dika tidak menjawab.
+
+Nadia membawa mereka kepada Dimas, penduduk yang bertugas menjaga keamanan kota.
+
+Dimas menjelaskan bahwa makhluk itu disebut Smilers. Mereka muncul setelah matahari terbenam, mengetuk pintu, dan mencoba memancing manusia keluar.
+
+"Kalau kita mengunci pintu dan memasang jimat, kita aman?" tanya Arka.
+
+"Selama jimat bekerja dan kalian tidak melanggar aturan perlindungan," jawab Dimas.
+
+"Bagaimana kalau ada yang membuka pintu?"
+
+"Jangan pernah mencobanya."
+
+Siang hari Arka berjalan melewati jalan utama bersama Nadia. Banyak penduduk memperhatikan kedatangannya. Di depan balai kota ada papan foto orang yang pernah datang ke Elaris.
+
+Arka melihat foto seorang anak laki-laki. Ia mengenali wajah itu.
+
+"Ini siapa?"
+
+"Daniel," jawab Nadia. "Dia datang sekitar dua tahun lalu."
+
+"Dia masih di sini?"
+
+"Kami tidak pernah menemukan jasadnya."
+
+Di bagian belakang foto tercantum tanggal yang membuat Arka terdiam. Foto itu diambil dua puluh tahun sebelumnya.
+
+Sore harinya mereka kembali ke rumah dan Nadia memeriksa jimat.
+
+"Kenapa selalu memeriksanya?" tanya Reno.
+
+"Karena benda ini alasan kita masih hidup."
+
+Malam kembali tiba. Mereka berada di dalam rumah sebelum lonceng berbunyi.
+
+Dong. Dong. Dong.
+
+Seseorang berhenti tepat di depan pintu.
+
+"Selamat malam."
+
+Dimas?
+
+"Nadia, aku perlu bicara."
+
+Nadia menegang. Ia tidak membuka pintu.
+
+"Siapa kamu?"
+
+Kemudian terdengar suara anak kecil.
+
+"Nadia... tolong aku."
+
+Nadia langsung mundur.
+
+"Kak Nadia..."
+
+"Aku kedinginan."
+
+Wajah Nadia pucat. "Adikku sudah meninggal sebelum aku datang ke kota ini."
+
+Dari luar, suara anak itu tertawa.
+
+"Kak Nadia... aku tahu kamu masih mengingat apa yang terjadi malam itu."
+
+Kemudian terdengar suara yang sangat mirip Arka.
+
+"Jangan percaya Nadia."
+
+Arka membeku. Nadia perlahan menoleh kepadanya. Untuk pertama kalinya sejak mereka bertemu, ia terlihat benar-benar takut.
+
+— AKHIR CHAPTER 2 —''',
+      ),
+      NovelChapter(
+        title: 'Jangan Buka Pintu',
+        content: '''Suasana rumah mendadak terasa jauh lebih dingin.
+
+Arka berdiri beberapa langkah dari Nadia. Suara yang terdengar dari luar tadi benar-benar menyerupai suaranya sendiri.
+
+"Jangan percaya Nadia."
+
+Kalimat itu terus terngiang di kepalanya.
+
+Dika mendekati jendela dan memastikan tirainya tertutup rapat.
+
+"Jadi, apa maksud suara tadi?" tanyanya.
+
+Nadia duduk di kursi dengan wajah pucat.
+
+"Mereka bisa meniru suara manusia."
+
+"Termasuk suara Arka?"
+
+"Iya."
+
+Reno menggeleng tidak percaya.
+
+"Kalau begitu, bagaimana kita tahu orang yang kita ajak bicara benar-benar manusia?"
+
+Nadia tidak menjawab.
+
+Tiba-tiba terdengar suara ketukan dari pintu belakang.
+
+*Tok... Tok... Tok...*
+
+"Arka?"
+
+Kali ini suara tersebut berasal dari luar.
+
+Suara seorang laki-laki.
+
+"Aku tahu kamu ada di dalam."
+
+Arka mengenali suara itu.
+
+Itu suara ayahnya.
+
+Namun ayah Arka sudah meninggal tiga tahun lalu.
+
+"Ka, jangan dengarkan," bisik Dika.
+
+Suara itu kembali terdengar.
+
+"Ayah cuma mau bicara sebentar."
+
+Arka menundukkan kepala.
+
+Nadia mendekatinya.
+
+"Monster itu mungkin mengetahui sesuatu tentang masa lalumu. Tapi bukan berarti dia mengenalmu."
+
+Ketukan berhenti.
+
+Beberapa saat kemudian terdengar suara langkah kaki menjauh.
+
+Pagi harinya, Dimas datang ke rumah Nadia.
+
+Ia membawa sebuah kotak kayu kecil.
+
+"Kalian harus melihat sesuatu."
+
+Di dalam kotak terdapat beberapa foto lama.
+
+Foto-foto tersebut memperlihatkan kota Elaris pada masa lalu. Ada foto penduduk, bangunan, dan sebuah menara lonceng.
+
+Namun satu foto membuat Arka terdiam.
+
+Foto seorang anak laki-laki berdiri di depan rumah tua.
+
+Wajahnya sangat mirip dengan Arka.
+
+"Siapa anak ini?" tanya Arka.
+
+Dimas melihat foto tersebut.
+
+"Namanya tidak diketahui."
+
+"Foto ini diambil kapan?"
+
+Dimas membalik foto itu.
+
+"Tahun 1987."
+
+Arka memandangnya tidak percaya.
+
+Ia bahkan belum lahir pada tahun tersebut.
+
+Dimas kemudian mengambil kembali foto itu.
+
+"Sepertinya Elaris memang punya alasan khusus mengapa kalian datang ke sini."
+
+**— Akhir Chapter 3 —**''',
+      ),
+      NovelChapter(
+        title: 'Wajah di Balik Jendela',
+        content: '''Hari-hari berikutnya berjalan dengan penuh ketidakpastian.
+
+Arka mulai terbiasa dengan kehidupan di Elaris. Setiap pagi ia membantu Dimas memperbaiki rumah-rumah kosong. Setiap sore ia memastikan semua jimat masih terpasang.
+
+Namun pikirannya selalu tertuju pada foto tahun 1987.
+
+Mengapa ada seseorang yang mirip dengannya di foto tersebut?
+
+Suatu siang, Arka menemui Maya, seorang gadis yang tinggal tidak jauh dari balai kota.
+
+Maya dikenal sebagai penduduk yang jarang berbicara dengan orang lain.
+
+"Kamu pernah melihat foto lama di kantor Dimas?" tanya Arka.
+
+Maya mengangguk.
+
+"Foto anak laki-laki itu?"
+
+Arka terkejut.
+
+"Kamu tahu?"
+
+Maya menatapnya beberapa detik.
+
+"Karena aku pernah melihat anak itu."
+
+"Di mana?"
+
+Maya menunjuk ke arah sebuah rumah kosong.
+
+"Di sana."
+
+Malam itu, Arka tidak bisa tidur.
+
+Ia mendengar suara benda jatuh dari ruang tengah.
+
+Ketika keluar kamar, ia melihat jendela sedikit terbuka.
+
+Padahal Nadia sudah memastikan seluruh jendela tertutup sebelum malam.
+
+Arka mendekatinya.
+
+Di luar berdiri seorang laki-laki dengan wajah yang sangat mirip dengannya.
+
+Laki-laki itu mengenakan pakaian yang sama.
+
+Bahkan memiliki luka kecil di dekat alis yang sama dengan Arka.
+
+Sosok tersebut tersenyum.
+
+"Kamu masih belum ingat?"
+
+Arka mundur.
+
+"Siapa kamu?"
+
+Sosok itu tidak menjawab.
+
+Ia hanya mengangkat tangannya dan menunjuk ke arah belakang Arka.
+
+Arka menoleh.
+
+Tidak ada siapa-siapa.
+
+Ketika kembali melihat jendela, sosok itu sudah menghilang.
+
+Keesokan harinya Arka menceritakan semuanya kepada Nadia.
+
+Nadia terlihat semakin khawatir.
+
+"Jangan pernah mendekati rumah kosong itu."
+
+"Kenapa?"
+
+"Karena rumah itu pernah menjadi tempat tinggal seseorang yang menghilang."
+
+"Siapa?"
+
+Nadia menatapnya.
+
+"Orang yang wajahnya sama persis denganmu."
+
+**— Akhir Chapter 4 —**''',
+      ),
+      NovelChapter(
+        title: 'Rumah yang Kosong',
+        content: '''Rumah kosong tersebut berada di ujung jalan kecil.
+
+Bangunannya lebih tua dibandingkan rumah lain. Cat dindingnya mengelupas dan sebagian jendelanya tertutup papan kayu.
+
+Menurut Nadia, rumah itu sudah tidak dihuni selama puluhan tahun.
+
+Namun setiap malam, beberapa penduduk mengaku mendengar suara orang berbicara dari dalamnya.
+
+Arka tidak bisa mengabaikan rasa penasarannya.
+
+Pagi itu ia mengajak Nadia dan Reno untuk memeriksa rumah tersebut.
+
+"Kalau ada sesuatu di dalam, kita langsung keluar," kata Nadia.
+
+Reno mengangguk.
+
+"Setuju. Aku tidak mau mati hanya karena rasa penasaran."
+
+Mereka masuk melalui pintu depan.
+
+Ruangan pertama dipenuhi debu dan perabot lama.
+
+Di dinding terdapat kalender yang menunjukkan tahun 1987.
+
+Arka berjalan menuju ruang keluarga.
+
+Di atas meja terdapat sebuah buku catatan.
+
+Ia membukanya.
+
+Halaman pertama berisi tulisan:
+
+*Hari ke-1.*
+
+*Kami tiba di kota ini tanpa mengetahui apa pun. Penduduk mengatakan kami tidak bisa keluar. Awalnya kami tidak percaya.*
+
+*Namun malam pertama mengubah semuanya.*
+
+Arka membalik halaman berikutnya.
+
+*Hari ke-15.*
+
+*Jimat melindungi rumah kami. Tetapi aku mulai menyadari bahwa monster-monster itu tidak selalu berada di luar.*
+
+Nadia membaca tulisan tersebut.
+
+"Maksudnya apa?"
+
+Arka membalik halaman terakhir.
+
+Di sana terdapat sebuah kalimat yang ditulis dengan tinta merah:
+
+**JANGAN PERCAYA KEPADA ORANG YANG TIDAK MEMILIKI BAYANGAN.**
+
+Tiba-tiba terdengar suara pintu tertutup.
+
+Mereka bertiga menoleh.
+
+Di depan pintu berdiri seorang pria tua.
+
+"Kalian seharusnya tidak berada di sini."
+
+Arka mengenal wajahnya.
+
+Itu Pak Adrian, pemimpin penduduk Elaris.
+
+Pak Adrian menatap buku catatan di tangan Arka.
+
+"Lupakan apa yang kalian baca."
+
+"Kenapa?" tanya Arka.
+
+Pak Adrian tidak menjawab.
+
+Ia hanya berkata:
+
+"Karena beberapa kebenaran lebih berbahaya daripada monster di luar sana."
+
+**— Akhir Chapter 5 —**''',
+      ),
+      NovelChapter(
+        title: 'Jimat Terakhir',
+        content: '''Pak Adrian membawa mereka kembali ke balai kota.
+
+Ia terlihat marah, tetapi berusaha menahan emosinya.
+
+"Rumah itu bukan tempat untuk mencari jawaban."
+
+Arka meletakkan buku catatan di atas meja.
+
+"Kalau begitu, berikan kami jawaban."
+
+Pak Adrian menatapnya lama.
+
+"Kalian pikir aku tidak pernah mencoba keluar?"
+
+Ia membuka sebuah lemari besi.
+
+Di dalamnya terdapat puluhan benda berbentuk batu dengan ukiran yang sama seperti jimat pelindung.
+
+"Semua jimat ini ditemukan oleh penduduk pertama Elaris."
+
+"Di mana?" tanya Nadia.
+
+"Di dalam hutan."
+
+Pak Adrian menjelaskan bahwa puluhan tahun lalu, penduduk menemukan sebuah bangunan batu di tengah hutan. Di dalam bangunan itu terdapat benda-benda tersebut.
+
+Sejak saat itu, mereka mulai menggunakan jimat untuk melindungi rumah.
+
+"Apakah jimat ini bisa dihancurkan?" tanya Reno.
+
+Pak Adrian menggeleng.
+
+"Kami pernah mencoba. Tidak ada yang berhasil."
+
+Arka memperhatikan salah satu jimat di dalam lemari.
+
+Ukirannya berbeda.
+
+Ada simbol berbentuk lingkaran dengan garis melintang.
+
+"Kenapa yang ini berbeda?"
+
+Pak Adrian langsung menutup lemari.
+
+"Jangan sentuh benda itu."
+
+Malamnya, seluruh penduduk sudah berada di dalam rumah.
+
+Arka sedang duduk bersama Nadia ketika terdengar suara benda jatuh dari ruang tengah.
+
+Mereka berdua keluar kamar.
+
+Jimat yang tergantung di dekat pintu terlihat bergoyang.
+
+Nadia mendekat.
+
+"Aneh. Tidak ada angin."
+
+Tiba-tiba muncul suara retakan kecil.
+
+*Klik.*
+
+Sebuah garis tipis muncul di permukaan batu.
+
+Nadia langsung mundur.
+
+"Arka..."
+
+Mereka menatap jimat tersebut.
+
+Retakannya semakin panjang.
+
+Kemudian sebuah suara terdengar dari luar.
+
+"Terima kasih."
+
+Arka menoleh ke arah jendela.
+
+Di balik tirai, terlihat bayangan seseorang sedang berdiri.
+
+Suara itu kembali terdengar.
+
+"Akhirnya kami bisa masuk."
+
+**— Akhir Chapter 6 —**''',
+      ),
+      NovelChapter(
+        title: 'Mereka Ada di Antara Kita',
+        content: '''Pagi berikutnya, Dimas datang membawa kabar buruk.
+
+Sebuah keluarga menghilang dari rumah mereka.
+
+Tidak ada tanda kerusakan. Tidak ada pintu yang terbuka. Bahkan jimat di rumah tersebut masih tergantung dengan sempurna.
+
+Hanya ada satu benda yang tertinggal.
+
+Sebuah foto keluarga.
+
+Dalam foto itu terdapat empat orang.
+
+Namun ketika Dimas menghitung penghuni rumah tersebut, jumlahnya seharusnya lima.
+
+"Siapa yang tidak ada?" tanya Arka.
+
+Dimas menunjuk seorang anak perempuan dalam foto.
+
+"Namanya Lila."
+
+Nadia terlihat terkejut.
+
+"Lila? Bukankah dia sudah tinggal bersama keluarganya sejak minggu lalu?"
+
+Dimas menggeleng.
+
+"Menurut catatan penduduk, dia tidak pernah tinggal di sana."
+
+Arka memeriksa foto tersebut.
+
+Di bagian belakang terdapat tulisan:
+
+*Jangan biarkan dia tidur di kamarmu.*
+
+Hari itu penduduk mulai saling mencurigai.
+
+Beberapa orang mengaku melihat wajah yang sama di tempat berbeda. Ada yang mengatakan temannya tiba-tiba memiliki kebiasaan aneh. Ada pula yang merasa seseorang di rumahnya bukan orang yang sama seperti kemarin.
+
+Reno mulai takut.
+
+"Bagaimana kalau salah satu dari kita bukan manusia?"
+
+Dika mencoba tertawa.
+
+"Jangan mulai berpikir aneh."
+
+Namun Nadia tidak ikut tertawa.
+
+Ia membuka buku catatannya.
+
+"Aku menemukan sesuatu."
+
+Ia menunjukkan beberapa catatan tentang penduduk yang menghilang.
+
+"Ada pola. Setiap kali seseorang menghilang, selalu ada orang lain yang mengaku mengenalnya."
+
+Arka membaca catatan tersebut.
+
+"Jadi mereka bisa menggantikan manusia?"
+
+Nadia mengangguk.
+
+"Tapi aku belum tahu bagaimana caranya."
+
+Malam itu Arka melihat sesuatu di ruang makan.
+
+Dika sedang duduk sendirian.
+
+Padahal Dika seharusnya berada di kamar bersama Reno.
+
+Arka memanggilnya.
+
+"Dik?"
+
+Sosok itu menoleh.
+
+Ia tersenyum.
+
+"Kenapa, Ka?"
+
+Arka merasa ada sesuatu yang salah.
+
+Ia memperhatikan bayangan sosok itu di lantai.
+
+Tidak ada bayangan.
+
+Arka perlahan mundur.
+
+Sosok tersebut masih tersenyum.
+
+Kemudian ia berkata:
+
+"Jangan khawatir. Aku sudah lama berada di sini."
+
+Lampu ruang makan tiba-tiba padam.
+
+Ketika menyala kembali, ruangan itu kosong.
+
+**— Akhir Chapter 7 —**''',
+      ),
+      NovelChapter(
+        title: 'Rahasia Hutan Elaris',
+        content: '''Arka tidak bisa melupakan kejadian malam sebelumnya.
+
+Ia mulai memahami bahwa ancaman Elaris jauh lebih besar daripada monster yang berjalan di jalanan.
+
+Pagi itu ia mengumpulkan Nadia dan Reno.
+
+"Kita harus mencari bangunan di hutan."
+
+Nadia langsung menolak.
+
+"Itu terlalu berbahaya."
+
+"Kalau kita terus menunggu, kita tidak akan pernah tahu apa pun."
+
+Reno menghela napas.
+
+"Aku sebenarnya ingin hidup tenang. Tapi sepertinya itu tidak mungkin di kota ini."
+
+Akhirnya mereka memutuskan pergi bersama Dimas.
+
+Perjalanan menuju hutan membutuhkan waktu beberapa jam.
+
+Semakin jauh mereka berjalan, semakin sedikit suara yang terdengar.
+
+Tidak ada burung.
+
+Tidak ada serangga.
+
+Bahkan angin terasa berhenti.
+
+Setelah melewati sebuah sungai kecil, mereka menemukan bangunan batu tua.
+
+Bangunan itu memiliki simbol yang sama seperti jimat pelindung.
+
+Dimas terlihat terkejut.
+
+"Ini tempatnya."
+
+Arka menyentuh dinding batu.
+
+Ada tulisan yang hampir tidak terbaca.
+
+Nadia membersihkan debu yang menutupinya.
+
+Tulisan tersebut berbunyi:
+
+**KAMI MEMBERI MEREKA TEMPAT TINGGAL. MEREKA MEMBERI KAMI MALAM YANG PANJANG.**
+
+Mereka memasuki bangunan.
+
+Di dalamnya terdapat ruangan besar yang dipenuhi foto.
+
+Arka mendekati salah satu dinding.
+
+Ada foto penduduk lama.
+
+Foto Pak Adrian.
+
+Foto Nadia.
+
+Foto Dimas.
+
+Dan foto Arka.
+
+Namun ada sesuatu yang lebih aneh.
+
+Foto Arka memperlihatkan dirinya sedang berdiri di depan bangunan tersebut.
+
+Di bawah foto tertulis:
+
+**PENDATANG PERTAMA — 1987.**
+
+Arka mundur.
+
+"Ini tidak mungkin."
+
+Dimas terlihat gelisah.
+
+Kemudian sebuah suara terdengar dari belakang mereka.
+
+"Kalian akhirnya datang juga."
+
+Mereka berbalik.
+
+Pak Adrian berdiri di pintu bangunan.
+
+Ia memandang Arka.
+
+"Kau seharusnya tidak pernah kembali ke sini."
+
+**— Akhir Chapter 8 —**''',
+      ),
+      NovelChapter(
+        title: 'Malam Tanpa Perlindungan',
+        content: '''Pak Adrian akhirnya mengakui bahwa ia mengetahui keberadaan bangunan batu tersebut.
+
+Ia juga mengetahui bahwa foto Arka bukan sekadar kebetulan.
+
+Namun sebelum ia sempat menjelaskan lebih jauh, terdengar suara lonceng dari kejauhan.
+
+Mereka segera kembali ke kota.
+
+Langit sudah gelap.
+
+Ketika sampai di pusat kota, keadaan jauh lebih kacau dibandingkan malam-malam sebelumnya.
+
+Beberapa rumah tidak memiliki lampu.
+
+Penduduk berlarian menuju tempat perlindungan.
+
+Dimas melihat sebuah rumah dengan pintu terbuka.
+
+"Jimatnya hilang!"
+
+Arka melihat ke arah rumah itu.
+
+Di dalamnya terdapat seorang perempuan yang sedang berdiri diam.
+
+Di belakang perempuan itu ada dua sosok yang tersenyum.
+
+Nadia menarik Arka.
+
+"Jangan mendekat!"
+
+Mereka berlari menuju rumah terdekat.
+
+Tidak lama kemudian, suara ketukan terdengar.
+
+Namun kali ini bukan hanya satu pintu.
+
+Ketukan terdengar dari seluruh penjuru rumah.
+
+*Tok... Tok... Tok...*
+
+Suara-suara mulai bermunculan.
+
+Ada yang memanggil nama.
+
+Ada yang menangis.
+
+Ada yang meminta pertolongan.
+
+Kemudian terdengar suara Pak Adrian dari luar.
+
+"Nadia! Buka pintunya!"
+
+Nadia menatap Arka.
+
+"Dia seharusnya berada di balai kota."
+
+Suara itu kembali terdengar.
+
+"Aku tahu kalian di dalam!"
+
+Arka mengintip melalui celah tirai.
+
+Pak Adrian berdiri di halaman.
+
+Tetapi ada sesuatu yang aneh.
+
+Bayangannya terlihat mengarah ke tempat yang salah.
+
+Arka mundur.
+
+"Itu bukan Pak Adrian."
+
+Tiba-tiba suara lain terdengar dari dalam rumah.
+
+"Benar."
+
+Mereka semua menoleh.
+
+Pak Adrian yang asli berdiri di lorong.
+
+Wajahnya penuh ketakutan.
+
+"Jangan lihat jendela."
+
+Arka menatapnya.
+
+"Bagaimana Anda bisa masuk?"
+
+Pak Adrian tidak menjawab.
+
+Ia menunjuk ke arah pintu belakang.
+
+Di sana terdapat jimat yang sudah terlepas dari gantungannya.
+
+Kemudian lampu padam.
+
+Suara langkah kaki terdengar di dalam rumah.
+
+Seseorang sedang berjalan menuju ruang tengah.
+
+Nadia berbisik:
+
+"Jangan bergerak."
+
+Dalam kegelapan, terdengar suara Arka.
+
+"Teman-teman?"
+
+Namun Arka sedang berdiri tepat di samping Nadia.
+
+Suara itu kembali terdengar.
+
+"Aku di sini."
+
+Kemudian muncul suara lain dari arah berbeda.
+
+"Aku juga di sini."
+
+Mereka menyadari bahwa ada lebih dari satu sosok yang menggunakan suara Arka.
+
+**— Akhir Chapter 9 —**''',
+      ),
+      NovelChapter(
+        title: 'Tidak Ada Jalan Keluar',
+        content: '''[Bennington Triangle: Vermont's Unsolved Mystery Where 5 People Vanished (1945-1950) - Vermont's Very Best Stories and Legends](https://images.openai.com/static-rsc-4/fmPguwSKL0anHJVZLWEKid1tlQB5Xv1P9CxOL5b_aH8cyhfeh9eQiZBjoFolC_bgEWV1FksQnTa-BZR7GS06IilZmVEHq62tDEzCQSVtEXASmS10Y4waSH5o_zo_qi-yEKPgAmf5JJ31Eh_m6dAnS6Q9RfWU2c6dbqHwQNZOKrY?purpose=inline)
+
+[vermonter.com](https://www.vermonter.com/vermonts-bennington-triangle/?utm_source=chatgpt.com)
+
+Pagi akhirnya tiba.
+
+Namun tidak semua orang berhasil melewati malam tersebut.
+
+Beberapa rumah ditemukan kosong. Sebagian penduduk tidak diketahui keberadaannya. Dan untuk pertama kalinya, jimat di beberapa rumah benar-benar tidak lagi memberikan perlindungan.
+
+Arka duduk di depan balai kota.
+
+Ia memikirkan semua kejadian yang telah dialaminya.
+
+Foto tahun 1987.
+
+Sosok yang memiliki wajahnya.
+
+Bangunan batu di hutan.
+
+Dan Pak Adrian yang sepertinya mengetahui segalanya.
+
+Nadia datang membawa sebuah amplop.
+
+"Aku menemukan ini di ruang kerja Pak Adrian."
+
+Arka membuka amplop tersebut.
+
+Di dalamnya terdapat sebuah surat.
+
+Tulisan di dalamnya terlihat sudah sangat tua.
+
+*Untuk siapa pun yang membaca surat ini.*
+
+*Jika seseorang bernama Arka datang ke Elaris, jangan biarkan dia menemukan bangunan di hutan.*
+
+*Dia bukan pendatang biasa.*
+
+*Dia pernah berada di sini sebelumnya.*
+
+Arka membaca surat itu berulang kali.
+
+"Apa maksudnya aku pernah berada di sini?"
+
+Nadia menggeleng.
+
+"Aku juga tidak tahu."
+
+Arka kemudian menemui Pak Adrian.
+
+Pria tua itu sedang duduk sendirian di dalam balai kota.
+
+"Kita perlu bicara."
+
+Pak Adrian menatapnya.
+
+"Aku tahu."
+
+"Siapa aku sebenarnya?"
+
+Pak Adrian terdiam cukup lama.
+
+Kemudian ia membuka sebuah laci dan mengeluarkan foto lama.
+
+Foto seorang anak laki-laki berdiri di depan menara lonceng.
+
+Arka mengenali wajah tersebut.
+
+Itu dirinya.
+
+"Foto ini diambil tahun 1987," kata Pak Adrian.
+
+"Bagaimana mungkin?"
+
+Pak Adrian menarik napas panjang.
+
+"Ada orang-orang yang datang ke kota ini sekali. Ada yang datang dua kali. Dan ada yang seharusnya tidak pernah datang."
+
+"Jelaskan."
+
+Pak Adrian berdiri dan berjalan menuju jendela.
+
+"Elaris tidak memilih orang secara acak."
+
+Arka menatapnya.
+
+"Jadi kota ini memilihku?"
+
+Pak Adrian mengangguk.
+
+"Tapi aku tidak tahu alasannya."
+
+Sore harinya, Arka memutuskan melakukan satu percobaan terakhir.
+
+Ia membawa mobil yang ditinggalkan penduduk lama.
+
+Nadia dan Reno ikut bersamanya.
+
+Mereka melewati jalan utama.
+
+Kali ini mereka tidak menemukan papan selamat datang.
+
+Mereka terus melaju.
+
+Lima belas menit.
+
+Tiga puluh menit.
+
+Satu jam.
+
+Kemudian mereka melihat sebuah papan.
+
+Namun tulisan pada papan itu berbeda.
+
+**SELAMAT DATANG DI KOTA AMBARA.**
+
+Reno langsung bersorak.
+
+"Kita berhasil!"
+
+Nadia tersenyum untuk pertama kalinya setelah sekian lama.
+
+Namun Arka tidak ikut bergembira.
+
+Ia memperhatikan pemandangan di luar jendela.
+
+Ada sesuatu yang terasa tidak asing.
+
+Sebuah rumah tua.
+
+Sebuah pohon besar.
+
+Sebuah halte kecil.
+
+Ia pernah melihat semuanya.
+
+Mobil terus melaju sampai akhirnya berhenti di depan sebuah rumah.
+
+Arka turun.
+
+Ia mengenali rumah itu.
+
+Rumah masa kecilnya.
+
+Namun rumah tersebut seharusnya berada ratusan kilometer dari tempat itu.
+
+Pintu rumah terbuka perlahan.
+
+Seorang perempuan tua keluar.
+
+Arka membeku.
+
+Itu ibunya.
+
+Ibunya yang sudah meninggal bertahun-tahun lalu.
+
+Perempuan itu tersenyum.
+
+"Arka, akhirnya kamu pulang."
+
+Nadia dan Reno berdiri di belakangnya.
+
+"Ka, siapa itu?" tanya Reno.
+
+Arka tidak menjawab.
+
+Ibunya melangkah mendekat.
+
+"Kamu sudah lama pergi."
+
+Arka mundur.
+
+Tiba-tiba suara lonceng terdengar.
+
+*Dong...*
+
+Arka menoleh ke arah jalan.
+
+Di kejauhan, terlihat menara lonceng Elaris.
+
+*Dong...*
+
+Nadia mulai panik.
+
+"Arka, kita harus pergi!"
+
+*Dong...*
+
+Arka kembali melihat rumah di depannya.
+
+Ibunya sudah tidak ada.
+
+Sebagai gantinya, berdiri seorang perempuan bergaun putih.
+
+Perempuan yang pertama kali mereka lihat pada malam kedatangan.
+
+Ia tersenyum.
+
+Kemudian berkata:
+
+"Selamat datang kembali."
+
+Di tempat lain, Pak Adrian sedang berada di dalam ruang bawah tanah balai kota.
+
+Ia membuka sebuah buku besar yang selama ini disembunyikannya.
+
+Pada halaman terakhir terdapat daftar nama.
+
+Nama-nama orang yang pernah datang ke Elaris.
+
+Sebagian dicoret.
+
+Sebagian diberi tanda silang.
+
+Namun satu nama masih tertulis dengan tinta hitam.
+
+**ARKA — KEDATANGAN KETIGA.**
+
+Pak Adrian menutup buku tersebut.
+
+Kemudian ia mendengar suara dari belakang.
+
+"Apakah dia sudah mengingat semuanya?"
+
+Pak Adrian menoleh.
+
+Seorang perempuan berdiri di sudut ruangan.
+
+Wajahnya sama persis dengan Nadia.
+
+Namun Nadia sedang berada bersama Arka di luar kota.
+
+Pak Adrian menundukkan kepala.
+
+"Belum."
+
+Perempuan itu tersenyum.
+
+"Kalau begitu, biarkan permainan ini berlanjut."
+
+Lampu ruang bawah tanah padam.
+
+Dan dari kejauhan, lonceng kembali berbunyi.
+
+**— AKHIR SEASON 1 —**''',
+      ),
+    ],
+  ),
+  NovelStory(
+    title: 'Raja Terakhir dari Dunia Kelam',
+    assetSlugOverride: 'raja_terakhir_dari_dunia_kelam',
+    coverAssetSlugOverride: 'raja_terakhir_dari_dunia_kelam',
+    author: 'Penulis KisahKu',
+    genre: 'Isekai • Dark Fantasy • Action • Adventure • Kingdom Building',
+    synopsis: 'Aldrich terbangun di dunia Eternal Dominion sebagai Undead Overlord ketika server ditutup. Ia harus membangun kembali kekuatan dan memimpin NPC yang kini hidup nyata.',
+    isVip: false,
+    chapters: [
+      NovelChapter(
+        title: 'HARI TERAKHIR ETERNAL DOMINION',
+        illustration: 'assets/story_illustrations/raja_terakhir_dari_dunia_kelam_bab_01.png',
+        content: '''Jam digital di sudut layar menunjukkan pukul 23.47.
+
+Aldrich duduk di kursi gaming-nya sambil menatap monitor komputer. Di layar tersebut, sebuah kastil raksasa berdiri di tengah dataran tandus yang diselimuti kabut ungu.
+
+Kastil itu bernama Nekropolis.
+
+Tempat tersebut bukan sekadar bangunan biasa. Nekropolis adalah markas guild Eclipse, guild yang telah dibangun Aldrich bersama teman-temannya selama delapan tahun.
+
+Namun, sekarang semuanya akan berakhir.
+
+Sebuah pengumuman muncul di tengah layar.
+
+**[NOTICE]**
+
+*Eternal Dominion akan menghentikan seluruh layanan dalam waktu 13 menit.*
+
+Aldrich menghela napas.
+
+"Delapan tahun... akhirnya selesai juga."
+
+Ia menggerakkan mouse dan membuka daftar anggota guild.
+
+Dari puluhan anggota yang dahulu aktif, hanya namanya yang masih berstatus online.
+
+Teman-temannya sudah berhenti bermain satu per satu. Ada yang sibuk bekerja, melanjutkan pendidikan, atau sekadar kehilangan minat.
+
+Aldrich sendiri tidak pernah benar-benar meninggalkan permainan itu.
+
+Ia membuka menu karakter.
+
+**[CHARACTER STATUS]**
+
+Nama: Aldrich
+
+Level: 100
+
+Ras: Undead Overlord
+
+Kelas: Supreme Sorcerer
+
+Guild: Eclipse
+
+Title: Last Sovereign
+
+Status: Online
+
+"Setidaknya aku bisa melihat semuanya untuk terakhir kali."
+
+Aldrich mengarahkan karakternya menuju ruang singgasana.
+
+Di sana terdapat lima NPC penjaga utama yang dibuatnya dengan sangat teliti.
+
+Seraphina, Valerian, Elowen, Grom, dan para penjaga lainnya.
+
+Mereka memang hanya karakter buatan dalam permainan. Tetapi Aldrich menghabiskan banyak waktu untuk mengatur kemampuan, latar belakang, dan kepribadian mereka.
+
+Ia berhenti di depan singgasana hitam.
+
+"Sudah cukup lama kita bersama."
+
+Aldrich membuka jendela percakapan NPC.
+
+[Apakah Anda ingin mengaktifkan dialog terakhir?]
+
+Ia menekan tombol konfirmasi.
+
+"Terima kasih sudah menjaga tempat ini."
+
+Tidak ada jawaban.
+
+Tentu saja. Mereka hanyalah NPC.
+
+Aldrich tertawa kecil.
+
+Lalu layar kembali menampilkan hitungan mundur.
+
+**00:00:10**
+
+Sepuluh detik.
+
+**00:00:05**
+
+Lima detik.
+
+**00:00:01**
+
+Satu detik.
+
+Layar mendadak gelap.
+
+Namun, bukannya muncul pesan bahwa server telah ditutup, terdengar suara aneh dari dalam komputer.
+
+*Ding!*
+
+[System Update Completed.]
+
+Aldrich mengernyit.
+
+"Update? Bukannya server ditutup?"
+
+Tiba-tiba, seluruh tubuhnya terasa berat.
+
+Ia mencoba menggerakkan tangannya, tetapi tidak bisa.
+
+Ketika membuka mata, ia tidak lagi melihat kamar tidurnya.
+
+Ia melihat lantai marmer hitam.
+
+Dan di hadapannya berdiri singgasana Nekropolis.
+
+"Tempat apa ini...?"
+
+Ia mengangkat tangannya.
+
+Tangannya bukan lagi tangan manusia.
+
+Jari-jarinya tampak seperti tulang yang diselimuti energi sihir gelap.
+
+Aldrich mencoba berbicara.
+
+"Jangan bilang..."
+
+Sebuah jendela muncul di hadapannya.
+
+**[SYSTEM]**
+
+Selamat datang di Eternal Dominion.
+
+Seluruh sistem telah berhasil dipindahkan.
+
+Selamat bertahan hidup, Player.
+
+Aldrich terdiam.
+
+Ia akhirnya menyadari satu hal.
+
+Dirinya benar-benar berada di dalam game.''',
+      ),
+      NovelChapter(
+        title: 'NPC YANG MENJADI NYATA',
+        content: '''Aldrich masih berdiri di tengah ruang singgasana.
+
+Ia mencoba membuka menu sistem.
+
+"Status."
+
+Sebuah layar transparan muncul di hadapannya.
+
+**[PLAYER STATUS]**
+
+Nama: Aldrich
+
+Level: 100
+
+Ras: Undead Overlord
+
+HP: ∞
+
+MP: ∞
+
+Kelas: Supreme Sorcerer
+
+Lokasi: Nekropolis
+
+Namun, ada satu bagian yang membuatnya terkejut.
+
+[Logout: Tidak Tersedia]
+
+"Kenapa tombol logout tidak ada?"
+
+Ia mencoba beberapa kali.
+
+Tidak berhasil.
+
+Tiba-tiba, terdengar suara langkah kaki dari belakang.
+
+"Yang Mulia."
+
+Aldrich menoleh.
+
+Seorang wanita berambut perak dengan pakaian zirah hitam sedang berlutut di hadapannya.
+
+Seraphina.
+
+NPC penjaga tertinggi yang dahulu ia buat sendiri.
+
+"Seraphina?"
+
+Wanita itu mengangkat kepalanya.
+
+"Benar, Yang Mulia. Saya Seraphina, penjaga tertinggi Nekropolis."
+
+Aldrich terdiam.
+
+Biasanya, Seraphina hanya mengucapkan dialog yang sudah ditentukan. Namun, kali ini suaranya terdengar begitu alami.
+
+"Apakah Anda baik-baik saja, Yang Mulia?" tanyanya.
+
+"Aku..."
+
+Aldrich belum sempat menjawab ketika pintu besar ruang singgasana terbuka.
+
+Valerian memasuki ruangan bersama Elowen dan Grom.
+
+Mereka semua langsung berlutut.
+
+"Selamat datang kembali, Raja kami."
+
+Aldrich memandang mereka satu per satu.
+
+"Apa kalian... masih mengingatku?"
+
+Seraphina menjawab dengan tenang.
+
+"Tentu saja, Yang Mulia. Kami tidak pernah melupakan pencipta dan penguasa kami."
+
+Pencipta?
+
+Aldrich merasa sedikit aneh mendengar kata tersebut.
+
+Ia mencoba memahami situasinya.
+
+Jika ini masih permainan, mengapa NPC bisa berbicara dengan bebas?
+
+Dan jika ini bukan permainan, mengapa seluruh sistem masih bisa diakses?
+
+"Seraphina."
+
+"Ya, Yang Mulia?"
+
+"Berapa lama aku tidak berada di sini?"
+
+Seraphina menundukkan kepalanya.
+
+"Menurut catatan kami, Yang Mulia tidak pernah meninggalkan Nekropolis. Namun, dunia di luar telah berubah."
+
+Aldrich terkejut.
+
+"Berubah bagaimana?"
+
+Elowen maju selangkah.
+
+"Wilayah yang dahulu kosong kini memiliki hutan, kerajaan, desa, dan berbagai bangsa. Bahkan langitnya berbeda dari sebelumnya."
+
+Aldrich terdiam.
+
+Dunia game telah berubah menjadi dunia sungguhan.
+
+Ia kemudian berdiri dari singgasananya.
+
+"Kalau begitu, kita harus mencari tahu apa yang sebenarnya terjadi."
+
+Seraphina tersenyum tipis.
+
+"Perintah Anda adalah hukum bagi kami, Yang Mulia."''',
+      ),
+      NovelChapter(
+        title: 'DUNIA DI LUAR NEKROPOLIS',
+        content:
+            '''Tiga hari telah berlalu sejak Aldrich terbangun di dunia baru.
+
+Selama waktu tersebut, ia mempelajari berbagai perubahan yang terjadi.
+
+Nekropolis masih memiliki fasilitas seperti dalam game. Ruang penyimpanan, gudang senjata, laboratorium sihir, dan aula pemanggilan masih dapat digunakan.
+
+Namun, ada sesuatu yang berbeda.
+
+Semua makhluk di dalamnya sekarang hidup.
+
+Mereka makan, berbicara, tidur, dan memiliki keinginan masing-masing.
+
+Aldrich berdiri di balkon tertinggi kastil.
+
+Di kejauhan, terbentang hutan luas yang tidak pernah ia lihat sebelumnya.
+
+"Ini benar-benar berbeda dari peta permainan."
+
+Elowen berdiri di sampingnya.
+
+"Menurut pengamatan saya, wilayah ini tidak memiliki batas peta seperti dunia lama."
+
+"Seberapa luas?"
+
+"Kami belum mengetahui batasnya."
+
+Aldrich memandang hutan tersebut.
+
+"Kalau begitu, kirim beberapa pengintai. Jangan menyerang siapa pun kecuali mereka mengancam kita."
+
+Valerian membungkuk.
+
+"Perintah diterima."
+
+Beberapa jam kemudian, kelompok pengintai kembali membawa laporan.
+
+Mereka menemukan sebuah desa manusia sekitar dua puluh kilometer dari Nekropolis.
+
+Desa itu bernama Arvend.
+
+Namun, ada hal lain yang lebih menarik.
+
+"Yang Mulia," ujar Valerian, "penduduk desa tersebut tidak mengetahui keberadaan Nekropolis."
+
+"Apakah mereka memiliki kerajaan?"
+
+"Benar. Menurut informasi yang kami dapatkan, wilayah ini berada di bawah Kerajaan Valthera."
+
+Aldrich mengangguk.
+
+"Dunia ini memiliki kerajaan sungguhan."
+
+Ia kemudian melihat layar sistem.
+
+**[WORLD INFORMATION UPDATED]**
+
+Lokasi baru ditemukan:
+
+- Desa Arvend
+- Kerajaan Valthera
+- Hutan Sylvaris
+- Pegunungan Drakmor
+- Kota Suci Luminara
+Aldrich tersenyum tipis.
+
+Setidaknya, ia mulai mendapatkan gambaran tentang dunia tersebut.
+
+Namun, ia belum tahu bahwa kedatangan Nekropolis akan segera menarik perhatian kekuatan besar.''',
+      ),
+      NovelChapter(
+        title: 'KERAJAAN MANUSIA',
+        illustration: 'assets/story_illustrations/raja_terakhir_dari_dunia_kelam_bab_04.png',
+        content: '''Kerajaan Valthera merupakan salah satu kerajaan manusia terbesar di benua Aetherion.
+
+Kerajaan tersebut memiliki pasukan yang kuat, wilayah perdagangan luas, serta hubungan diplomatik dengan beberapa bangsa lain.
+
+Di dalam istana, Raja Edric sedang menerima laporan dari seorang prajurit.
+
+"Yang Mulia, kami menemukan sebuah bangunan besar di wilayah utara."
+
+Raja mengangkat alis.
+
+"Bangunan?"
+
+"Lebih tepatnya sebuah kastil. Kami belum pernah melihat bangunan seperti itu sebelumnya."
+
+"Siapa pemiliknya?"
+
+"Kami tidak mengetahuinya."
+
+Sang raja berdiri dari singgasananya.
+
+"Apakah ada pasukan yang menjaga tempat itu?"
+
+"Ada. Namun, kami tidak dapat memastikan jumlahnya."
+
+Seorang penasihat tua maju.
+
+"Yang Mulia, mungkin itu adalah markas kelompok penyihir."
+
+Raja Edric mengangguk.
+
+"Kirim utusan. Kita harus mengetahui siapa yang tinggal di sana."
+
+Sementara itu, di Nekropolis, Aldrich menerima laporan dari Seraphina.
+
+"Yang Mulia, ada kelompok manusia yang mendekati wilayah kita."
+
+"Berapa jumlahnya?"
+
+"Sepuluh orang. Mereka membawa bendera kerajaan."
+
+Aldrich memahami situasinya.
+
+Kerajaan manusia mulai menyadari keberadaan mereka.
+
+"Jangan menyerang. Biarkan mereka datang."
+
+Seraphina membungkuk.
+
+"Apakah mereka akan diizinkan memasuki Nekropolis?"
+
+Aldrich berpikir sejenak.
+
+"Belum. Aku ingin mengetahui tujuan mereka terlebih dahulu."
+
+Ia tidak ingin membuat kesalahan di dunia yang belum dipahaminya.
+
+Bagaimanapun, ia sekarang bukan lagi pemain yang bisa mengulang permainan jika melakukan kesalahan.''',
+      ),
+      NovelChapter(
+        title: 'KESETIAAN PARA PENJAGA',
+        content: '''Aldrich mulai menyadari bahwa para penjaga Nekropolis memiliki kepribadian yang jauh lebih kompleks dibandingkan NPC biasa.
+
+Seraphina sangat setia dan selalu ingin melindunginya.
+
+Valerian lebih mengutamakan strategi dan kekuatan militer.
+
+Elowen memiliki rasa ingin tahu yang tinggi terhadap sihir.
+
+Sementara Grom lebih menyukai hal-hal sederhana dan terus terang.
+
+Pada suatu malam, Aldrich sedang membaca laporan di ruang kerjanya.
+
+Seraphina datang membawa secangkir minuman.
+
+"Yang Mulia, Anda belum beristirahat."
+
+"Aku tidak membutuhkan tidur."
+
+"Namun, Anda tetap membutuhkan waktu untuk beristirahat."
+
+Aldrich menatapnya.
+
+"Kau sekarang bisa mengkhawatirkan sesuatu?"
+
+Seraphina terdiam sesaat.
+
+"Apakah itu sesuatu yang aneh, Yang Mulia?"
+
+Aldrich tidak langsung menjawab.
+
+Dahulu, ia membuat Seraphina agar menjadi penjaga yang selalu memprioritaskan keselamatan pemimpin guild.
+
+Namun, sekarang sikapnya terasa berbeda.
+
+Seolah-olah ia benar-benar memiliki perasaan.
+
+"Seraphina, apakah kau senang berada di sini?"
+
+"Tentu saja."
+
+"Kenapa?"
+
+Seraphina menundukkan kepalanya.
+
+"Karena di sinilah tempat kami dilahirkan. Dan karena Anda adalah orang yang menciptakan kami."
+
+Aldrich kembali memandang laporan.
+
+Ia mulai menyadari bahwa dunia ini bukan sekadar permainan lagi.
+
+Mereka semua memiliki kehidupan sendiri.
+
+Dan ia adalah satu-satunya orang yang mengetahui bahwa dunia ini dahulu hanyalah sebuah game.''',
+      ),
+      NovelChapter(
+        title: 'UTUSAN DARI VALTHERA',
+        content:
+            '''Pagi itu, sebuah rombongan kerajaan tiba di gerbang Nekropolis.
+
+Mereka membawa bendera Kerajaan Valthera.
+
+Aldrich menerima laporan dari penjaga.
+
+"Yang Mulia, mereka meminta izin untuk bertemu."
+
+"Siapa pemimpin rombongan?"
+
+"Seorang bangsawan bernama Lord Cedric."
+
+Aldrich mengangguk.
+
+"Persilakan masuk ke aula pertemuan."
+
+Beberapa menit kemudian, rombongan tersebut memasuki kastil.
+
+Lord Cedric tampak terkejut melihat interior Nekropolis.
+
+Pilar hitam menjulang tinggi. Patung-patung makhluk misterius berdiri di sepanjang lorong.
+
+Ia belum pernah melihat bangunan seperti ini.
+
+Ketika memasuki aula, ia melihat sosok berjubah hitam duduk di singgasana.
+
+Itulah Aldrich.
+
+Lord Cedric segera membungkuk.
+
+"Salam hormat. Saya Cedric, utusan Kerajaan Valthera."
+
+Aldrich memandangnya.
+
+"Selamat datang di Nekropolis."
+
+Cedric mencoba mempertahankan ketenangannya.
+
+"Kerajaan kami ingin mengetahui siapa penguasa wilayah ini."
+
+"Saya Aldrich. Penguasa Nekropolis."
+
+"Apakah Anda berasal dari kerajaan lain?"
+
+Aldrich menjawab tanpa ragu.
+
+"Anggap saja begitu."
+
+Cedric kemudian menyampaikan tujuan kedatangannya.
+
+Kerajaan Valthera ingin menjalin hubungan diplomatik dan meminta agar Nekropolis tidak mengganggu wilayah mereka.
+
+Aldrich mendengarkan dengan tenang.
+
+"Selama kerajaan kalian tidak mengganggu wilayah kami, kami tidak memiliki alasan untuk menyerang."
+
+Cedric menghela napas lega.
+
+Namun, sebelum pergi, ia sempat melihat Seraphina yang berdiri di belakang Aldrich.
+
+Aura yang dikeluarkan wanita itu membuatnya merasa tidak nyaman.
+
+Ia menyadari bahwa sosok yang duduk di singgasana bukanlah satu-satunya makhluk berbahaya di tempat ini.''',
+      ),
+      NovelChapter(
+        title: 'BAYANGAN KEKAISARAN',
+        content:
+            '''Di sebelah timur benua Aetherion terdapat Kekaisaran Drakmor.
+
+Wilayah tersebut dikenal sebagai tempat tinggal berbagai ras naga dan makhluk bersisik.
+
+Kekaisaran itu dipimpin oleh Kaisar Vaelthar, seekor naga kuno yang mampu berubah menjadi manusia.
+
+Suatu hari, seorang penyihir kerajaan membawa laporan.
+
+"Yang Mulia, terdapat kekuatan baru di wilayah utara."
+
+Vaelthar membuka matanya.
+
+"Kekuatan baru?"
+
+"Benar. Sebuah kastil bernama Nekropolis. Kami menduga penguasanya adalah penyihir tingkat tinggi."
+
+Sang kaisar tersenyum.
+
+"Menarik."
+
+Ia kemudian berdiri.
+
+"Sudah lama tidak ada kekuatan baru yang muncul di benua ini."
+
+Penyihir tersebut menunduk.
+
+"Apakah kita perlu mengirim pasukan?"
+
+"Tidak. Kirim pengamat terlebih dahulu."
+
+Sementara itu, Aldrich menerima laporan dari Elowen.
+
+"Yang Mulia, terdapat energi sihir yang sangat besar dari arah timur."
+
+"Seberapa besar?"
+
+"Sulit dipastikan. Namun, energi itu jauh melampaui penyihir manusia biasa."
+
+Aldrich melihat peta.
+
+"Jadi, ada makhluk kuat lain di dunia ini."
+
+Elowen mengangguk.
+
+"Kemungkinan besar."
+
+Aldrich tidak merasa terlalu khawatir.
+
+Di dalam game, ia memiliki banyak kemampuan yang bahkan tidak pernah digunakan karena terlalu kuat.
+
+Namun, ia tetap tidak ingin meremehkan dunia ini.
+
+"Awasi wilayah timur. Jangan memulai konflik."''',
+      ),
+      NovelChapter(
+        title: 'PARA PEMBURU RAJA IBLIS',
+        illustration: 'assets/story_illustrations/raja_terakhir_dari_dunia_kelam_bab_08.png',
+        content: '''Di bagian selatan Aetherion berdiri Kota Suci Luminara.
+
+Kota tersebut merupakan pusat organisasi keagamaan terbesar di benua itu.
+
+Para pendetanya percaya bahwa dunia harus dilindungi dari makhluk kegelapan.
+
+Ketika kabar mengenai Nekropolis sampai ke telinga mereka, para pemimpin agama segera mengadakan pertemuan.
+
+"Kastil yang dipenuhi energi kegelapan tidak boleh dibiarkan begitu saja," ujar seorang pendeta.
+
+Seorang ksatria berjubah putih mengangguk.
+
+"Apakah kita akan mengirim pasukan?"
+
+Pemimpin organisasi tersebut menjawab.
+
+"Kirim kelompok penyelidik. Kita harus memastikan apakah penguasa kastil itu benar-benar ancaman."
+
+Beberapa hari kemudian, kelompok penyelidik tiba di dekat wilayah Nekropolis.
+
+Mereka membawa artefak suci yang dapat mendeteksi energi gelap.
+
+Namun, ketika artefak tersebut diarahkan ke kastil, alat itu justru retak.
+
+Salah satu ksatria mundur.
+
+"Apa yang terjadi?"
+
+Pemimpin kelompok itu memandang kastil dari kejauhan.
+
+"Ada sesuatu yang jauh lebih kuat daripada yang kita perkirakan."
+
+Di Nekropolis, Elowen melaporkan kejadian tersebut.
+
+"Yang Mulia, sepertinya ada organisasi keagamaan yang mulai memperhatikan kita."
+
+Aldrich menghela napas.
+
+"Sepertinya keberadaan kita tidak bisa dirahasiakan selamanya."''',
+      ),
+      NovelChapter(
+        title: 'PEMAIN YANG LAIN',
+        content: '''Pada suatu malam, Aldrich sedang memeriksa sistem permainan.
+
+Ia mencoba membuka daftar teman lama.
+
+Namun, seluruh nama pemain tidak lagi tersedia.
+
+Tiba-tiba sebuah notifikasi muncul.
+
+**[SYSTEM ALERT]**
+
+Peringatan!
+
+Terdeteksi keberadaan entitas dengan status pemain.
+
+Lokasi: Tidak diketahui.
+
+Aldrich berdiri dari kursinya.
+
+"Apa?"
+
+Ia membaca pesan tersebut berulang kali.
+
+Selama ini ia mengira hanya dirinya yang terjebak di dunia ini.
+
+Namun, sistem mengatakan ada entitas lain yang memiliki status pemain.
+
+Ia segera memanggil Elowen.
+
+"Periksa seluruh wilayah. Aku ingin mengetahui apakah ada seseorang yang memiliki kemampuan seperti pemain."
+
+Elowen membungkuk.
+
+"Baik, Yang Mulia."
+
+Sementara itu, jauh di sebuah reruntuhan kuno, seorang pria membuka matanya.
+
+Ia mengenakan zirah berwarna emas dan membawa pedang besar.
+
+Sebuah jendela sistem muncul di hadapannya.
+
+**[PLAYER STATUS]**
+
+Nama: Tidak diketahui
+
+Level: 100
+
+Ras: Celestial Knight
+
+Title: The First Hero
+
+Pria tersebut memandang langit.
+
+"Jadi, aku benar-benar sampai di dunia ini."
+
+Ia kemudian tersenyum.
+
+"Kalau begitu, mari kita lihat apakah pemain lain juga berhasil bertahan."''',
+      ),
+      NovelChapter(
+        title: 'RAJA DARI DUNIA KELAM',
+        content:
+            '''Sudah beberapa bulan sejak Aldrich terjebak di dunia Aetherion.
+
+Selama waktu tersebut, Nekropolis mulai dikenal oleh kerajaan-kerajaan di sekitarnya.
+
+Kerajaan Valthera menganggap mereka sebagai kekuatan misterius.
+
+Kekaisaran Drakmor mulai mengirim pengamat.
+
+Kota Suci Luminara menganggap Nekropolis sebagai ancaman yang harus diawasi.
+
+Namun, Aldrich tidak berniat menyerang siapa pun.
+
+Ia justru mulai membangun wilayahnya.
+
+Desa-desa di sekitar Nekropolis diberi perlindungan. Jalur perdagangan mulai dibuka. Para pengrajin dan penduduk yang bersedia bekerja sama diberi tempat tinggal.
+
+Aldrich menyadari bahwa membangun kerajaan jauh lebih rumit daripada menyelesaikan misi dalam game.
+
+Pada suatu hari, Valerian datang membawa laporan.
+
+"Yang Mulia, terdapat pasukan yang bergerak menuju wilayah utara."
+
+"Pasukan siapa?"
+
+"Kami belum mengetahui identitasnya. Namun, jumlah mereka cukup besar."
+
+Aldrich berdiri.
+
+"Apakah mereka mengancam desa-desa kita?"
+
+"Benar."
+
+Seraphina langsung maju.
+
+"Berikan izin kepada saya untuk menghancurkan mereka."
+
+Aldrich mengangkat tangannya.
+
+"Tunggu."
+
+Ia melihat peta wilayah.
+
+Jika pasukan tersebut dibiarkan, penduduk desa akan berada dalam bahaya.
+
+Namun, ia juga tidak ingin menimbulkan perang besar.
+
+"Valerian, kerahkan pasukan penjaga. Lindungi penduduk desa."
+
+"Baik, Yang Mulia."
+
+"Seraphina, ikut denganku."
+
+Seraphina tersenyum.
+
+"Seperti yang Anda perintahkan."
+
+Untuk pertama kalinya sejak tiba di dunia ini, Aldrich meninggalkan Nekropolis bersama para penjaganya.
+
+Di kejauhan, pasukan musuh mulai terlihat.
+
+Mereka terdiri dari ribuan prajurit yang mengenakan lambang kerajaan asing.
+
+Komandan mereka mengangkat pedang.
+
+"Siapa pun penguasa wilayah ini, keluarlah!"
+
+Aldrich berjalan ke depan.
+
+Tidak ada rasa takut di wajahnya.
+
+Ia mengangkat satu tangan.
+
+Sistem permainan muncul di hadapannya.
+
+**[SKILL AVAILABLE]**
+
+- Dark Dominion
+- Eternal Night
+- Abyssal Prison
+- Absolute Zero
+- World Destruction
+Aldrich memandang daftar kemampuan tersebut.
+
+Ia tahu beberapa skill itu memiliki kekuatan yang sangat besar.
+
+Namun, ia hanya membutuhkan satu kemampuan untuk menghentikan pasukan di hadapannya.
+
+"Dark Dominion."
+
+Tanah mulai bergetar.
+
+Bayangan hitam menyebar di sepanjang medan perang.
+
+Para prajurit terdiam ketika melihat sosok-sosok ksatria hitam muncul dari dalam tanah.
+
+Mereka bukan manusia.
+
+Mereka adalah pasukan penjaga Nekropolis.
+
+Komandan musuh kehilangan kata-kata.
+
+"Apa... makhluk-makhluk itu?"
+
+Aldrich melangkah maju.
+
+"Ini adalah wilayahku."
+
+Suaranya terdengar tenang, tetapi menggema di seluruh medan perang.
+
+"Selama kalian tidak mengganggu pendudukku, aku tidak memiliki alasan untuk menyerang."
+
+Tidak ada seorang pun yang berani menjawab.
+
+Pasukan musuh akhirnya mundur.
+
+Pertempuran berakhir tanpa kehancuran besar.
+
+Seraphina berdiri di samping Aldrich.
+
+"Yang Mulia, seluruh musuh telah pergi."
+
+Aldrich mengangguk.
+
+"Bagus. Pastikan penduduk desa tidak terluka."
+
+Namun, ketika ia hendak kembali, sebuah jendela sistem muncul.
+
+**[WORLD ANNOUNCEMENT]**
+
+Perhatian!
+
+Salah satu pemain telah mengungkapkan kekuatan uniknya.
+
+Nama pemain: Aldrich.
+
+Title baru diperoleh:
+
+**[THE DARK SOVEREIGN]**
+
+Aldrich menatap layar itu.
+
+"Jadi, sistem masih menganggapku sebagai pemain."
+
+Tiba-tiba muncul satu pesan lagi.
+
+**[PRIVATE MESSAGE]**
+
+Pengirim: Unknown Player
+
+"Sudah lama tidak bertemu, pemain terakhir Eclipse."
+
+Aldrich membeku.
+
+Ia membaca pesan itu sekali lagi.
+
+Siapa orang tersebut?
+
+Bagaimana ia mengetahui nama guild Eclipse?
+
+Dan yang paling penting...
+
+Apakah orang itu mengenalnya dari dunia sebelumnya?
+
+Aldrich memandang langit yang mulai gelap.
+
+Sepertinya, terjebak di dalam game hanyalah awal dari sesuatu yang jauh lebih besar.
+
+**BERSAMBUNG — SEASON 2**''',
+      ),
+    ],
+  ),
+  NovelStory(
+    title: 'Sebelum Kita Menjadi Asing',
+    assetSlugOverride: 'sebelum_kita_menjadi_asing',
+    coverAssetSlugOverride: 'sebelum_kita_menjadi_asing',
+    author: 'Penulis KisahKu',
     genre: 'Romansa • Slice of Life',
-    synopsis: 'Pemilik kedai roti kecil dan pelanggan yang selalu datang pukul enam belajar menghadapi perubahan hidup. Aroma roti, resep keluarga, dan percakapan sederhana mempertemukan mereka.',
+    synopsis: 'Raka, siswa pendiam yang menutup diri setelah masalah keluarganya, bertemu Alena yang pindah ke sekolahnya. Perhatian kecil dan waktu bersama perlahan membuat keduanya dekat, tetapi masa lalu dapat mengubah segalanya.',
     isVip: false,
     chapters: [
       NovelChapter(
-        title: 'Pelanggan Pertama',
-        content: '''Setiap pagi pukul enam, Nadin membuka kedai peninggalan ibunya. Pelanggan pertamanya selalu datang dengan jaket biru dan memesan roti kayu manis tanpa gula.
+        title: 'GADIS DI BANGKU DEKAT JENDELA',
+        content: '''Pagi itu, suasana kelas XI-2 masih cukup ramai.
 
-Namanya Dito, guru sekolah yang tak pernah terburu-buru. Suatu hari ia meninggalkan buku catatan tertukar dengan resep lama milik Nadin.''',
+Beberapa siswa sibuk mengobrol, sebagian mengerjakan tugas yang belum selesai, sementara yang lain hanya bermain ponsel. Di bangku paling belakang dekat jendela, Raka mendengarkan musik menggunakan earphone.
+
+"Rak!"
+
+Dimas menepuk bahunya.
+
+"Ada murid baru hari ini. Siapa tahu cantik."
+
+Raka kembali memasang earphone, tetapi pintu kelas terbuka. Wali kelas masuk bersama seorang siswi.
+
+"Anak-anak, hari ini kita kedatangan teman baru. Silakan perkenalkan diri."
+
+"Halo, semuanya. Namaku Alena Putri. Aku pindahan dari Bandung. Senang bisa berkenalan dengan kalian."
+
+Beberapa siswa menyambutnya. Dimas menyenggol Raka, sementara Alena melihat ke arah belakang kelas dan pandangan mereka sempat bertemu.
+
+Alena tersenyum. Raka hanya mengangguk singkat.
+
+Sepulang sekolah, hujan turun deras. Raka berdiri di depan gerbang dan tidak membawa payung. Alena berlari menghampirinya sambil membawa payung putih.
+
+"Rumahmu arah mana?"
+
+"Ke arah halte."
+
+"Sama. Bareng saja?"
+
+Mereka berjalan berdampingan. Awalnya hanya suara hujan yang memenuhi jalan, sampai Alena bertanya apakah Raka selalu pendiam.
+
+"Memangnya harus banyak bicara?"
+
+Alena tertawa.
+
+"Nggak juga."
+
+Di toko kecil di dekat jalan, Alena mengucapkan terima kasih karena Raka telah mengembalikan buku birunya yang tertinggal.
+
+Sebelum berlari pulang, Alena berkata, "Besok ngobrol lagi, ya."
+
+Raka menatapnya sebentar.
+
+"Kita juga sudah ngobrol."
+
+"Iya, tapi belum banyak."
+
+Alena tersenyum dan melambaikan tangan.
+
+Sesampainya di rumah, Raka menyimpan buku pelajaran dan membuka ponselnya. Ia membaca pesan Dimas, lalu melihat hujan yang masih turun.
+
+Entah kenapa, ia mulai berharap besok datang sedikit lebih cepat.
+
+*Kadang seseorang hadir tanpa kita rencanakan, dan kehadirannya perlahan mengubah banyak hal.*
+
+— AKHIR CHAPTER 1 —''',
       ),
       NovelChapter(
-        title: 'Resep yang Pudar',
-        content: '''Catatan itu berisi cerita murid-murid Dito, sementara resep Nadin terkena noda kopi. Ia mengembalikannya dan meminta maaf karena telah membuka halaman yang seharusnya pribadi.
+        title: 'PERPUSTAKAAN SAAT HUJAN',
+        content: '''Keesokan harinya, Raka datang lebih awal dari biasanya. Ia duduk di bangkunya sambil membaca buku pelajaran.
 
-Dito tidak marah; ia menawarkan membantu menyalin resep agar tidak hilang. Mereka bekerja bersama sebelum kedai dibuka.''',
+Alena datang dan menyapanya dengan ceria.
+
+"Selamat pagi!"
+
+"Pagi."
+
+"Kamu datang pagi juga?"
+
+"Memangnya kenapa?"
+
+"Biasanya orang yang duduk paling belakang datangnya paling akhir."
+
+"Itu stereotip."
+
+Alena tertawa.
+
+Hari itu Raka dan Alena mendapat tugas kelompok. Kebetulan, mereka berada dalam kelompok yang sama.
+
+"Sepulang sekolah kita ke perpustakaan, ya," kata Alena.
+
+Perpustakaan sekolah cukup sepi sore itu. Raka mencari bahan tugas di depan komputer, sementara Alena mencatat informasi di buku tulisnya.
+
+"Raka, kamu suka membaca?"
+
+"Tergantung bukunya."
+
+"Kalau novel?"
+
+"Kadang."
+
+Alena menyukai cerita tentang seseorang yang berusaha menemukan tempat untuk pulang.
+
+"Semua orang punya tempat yang ingin mereka tuju," katanya, "walaupun tidak semua orang bisa kembali ke sana."
+
+Ketika hujan turun, Raka mengeluarkan payung hitam dari tasnya.
+
+"Pakai saja."
+
+"Lalu kamu?"
+
+"Aku bisa menunggu."
+
+"Kalau begitu, kita tunggu bersama."
+
+Mereka duduk dalam kesunyian perpustakaan sampai Alena bertanya mengapa Raka jarang berkumpul dengan teman-temannya.
+
+"Mungkin aku lebih nyaman sendiri."
+
+Alena mengangguk.
+
+"Yang penting, jangan terlalu sering sendirian kalau sebenarnya kamu ingin ditemani."
+
+Ketika hujan reda, mereka berjalan pulang bersama.
+
+"Besok kita kerjakan tugas lagi, ya."
+
+Raka menghela napas.
+
+"Memangnya belum selesai?"
+
+"Belum. Kamu tadi kebanyakan diam."
+
+"Kamu banyak bicara."
+
+Alena tertawa.
+
+Sebelum berpisah di gerbang, ia berkata bahwa ia senang bisa mengenal Raka.
+
+"Begitu juga," jawab Raka.
+
+Malam itu, Raka menemukan secarik kertas kecil di antara halaman bukunya. Tulisan tangan Alena mengatakan agar ia tidak lupa istirahat.
+
+Raka menyimpan kertas itu.
+
+Ia belum menyadari bahwa seseorang yang dahulu dianggap sebagai teman sekelas mulai menjadi bagian penting dari hari-harinya.
+
+— AKHIR CHAPTER 2 —''',
       ),
       NovelChapter(
-        title: 'Roti Kayu Manis',
-        content: '''Nadin mencoba membuat roti pesanan Dito tanpa gula, tetapi hasilnya terlalu pahit. Dito bercerita bahwa ia membelinya untuk ibunya yang sedang mengurangi gula.
+        title: 'HAL-HAL KECIL TENTANGMU',
+        content: '''Sudah hampir dua minggu sejak Alena pindah ke sekolah Raka.
 
-Mereka mengubah resep dengan kayu manis dan apel. Roti baru itu disukai pelanggan, dan kedai terasa lebih ramai dari biasanya.''',
+Awalnya, Raka mengira kehadiran Alena hanya akan menjadi hal biasa. Namun, semakin hari, ia mulai terbiasa dengan suara gadis itu yang selalu menyapanya setiap pagi.
+
+"Raka!"
+
+Seperti biasa, Alena datang dengan senyum lebar.
+
+"Pagi."
+
+"Kamu sudah sarapan?"
+
+"Sudah."
+
+"Enak, ya. Aku belum."
+
+Raka membuka tasnya dan mengeluarkan sebuah roti.
+
+"Nih."
+
+Alena memandang roti itu.
+
+"Buat aku?"
+
+"Kalau nggak mau, balikin."
+
+Alena langsung mengambilnya.
+
+"Mau, dong. Makasih!"
+
+Dimas yang duduk di belakang mereka memperhatikan sambil tersenyum jahil.
+
+"Wah, sekarang sudah saling berbagi makanan."
+
+Raka menoleh.
+
+"Berisik."
+
+Alena hanya tertawa.
+
+Saat jam istirahat, mereka bertiga pergi ke kantin.
+
+Dimas sibuk bercerita tentang pertandingan sepak bola antarkelas, sementara Alena sesekali menanggapi.
+
+Raka lebih banyak mendengarkan.
+
+Namun, ketika Alena hendak mengambil minuman, Raka menyadari bahwa gadis itu sedang menghitung uang di dompetnya.
+
+"Kurang?" tanyanya.
+
+Alena menggeleng.
+
+"Nggak. Aku cuma mau hemat."
+
+Raka tidak bertanya lebih jauh.
+
+Setelah membeli minuman, mereka kembali ke kelas.
+
+Di perjalanan, Alena tiba-tiba bercerita.
+
+"Raka, kamu tahu nggak? Aku dulu punya kebiasaan menulis hal-hal kecil setiap hari."
+
+"Seperti apa?"
+
+"Misalnya, hari ini langitnya bagus, ada orang yang membantuku, atau aku menemukan makanan enak."
+
+"Kenapa ditulis?"
+
+"Supaya suatu hari nanti, kalau aku merasa hidupku buruk, aku bisa membaca kembali hal-hal baik yang pernah terjadi."
+
+Raka terdiam.
+
+"Berarti buku biru itu isinya seperti itu?"
+
+Alena mengangguk.
+
+"Iya. Tapi ada beberapa halaman yang nggak boleh dibaca orang lain."
+
+"Tenang. Aku nggak tertarik."
+
+Alena pura-pura cemberut.
+
+"Jahat banget."
+
+Mereka tertawa.
+
+Sore harinya, Raka pulang sendirian.
+
+Di tengah perjalanan, ia berhenti di sebuah toko alat tulis.
+
+Ia melihat sebuah buku kecil berwarna biru.
+
+Tanpa banyak berpikir, ia membelinya.
+
+Sesampainya di rumah, ia meletakkannya di meja belajar.
+
+Raka membuka halaman pertama dan menulis satu kalimat.
+
+*Hari ini, aku mulai terbiasa menunggu seseorang datang ke kelas.*
+
+Ia menutup buku itu.
+
+Kemudian menyadari sesuatu.
+
+Selama ini, ia selalu menganggap hari-harinya berjalan sama.
+
+Tetapi sekarang, ada seseorang yang membuat hari biasa terasa sedikit berbeda.
+
+**— Akhir Chapter 3 —**''',
       ),
       NovelChapter(
-        title: 'Surat dari Pemilik Gedung',
-        content: '''Pemilik gedung memberi tahu Nadin bahwa sewa akan naik setelah renovasi jalan. Ia tidak mampu membayar jumlah baru dan mulai mempertimbangkan menjual kedai.
+        title: 'SESEORANG DARI MASA LALU',
+        content:
+            '''Pagi itu, suasana sekolah terlihat lebih ramai dari biasanya.
 
-Dito mengajak warga membuat pasar kecil di halaman sekolah. Nadin ragu menerima bantuan, takut kedai berubah menjadi tanggung jawab orang lain.''',
+Raka sedang berjalan menuju kelas ketika seseorang memanggil namanya.
+
+"Raka?"
+
+Ia berhenti.
+
+Seorang gadis berdiri beberapa langkah di depannya.
+
+Rambutnya sebahu dan wajahnya terlihat tidak asing.
+
+"Nadya?"
+
+Gadis itu tersenyum.
+
+"Lama nggak ketemu."
+
+Nadya adalah teman lama Raka ketika masih SMP. Mereka pernah sangat dekat, tetapi hubungan mereka perlahan renggang setelah suatu masalah terjadi.
+
+"Ngapain di sini?" tanya Raka.
+
+"Aku sekarang sekolah di sini. Baru pindah minggu lalu."
+
+Raka mengangguk.
+
+"Oh."
+
+Nadya tertawa kecil.
+
+"Kamu masih sama seperti dulu."
+
+Sebelum Raka sempat menjawab, Alena datang dari belakang.
+
+"Raka!"
+
+Alena menghampiri mereka.
+
+Namun, ia berhenti ketika melihat Nadya.
+
+"Oh, maaf. Aku mengganggu?"
+
+"Nggak," jawab Raka. "Ini Nadya, teman lama."
+
+Nadya tersenyum kepada Alena.
+
+"Halo. Kamu?"
+
+"Alena."
+
+Mereka berjabat tangan.
+
+Sejak kedatangan Nadya, suasana di antara Raka dan Alena sedikit berubah.
+
+Nadya sering mengajak Raka berbicara. Mereka terkadang membahas kenangan masa SMP yang tidak diketahui Alena.
+
+Suatu hari, ketika mereka sedang berada di kantin, Nadya mengatakan sesuatu.
+
+"Rak, kamu masih ingat tempat yang dulu sering kita kunjungi?"
+
+"Yang dekat taman?"
+
+"Iya. Kapan-kapan ke sana lagi, yuk."
+
+Alena yang duduk di samping Raka hanya diam.
+
+Dimas mencoba mengalihkan pembicaraan.
+
+"Eh, tugas matematika sudah selesai belum?"
+
+Namun, Alena terlihat kurang bersemangat.
+
+Sepulang sekolah, Raka menemukan Alena duduk sendirian di bangku taman.
+
+"Kamu belum pulang?"
+
+Alena menggeleng.
+
+Raka duduk di sebelahnya.
+
+"Kamu kenapa?"
+
+"Nggak apa-apa."
+
+Raka mengenali jawaban itu.
+
+"Kalau nggak apa-apa, biasanya kamu nggak diam seperti ini."
+
+Alena tersenyum tipis.
+
+"Aku cuma merasa sedikit aneh."
+
+"Aneh bagaimana?"
+
+"Kamu punya banyak cerita dengan Nadya. Sementara aku baru mengenalmu beberapa minggu."
+
+Raka terdiam.
+
+"Dia memang teman lama."
+
+"Aku tahu."
+
+Alena berdiri.
+
+"Sudahlah. Aku pulang dulu."
+
+Raka ingin mengatakan sesuatu, tetapi tidak menemukan kata yang tepat.
+
+Ia hanya melihat Alena berjalan menjauh.
+
+Untuk pertama kalinya, Raka merasa bahwa ada sesuatu yang tidak bisa diselesaikan hanya dengan diam.
+
+**— Akhir Chapter 4 —**''',
       ),
       NovelChapter(
-        title: 'Pasar Hari Minggu',
-        content: '''Pasar kecil dipenuhi murid dan keluarga. Nadin menjual roti, sementara Dito mengadakan kelas membaca untuk anak-anak.
+        title: 'HARI YANG INGIN DIULANG',
+        content: '''Hari Sabtu tiba.
 
-Seorang mantan pelanggan memberi tahu bahwa ibunya pernah membantu mendirikan pasar yang sama. Nadin mulai melihat kedai sebagai bagian dari lingkungan, bukan usaha yang harus ia tanggung sendiri.''',
+Raka menerima pesan dari Alena pada pagi hari.
+
+**Alena:** "Hari ini kamu sibuk nggak?"
+
+**Raka:** "Kenapa?"
+
+**Alena:** "Mau minta ditemani ke toko buku. Boleh?"
+
+Raka berpikir sebentar.
+
+**Raka:** "Jam berapa?"
+
+**Alena:** "Jam 10."
+
+**Raka:** "Oke."
+
+Pukul sepuluh tepat, Raka sudah berada di depan toko buku.
+
+Tidak lama kemudian, Alena datang.
+
+"Maaf, lama?"
+
+"Nggak. Baru datang."
+
+Alena tersenyum.
+
+"Kalau begitu, ayo."
+
+Mereka masuk ke toko buku.
+
+Alena langsung menuju bagian novel, sementara Raka berjalan mengikutinya.
+
+"Menurutmu, cerita yang bagus itu seperti apa?" tanya Alena.
+
+"Yang akhirnya jelas."
+
+Alena tertawa.
+
+"Berarti kamu nggak suka cerita yang menggantung?"
+
+"Nggak."
+
+"Aku justru suka cerita yang akhirnya terbuka. Karena kita bisa membayangkan sendiri apa yang terjadi setelahnya."
+
+Raka mengambil sebuah buku dari rak.
+
+"Kalau semua orang membayangkan akhir yang berbeda, berarti nggak ada yang benar."
+
+Alena tersenyum.
+
+"Memangnya hidup harus selalu punya jawaban yang benar?"
+
+Raka tidak menjawab.
+
+Setelah membeli beberapa buku, mereka berjalan menuju taman kota.
+
+Mereka duduk di bangku panjang sambil menikmati suasana sore.
+
+Alena membuka salah satu bukunya.
+
+"Raka."
+
+"Hm?"
+
+"Menurutmu, orang bisa berubah karena seseorang?"
+
+"Sepertinya bisa."
+
+"Kalau kamu?"
+
+Raka menatap langit.
+
+"Mungkin."
+
+Alena tersenyum.
+
+"Aku juga."
+
+Mereka terdiam cukup lama.
+
+Kemudian Alena membuka tasnya dan mengeluarkan sebuah kamera kecil.
+
+"Ayo foto."
+
+"Buat apa?"
+
+"Buat kenangan."
+
+Raka akhirnya berdiri di sampingnya.
+
+Alena mengambil beberapa foto.
+
+Pada foto terakhir, Raka terlihat sedang tertawa kecil karena Alena membuat ekspresi lucu.
+
+"Bagus!" ujar Alena.
+
+"Jangan disebarkan."
+
+"Kenapa?"
+
+"Memalukan."
+
+Alena tertawa.
+
+Sebelum pulang, mereka berhenti di depan halte.
+
+Alena memandang foto di kameranya.
+
+"Raka, hari ini menyenangkan."
+
+Raka mengangguk.
+
+"Iya."
+
+"Aku harap kita bisa melakukan ini lagi."
+
+Raka menatapnya.
+
+"Kalau kamu mau, kita bisa."
+
+Alena tersenyum.
+
+Hari itu mungkin hanya sebuah hari Sabtu biasa bagi orang lain.
+
+Namun, bagi mereka, hari itu menjadi salah satu kenangan yang ingin diulang.
+
+**— Akhir Chapter 5 —**''',
       ),
       NovelChapter(
-        title: 'Kue yang Gagal',
-        content: '''Pesanan besar untuk acara sekolah gagal karena oven tua berhenti bekerja. Nadin panik, tetapi Dito mengajak para murid membantu membentuk roti kecil dengan tangan.
+        title: 'RAHASIA YANG DISEMBUNYIKAN',
+        content: '''Senin pagi, Alena tidak datang ke sekolah.
 
-Mereka menyelesaikan pesanan tepat waktu. Kepala sekolah menawarkan pembayaran yang lebih baik dan memperkenalkan Nadin kepada koperasi warga.''',
+Raka awalnya tidak terlalu memikirkannya.
+
+Namun, hingga jam pelajaran kedua, kursi Alena masih kosong.
+
+Ia mencoba mengirim pesan.
+
+**Raka:** "Kamu nggak masuk?"
+
+Tidak ada balasan.
+
+Saat istirahat, Raka bertanya kepada Nadia.
+
+"Alena kenapa?"
+
+Nadia terlihat ragu.
+
+"Kamu belum tahu?"
+
+"Tahu apa?"
+
+Nadia menunduk.
+
+"Alena mungkin akan pindah sekolah lagi."
+
+Raka terdiam.
+
+"Apa?"
+
+"Orang tuanya sedang mengalami masalah. Ayahnya bekerja di luar kota, sementara ibunya ingin kembali ke Bandung."
+
+"Kenapa dia nggak pernah cerita?"
+
+Nadia menghela napas.
+
+"Karena dia nggak mau orang lain merasa kasihan."
+
+Raka tidak berkata apa-apa.
+
+Sore harinya, Raka menerima pesan dari Alena.
+
+**Alena:** "Besok kamu bisa ketemu aku?"
+
+**Raka:** "Bisa. Kenapa?"
+
+**Alena:** "Ada yang mau aku ceritakan."
+
+Keesokan harinya, mereka bertemu di taman sekolah.
+
+Alena duduk sambil memegang buku birunya.
+
+"Aku dengar dari Nadia kamu mungkin pindah," kata Raka.
+
+Alena menunduk.
+
+"Iya."
+
+"Kenapa nggak cerita?"
+
+"Aku belum yakin."
+
+Raka menarik napas.
+
+"Sejak kapan?"
+
+"Sejak sebelum aku pindah ke sekolah ini."
+
+Alena kemudian menjelaskan bahwa orang tuanya sudah lama memiliki masalah. Kepindahannya ke kota tersebut sebenarnya hanya sementara.
+
+Ia tidak tahu apakah akan tetap tinggal atau kembali ke Bandung.
+
+"Aku takut kalau terlalu dekat dengan seseorang, nanti harus berpisah lagi," ujar Alena.
+
+Raka memandangnya.
+
+"Jadi selama ini kamu sengaja menjaga jarak?"
+
+Alena mengangguk pelan.
+
+"Aku nggak mau membuat siapa pun sedih."
+
+Raka menunduk sebentar.
+
+"Menurutku, kamu nggak bisa mengatur semuanya."
+
+Alena menatapnya.
+
+"Kadang, sesuatu memang harus berubah. Tapi bukan berarti semua kenangan harus dilupakan."
+
+Mata Alena mulai berkaca-kaca.
+
+"Raka, aku takut."
+
+Raka tidak langsung menjawab.
+
+Ia hanya duduk di sampingnya.
+
+"Kamu nggak harus menghadapi semuanya sendirian."
+
+Untuk pertama kalinya, Alena tidak berusaha menyembunyikan kesedihannya.
+
+**— Akhir Chapter 6 —**''',
       ),
       NovelChapter(
-        title: 'Hari Tanpa Kedai',
-        content: '''Nadin jatuh sakit setelah bekerja tanpa istirahat. Dito menutup kedai sehari dan membagikan roti yang tersisa kepada tetangga.
+        title: 'KITA MULAI BERUBAH',
+        content: '''Sejak percakapan di taman, hubungan Raka dan Alena menjadi sedikit berbeda.
 
-Saat pulih, Nadin marah karena merasa keputusan itu diambil tanpa izin. Dito meminta maaf dan mereka sepakat tidak menyamakan perhatian dengan hak mengatur.''',
+Mereka masih berbicara, tetapi tidak sesering sebelumnya.
+
+Alena mulai sibuk mengurus kepindahannya. Sementara Raka berusaha memahami situasi tanpa terlalu banyak bertanya.
+
+Namun, suatu hari, sebuah kesalahpahaman terjadi.
+
+Saat jam istirahat, Raka mendengar percakapan Nadya dan Alena di dekat kelas.
+
+"Jadi, kamu memang akan kembali ke Bandung?"
+
+"Iya. Sepertinya begitu."
+
+"Sudah bicara dengan Raka?"
+
+Alena menggeleng.
+
+"Belum. Aku belum tahu bagaimana mengatakannya."
+
+Raka yang mendengar percakapan itu memilih pergi.
+
+Ia merasa Alena kembali menyembunyikan sesuatu darinya.
+
+Sore harinya, Alena menghampiri Raka.
+
+"Kamu kenapa akhir-akhir ini?"
+
+"Nggak kenapa-kenapa."
+
+"Kamu menghindariku?"
+
+Raka menutup buku yang sedang dibacanya.
+
+"Kalau kamu memang mau pindah, kenapa nggak bilang?"
+
+Alena terdiam.
+
+"Aku belum tahu tanggalnya."
+
+"Tapi kamu sudah memutuskan."
+
+"Aku cuma belum yakin bagaimana menjelaskannya."
+
+Raka menghela napas.
+
+"Kenapa selalu begitu?"
+
+"Begitu bagaimana?"
+
+"Kamu selalu memutuskan semuanya sendiri, lalu baru memberitahuku ketika semuanya sudah terlambat."
+
+Alena menunduk.
+
+"Aku nggak bermaksud begitu."
+
+"Tapi aku juga nggak tahu harus bagaimana."
+
+Suasana menjadi sunyi.
+
+Alena kemudian berkata pelan.
+
+"Maaf."
+
+Ia berjalan meninggalkan kelas.
+
+Hari-hari berikutnya menjadi terasa canggung.
+
+Dimas memperhatikan perubahan sikap Raka.
+
+"Lu kenapa sama Alena?"
+
+"Nggak ada."
+
+"Jangan bohong. Biasanya dia selalu nyamperin lu."
+
+Raka diam.
+
+Dimas menghela napas.
+
+"Rak, kalau ada masalah, selesaikan. Jangan cuma diam dan berharap semuanya membaik sendiri."
+
+Raka tahu Dimas benar.
+
+Namun, ia masih belum menemukan cara untuk memperbaiki keadaan.
+
+Sementara itu, Alena mulai mengemasi barang-barangnya di rumah.
+
+Di dalam sebuah kotak, ia menemukan foto mereka saat berada di taman kota.
+
+Ia memandang foto tersebut cukup lama.
+
+Kemudian menyimpannya di dalam buku biru.
+
+Mungkin, suatu hari nanti, foto itu akan menjadi pengingat tentang seseorang yang pernah membuat hari-harinya lebih menyenangkan.
+
+**— Akhir Chapter 7 —**''',
       ),
       NovelChapter(
-        title: 'Resep Ibu',
-        content: '''Nadin menemukan surat ibunya terselip di buku resep. Ibunya berharap Nadin berani mengubah kedai, bukan sekadar mempertahankan semuanya seperti dulu.
+        title: 'SURAT YANG TIDAK PERNAH DIKIRIM',
+        content: '''Hari Jumat, Raka menemukan sebuah amplop putih di dalam laci mejanya.
 
-Ia membaca surat itu bersama Dito dan menyadari rasa rindu sering membuatnya takut mencoba hal baru.''',
+Tidak ada nama pengirim.
+
+Namun, ketika membukanya, ia langsung mengenali tulisan tangan tersebut.
+
+Itu tulisan Alena.
+
+Di dalamnya terdapat beberapa lembar kertas.
+
+Raka mulai membaca.
+
+*Raka.*
+
+*Aku nggak tahu apakah kamu akan membaca surat ini atau tidak.*
+
+*Aku ingin meminta maaf karena tidak menceritakan semuanya sejak awal.*
+
+*Aku tahu kamu mungkin kecewa. Tapi sebenarnya aku juga takut.*
+
+*Sejak pindah ke sekolah ini, aku bertemu banyak orang baru. Salah satunya kamu.*
+
+*Awalnya aku hanya ingin menjalani hari-hariku seperti biasa. Tapi ternyata, ada banyak hal kecil yang membuatku bahagia.*
+
+*Percakapan kita di perpustakaan, perjalanan pulang saat hujan, dan hari ketika kita pergi ke toko buku.*
+
+*Aku nggak tahu apakah kamu menganggap semua itu penting.*
+
+*Tapi bagiku, semuanya adalah kenangan yang berharga.*
+
+*Terima kasih sudah menjadi bagian dari hari-hariku.*
+
+*Alena.*
+
+Raka menutup surat tersebut.
+
+Ia menatap bangku kosong di depan kelas.
+
+Alena tidak masuk hari itu.
+
+Sepulang sekolah, Raka menemui Dimas.
+
+"Dim, kamu tahu Alena di mana?"
+
+"Katanya lagi mengurus kepindahan."
+
+"Dia sudah tahu kapan pergi?"
+
+Dimas menggeleng.
+
+"Nggak tahu. Tapi kayaknya minggu depan."
+
+Raka terdiam.
+
+Ia menggenggam surat di tangannya.
+
+"Menurut lu, gue harus gimana?"
+
+Dimas menepuk bahunya.
+
+"Temui dia. Jangan sampai lu menyesal karena nggak pernah menyampaikan apa yang sebenarnya lu rasakan."
+
+Malam harinya, Raka membuka buku biru yang dibelinya beberapa minggu lalu.
+
+Ia membaca tulisan-tulisannya sendiri.
+
+Kemudian, ia membuka halaman kosong.
+
+*Hari ini aku menerima surat dari seseorang.*
+
+*Aku baru menyadari bahwa selama ini aku terlalu sibuk memikirkan bagaimana caranya agar seseorang tidak pergi, sampai lupa mengatakan bahwa kehadirannya sangat berarti.*
+
+Raka menutup buku itu.
+
+Besok, ia memutuskan akan menemui Alena.
+
+Apa pun yang terjadi, ia tidak ingin membiarkan semuanya berakhir hanya karena mereka tidak berani berbicara.
+
+**— Akhir Chapter 8 —**''',
       ),
       NovelChapter(
-        title: 'Tawaran di Kota',
-        content: '''Dito menerima tawaran mengajar di sekolah kota selama satu semester. Ia belum menjawab karena ibunya dan murid-muridnya masih membutuhkan dukungan.
+        title: 'SEBELUM PERPISAHAN',
+        content: '''Pagi itu, Raka datang ke sekolah lebih awal.
 
-Nadin mendorongnya mengambil kesempatan, tetapi ia khawatir kedai akan kehilangan pelanggan pukul enam. Dito berjanji datang kembali setiap akhir pekan.''',
+Ia membawa sebuah buku kecil berwarna biru.
+
+Ketika sampai di kelas, ia melihat Alena sedang duduk sendirian.
+
+"Alena."
+
+Gadis itu menoleh.
+
+"Raka?"
+
+Raka menghampirinya.
+
+"Bisa bicara sebentar?"
+
+Alena mengangguk.
+
+Mereka berjalan menuju taman belakang sekolah.
+
+Raka menyerahkan buku kecil yang dibawanya.
+
+"Apa ini?" tanya Alena.
+
+"Buka saja."
+
+Alena membuka halaman pertama.
+
+Di sana tertulis beberapa catatan kecil.
+
+*Hari pertama Alena datang ke kelas.*
+
+*Hari ketika dia meminjam payungku.*
+
+*Hari ketika kami mengerjakan tugas di perpustakaan.*
+
+*Hari ketika dia tertawa karena fotoku terlihat aneh.*
+
+Alena terus membalik halaman.
+
+Ia mulai tersenyum.
+
+"Ini buku harian?"
+
+Raka mengangguk.
+
+"Kurang lebih."
+
+Alena membaca halaman terakhir.
+
+*Terima kasih sudah datang ke dalam hidupku. Aku nggak tahu berapa lama kita akan saling mengenal. Tapi aku senang pernah bertemu denganmu.*
+
+Alena menutup buku tersebut.
+
+"Raka..."
+
+"Aku nggak tahu harus mengatakan apa. Tapi aku nggak mau kamu berpikir bahwa kepergianmu membuat semua yang pernah kita lakukan menjadi sia-sia."
+
+Alena terdiam.
+
+"Aku juga senang mengenalmu."
+
+Raka menarik napas.
+
+"Aku suka menghabiskan waktu bersamamu. Dan sejujurnya, aku nggak ingin semuanya berakhir."
+
+Alena tersenyum kecil.
+
+"Aku juga nggak ingin."
+
+Untuk beberapa saat, mereka hanya saling memandang.
+
+Kemudian Alena mengatakan sesuatu.
+
+"Aku akan kembali ke Bandung hari Minggu."
+
+Raka terdiam.
+
+"Secepat itu?"
+
+Alena mengangguk.
+
+"Ibu sudah mengurus semuanya."
+
+Raka menunduk.
+
+"Kalau begitu, aku akan mengantarmu."
+
+Alena tersenyum.
+
+"Terima kasih."
+
+Hari terakhir Alena di sekolah tiba.
+
+Teman-teman sekelas mengadakan acara kecil untuknya.
+
+Dimas memberikan hadiah berupa buku catatan, sementara Nadia memberikan foto mereka bersama.
+
+Raka hanya berdiri di dekat jendela.
+
+Alena menghampirinya.
+
+"Raka."
+
+"Hm?"
+
+"Jangan terlalu sering menyendiri, ya."
+
+Raka tersenyum tipis.
+
+"Kamu juga jangan lupa makan."
+
+Alena tertawa.
+
+"Masih saja."
+
+Bel pulang berbunyi.
+
+Mereka berjalan bersama menuju gerbang.
+
+Tidak banyak kata yang terucap.
+
+Namun, keduanya tahu bahwa hari itu akan menjadi salah satu kenangan yang sulit dilupakan.
+
+**— Akhir Chapter 9 —**''',
       ),
       NovelChapter(
-        title: 'Papan Menu Baru',
-        content: '''Nadin memasang menu baru dengan resep ibunya dan ide pelanggan. Ia menambahkan pilihan roti kecil agar harga tetap terjangkau.
+        title: 'JIKA SUATU HARI KITA BERTEMU LAGI',
+        illustration:
+            'assets/story_illustrations/sebelum_kita_menjadi_asing_bab_10.png',
+        content: '''[Sunset Farewell: An Anime Couple's Moment at the Train Station](https://images.openai.com/static-rsc-4/aWbpYwXv33SxOa7smg3haOlc4wJc_MRrfDcxyPIMtKaafMMT9Iga9ZVUzGWbr_fbTaXMp2ZBTtkgxbgAceq_b3RrIgQD321Yl857Ertlw0qZzpi0u_C7tQIoiI87hjxbpghlADREQHnUpvWKabiIi0RqkQUZ8eGNtU7QdTpTu2M?purpose=inline)
 
-Seorang kritikus kuliner datang tanpa pemberitahuan. Roti sederhana Nadin mendapat pujian karena terasa seperti rumah.''',
-      ),
-      NovelChapter(
-        title: 'Jarak Pagi',
-        content: '''Dito berangkat mengajar ke kota dan kedai terasa sunyi pukul enam. Nadin memutuskan membuka kelas membuat roti untuk anak-anak di pasar Minggu.
+[art.alphacoders.com](https://art.alphacoders.com/arts/view/137650?utm_source=chatgpt.com)
 
-Ia menerima pesan suara dari Dito setiap pagi. Percakapan mereka berubah, tetapi tetap menjadi bagian dari rutinitas.''',
-      ),
-      NovelChapter(
-        title: 'Koperasi Warga',
-        content: '''Koperasi menawarkan pinjaman kecil untuk memperbaiki oven dan menahan kenaikan sewa. Nadin membaca semua ketentuan bersama warga sebelum menandatangani.
+Hari Minggu.
 
-Mereka menyusun jadwal kerja agar kedai tidak bergantung pada satu orang. Untuk pertama kalinya, Nadin merasa usaha itu memiliki banyak tangan yang menjaganya.''',
-      ),
-      NovelChapter(
-        title: 'Kepulangan Dito',
-        content: '''Dito pulang untuk libur singkat dan menemukan kedai berubah dengan mural karya murid-murid. Ia senang, namun diam-diam merasa tak lagi dibutuhkan.
+Stasiun kereta dipenuhi orang-orang yang akan melakukan perjalanan.
 
-Nadin mengatakan kedai tumbuh karena ia berani pergi, sama seperti Dito. Mereka tertawa, lalu membicarakan masa depan dengan lebih jujur.''',
-      ),
-      NovelChapter(
-        title: 'Roti untuk Ibu',
-        content: '''Ibu Dito datang ke kedai dan mencoba resep kayu manis tanpa gula. Ia mengenali rasa yang pernah dibuat suaminya dan membagikan kisah keluarga kepada Nadin.
+Raka berdiri di dekat peron sambil memegang sebuah kantong kecil.
 
-Dito terkejut melihat ibunya mulai menikmati sarapan bersama orang lain. Ia berterima kasih kepada Nadin tanpa menjadikan kebaikannya sebagai utang.''',
-      ),
-      NovelChapter(
-        title: 'Tawaran Membeli',
-        content: '''Pemilik gedung menawarkan menjual ruko kepada Nadin, tetapi harganya terlalu tinggi. Warga mengusulkan membeli bersama sebagai koperasi, agar tempat itu tidak hilang.
+Tidak lama kemudian, Alena datang bersama ibunya.
 
-Nadin takut kehilangan kendali atas kedai. Mereka menyusun perjanjian yang memastikan resep dan ruang usaha tetap dikelola oleh dirinya.''',
-      ),
-      NovelChapter(
-        title: 'Keputusan Bersama',
-        content: '''Rapat warga berlangsung panjang. Nadin menjelaskan risiko dan pembagian tanggung jawab, sementara Dito mendengarkan tanpa mencoba memutuskan untuknya.
+"Kamu benar-benar datang," ujar Alena.
 
-Akhirnya koperasi menyetujui pembelian bersama. Nadin menjadi pengelola kedai dengan kontrak jelas dan hak yang disepakati semua pihak.''',
-      ),
-      NovelChapter(
-        title: 'Semester Terakhir',
-        content: '''Dito menyelesaikan semester di kota dan menerima tawaran tetap, tetapi memilih mengajar bergantian di dua sekolah. Jadwalnya padat, namun ia ingin dekat dengan keluarganya.
+"Kan sudah janji."
 
-Nadin mendukung keputusan itu dan menyesuaikan jam kelas roti. Mereka mulai belajar menyusun hidup tanpa meminta salah satu berhenti berkembang.''',
-      ),
-      NovelChapter(
-        title: 'Resep untuk Semua',
-        content: '''Kedai mengadakan acara berbagi resep, setiap warga membawa satu hidangan keluarga. Nadin menulis semua kisah di buku baru agar resep tidak hanya tersimpan di rumah.
+Alena tersenyum.
 
-Dito membacakan cerita muridnya tentang aroma roti pagi. Nadin menambahkan halaman kosong untuk cerita yang belum mereka alami.''',
-      ),
-      NovelChapter(
-        title: 'Pukul Enam Bersama',
-        content: '''Setahun kemudian, Dito tetap menjadi pelanggan pertama, tetapi kini ia datang bersama ibunya. Nadin menyajikan roti kayu manis yang telah disempurnakan.
+Mereka berdiri di dekat bangku tunggu.
 
-Mereka tidak lagi menunggu kesempatan sempurna untuk membicarakan perasaan. Di antara aroma roti hangat, mereka memutuskan menjalani hubungan pelan-pelan, setara, dan jujur.''',
-      ),
-      NovelChapter(
-        title: 'Kedai yang Menyala',
-        content: '''Kedai Pukul Enam menjadi tempat warga berbagi kabar dan belajar membuat roti. Oven baru menyala setiap pagi, bukan karena Nadin bekerja sendirian, tetapi karena banyak orang ikut menjaga.
+Raka menyerahkan kantong kecil tersebut.
 
-Dito menutup buku catatan lamanya dan membantu menata meja. Pukul enam bukan lagi penanda kesepian, melainkan awal hari yang mereka pilih bersama.''',
+"Ini buat kamu."
+
+Alena membukanya.
+
+Di dalamnya terdapat sebuah gantungan kunci berbentuk buku kecil.
+
+"Lucu banget."
+
+"Katanya kamu suka buku."
+
+Alena tertawa kecil.
+
+"Aku suka."
+
+Beberapa menit kemudian, pengumuman keberangkatan terdengar.
+
+Alena harus segera masuk.
+
+Ia menatap Raka.
+
+"Sepertinya aku harus pergi."
+
+Raka mengangguk.
+
+"Hati-hati di jalan."
+
+Alena memegang buku biru pemberian Raka.
+
+"Aku akan menyimpan ini."
+
+"Jangan sampai hilang."
+
+"Nggak akan."
+
+Mereka terdiam.
+
+Alena kemudian berkata.
+
+"Raka, boleh aku minta satu hal?"
+
+"Apa?"
+
+"Jangan berhenti menulis."
+
+Raka tersenyum.
+
+"Kenapa?"
+
+"Karena aku ingin suatu hari nanti membaca cerita tentang apa saja yang terjadi setelah aku pergi."
+
+Raka mengangguk.
+
+"Kalau begitu, kamu juga harus tetap menulis."
+
+Alena tersenyum.
+
+"Iya."
+
+Sebelum masuk, Alena menoleh sekali lagi.
+
+"Raka."
+
+"Hm?"
+
+"Terima kasih untuk semuanya."
+
+Raka mengangkat tangannya sedikit.
+
+"Sampai bertemu lagi, Alena."
+
+Alena membalas lambaian tangannya.
+
+Kemudian ia pergi bersama ibunya.
+
+Raka tetap berdiri di tempatnya sampai kereta mulai bergerak menjauh.
+
+Ia tidak tahu kapan mereka akan bertemu lagi.
+
+Namun, untuk pertama kalinya, ia tidak merasa bahwa sebuah perpisahan harus selalu menjadi akhir dari segalanya.
+
+**Enam bulan kemudian.**
+
+Raka duduk di bangku dekat jendela kelasnya.
+
+Hari-harinya mulai kembali seperti biasa.
+
+Ia masih berteman dengan Dimas. Nadya juga sesekali mengajaknya berbicara.
+
+Namun, ada satu kebiasaan baru yang tidak pernah ia tinggalkan.
+
+Menulis.
+
+Setiap malam, ia selalu mencatat hal-hal kecil yang terjadi dalam hidupnya.
+
+Suatu sore, ketika sedang berjalan pulang, ponselnya berbunyi.
+
+Sebuah pesan masuk.
+
+**Alena:**
+
+"Halo, Raka. Apa kabar?"
+
+Raka berhenti berjalan.
+
+Ia membaca pesan tersebut sekali lagi.
+
+Kemudian membalas.
+
+**Raka:**
+
+"Aku baik. Kamu bagaimana?"
+
+Tidak lama kemudian, balasan datang.
+
+**Alena:**
+
+"Aku juga baik. Ternyata aku masih menyimpan foto kita waktu di taman."
+
+Raka membuka galeri ponselnya.
+
+Foto yang sama masih ada di sana.
+
+**Raka:**
+
+"Aku juga masih punya."
+
+**Alena:**
+
+"Suatu hari nanti, kalau ada kesempatan, kita harus pergi ke toko buku lagi."
+
+Raka tersenyum.
+
+**Raka:**
+
+"Iya. Kali ini jangan sampai kehujanan."
+
+Alena mengirimkan emoji tertawa.
+
+Raka memasukkan ponselnya ke dalam saku.
+
+Ia kemudian membuka buku kecil berwarna biru miliknya.
+
+Pada halaman terakhir, ia menulis:
+
+*Ada orang yang datang untuk tinggal, ada pula yang datang hanya untuk mengajarkan sesuatu.*
+
+*Aku tidak tahu bagaimana akhir cerita kami.*
+
+*Tapi jika suatu hari nanti kami bertemu lagi, aku ingin menyapanya dengan senyum yang sama seperti hari pertama.*
+
+*Karena bagaimanapun juga, dia pernah menjadi bagian paling indah dari hari-hariku.*
+
+Raka menutup buku tersebut.
+
+Langit sore perlahan berubah jingga.
+
+Dan untuk pertama kalinya, ia tidak lagi takut dengan sesuatu yang disebut perpisahan.
+
+Karena ia akhirnya memahami bahwa beberapa orang mungkin tidak selalu berada di samping kita, tetapi kenangan tentang mereka akan tetap tinggal.
+
+**TAMAT — SEASON 1**''',
       ),
     ],
   ),
   NovelStory(
-    title: 'Radio dari Tahun Depan',
-    author: 'Raka Nirmala',
-    genre: 'Fiksi Ilmiah • Misteri',
-    synopsis: 'Penyiar radio malam menerima siaran dari dirinya sendiri satu tahun ke depan. Pesan-pesan itu menuntunnya mencegah bencana, tetapi setiap perubahan mengubah masa depan orang terdekatnya.',
+    title: 'Seribu Musim untuk Memahami Manusia',
+    assetSlugOverride: 'seribu_musim_untuk_memahami_manusia',
+    coverAssetSlugOverride: 'seribu_musim_untuk_memahami_manusia',
+    author: 'Penulis KisahKu',
+    genre: 'Fantasy • Drama • Petualangan',
+    synopsis: 'Seratus tahun setelah Raja Iblis dikalahkan, elf penyihir Elaria menghadiri pemakaman Pahlawan Fajar Arven dan menyadari bahwa ia tidak pernah memahami kehidupan manusia. Ia memulai perjalanan untuk mempelajari arti waktu dan perpisahan.',
     isVip: false,
     chapters: [
       NovelChapter(
-        title: 'Frekuensi Asing',
-        content: '''Malam pertama setelah pemancar diperbaiki, Seno menangkap suara perempuan yang menyebut namanya. Suara itu mengaku berasal dari satu tahun di masa depan.
+        title: 'SETELAH SANG RAJA IBLIS MATI',
+        content: '''Lima puluh tahun telah berlalu sejak Raja Iblis dikalahkan.
 
-Ia mengira siaran itu lelucon sampai suara tersebut menyebut lagu yang belum diputar dan menyuruhnya mematikan pemancar sebelum pukul dua belas.''',
+Kerajaan-kerajaan yang dahulu hancur akibat perang kini telah dibangun kembali. Hutan yang terbakar mulai ditumbuhi pepohonan. Jalan-jalan perdagangan kembali ramai, dan para petualang kini lebih sering memburu monster daripada menghadapi pasukan kegelapan.
+
+Dunia akhirnya damai.
+
+Setidaknya, begitulah yang dikatakan manusia.
+
+Di sebuah bukit yang menghadap Kota Edras, seorang elf berambut perak sedang duduk di bawah pohon.
+
+Namanya Elaria.
+
+Ia mengenakan jubah biru tua dan membawa tongkat sihir yang sudah menemaninya selama ratusan tahun.
+
+Di tangannya terdapat sebuah undangan.
+
+*Untuk Elaria Veyne.*
+
+*Dengan berat hati, kami memberitahukan bahwa Arven telah meninggal dunia pada usia 78 tahun.*
+
+Elaria membaca surat itu sekali lagi.
+
+"Sudah meninggal?"
+
+Ia memandang langit.
+
+"Padahal terakhir kali aku bertemu dengannya, dia masih bisa berjalan."
+
+Bagi manusia, lima puluh tahun merupakan waktu yang sangat panjang.
+
+Namun bagi seorang elf, lima puluh tahun terasa seperti musim semi yang berlalu begitu saja.
+
+Elaria berdiri dan mulai berjalan menuju kota.
+
+Pemakaman Arven berlangsung sederhana.
+
+Beberapa penduduk kota datang untuk memberikan penghormatan terakhir kepada pria yang dahulu dikenal sebagai Pahlawan Fajar.
+
+Di depan makamnya berdiri seorang wanita tua.
+
+Rambutnya telah memutih dan tubuhnya terlihat rapuh.
+
+Elaria mengenalinya.
+
+"Mirelle?"
+
+Wanita itu menoleh.
+
+Untuk beberapa saat, ia hanya memandang Elaria.
+
+Kemudian tersenyum.
+
+"Elaria... Kamu tidak berubah sama sekali."
+
+Elaria mendekat.
+
+"Sudah lama."
+
+Mirelle mengangguk.
+
+"Benar. Sangat lama."
+
+Elaria memandang makam di hadapannya.
+
+"Apakah Arven sakit?"
+
+"Beberapa tahun terakhir tubuhnya semakin lemah. Tapi dia selalu mengatakan masih ingin bertemu denganmu."
+
+Elaria terdiam.
+
+"Kenapa dia tidak mengirim surat?"
+
+Mirelle tersenyum sedih.
+
+"Dia pernah mengirim beberapa surat. Mungkin surat-surat itu tidak pernah sampai."
+
+Elaria menunduk.
+
+Ia tidak tahu harus mengatakan apa.
+
+Setelah pemakaman selesai, Mirelle mengajak Elaria duduk di bangku dekat taman.
+
+"Arven sering bercerita tentang perjalanan kalian."
+
+"Dia sering membuat masalah."
+
+Mirelle tertawa kecil.
+
+"Dia juga sering mengatakan bahwa kamu adalah orang paling sulit diajak mengobrol."
+
+"Memang begitu."
+
+Keduanya terdiam.
+
+Mirelle kemudian mengeluarkan sebuah foto lama.
+
+Foto itu memperlihatkan lima orang berdiri di depan sebuah kastil yang runtuh.
+
+Elaria mengenali semuanya.
+
+Arven, Mirelle, Doran, dirinya sendiri, dan seorang pemanah bernama Sylas.
+
+Mereka dahulu adalah kelompok Pahlawan Fajar.
+
+Elaria memperhatikan foto tersebut.
+
+"Kenapa Arven menyimpan ini?"
+
+"Karena itu adalah salah satu kenangan paling berharga dalam hidupnya."
+
+Elaria menatap foto itu lebih lama.
+
+Baginya, perjalanan tersebut hanyalah sepuluh tahun dari kehidupannya yang panjang.
+
+Namun, bagi Arven, itu adalah masa muda yang tidak akan pernah terulang.
+
+Untuk pertama kalinya, Elaria merasa ada sesuatu yang tidak ia pahami.
+
+"Apakah manusia selalu seperti ini?" tanyanya.
+
+"Seperti apa?"
+
+"Begitu cepat pergi."
+
+Mirelle tersenyum tipis.
+
+"Memang begitulah kehidupan manusia."
+
+Elaria kembali melihat foto tersebut.
+
+"Aku ingin bertemu mereka lagi."
+
+Mirelle menatapnya.
+
+"Kalau begitu, jangan menunggu terlalu lama."
+
+Malam itu, Elaria menginap di penginapan kota.
+
+Ia mengeluarkan sebuah buku catatan tua.
+
+Pada halaman pertama tertulis:
+
+*Perjalanan mengalahkan Raja Iblis.*
+
+Ia membuka halaman demi halaman.
+
+Ada catatan tentang monster, tempat yang pernah dikunjungi, jenis sihir yang ditemukan, dan berbagai benda menarik.
+
+Namun, hampir tidak ada catatan tentang teman-temannya.
+
+Elaria mengambil pena.
+
+Ia menulis sebuah kalimat baru.
+
+*Arven telah meninggal.*
+
+Setelah berpikir sejenak, ia menambahkan:
+
+*Aku ternyata masih memiliki banyak hal yang belum kuketahui tentangnya.*
+
+Malam itu, untuk pertama kalinya setelah sekian lama, Elaria tidak langsung tertidur.''',
       ),
       NovelChapter(
-        title: 'Peringatan Pertama',
-        content: '''Seno mengikuti peringatan dan menemukan kabel yang hampir memicu kebakaran studio. Ia menyimpan rekaman siaran, tetapi teknisi tidak menemukan sumber frekuensinya.
+        title: 'KOTA YANG MASIH MENGINGAT',
+        content: '''Beberapa hari setelah pemakaman Arven, Elaria memutuskan tinggal sementara di Kota Edras.
 
-Malam berikutnya, suara yang sama kembali. Kali ini penyiar itu meminta Seno menghubungi seorang perempuan bernama Maya.''',
+Kota tersebut telah berubah cukup banyak.
+
+Dahulu, jalanannya dipenuhi bangunan kayu dan toko kecil. Sekarang, bangunan batu berdiri di sepanjang jalan utama.
+
+Namun, ada beberapa tempat yang masih sama.
+
+Salah satunya adalah kedai tua bernama *Tanduk Emas*.
+
+Elaria memasuki kedai tersebut.
+
+Seorang pemilik kedai yang sudah lanjut usia sedang membersihkan meja.
+
+"Selamat datang."
+
+Elaria duduk di dekat jendela.
+
+"Satu teh."
+
+Pemilik kedai memandangnya cukup lama.
+
+"Tunggu sebentar..."
+
+Ia kemudian mendekat.
+
+"Apakah Anda... Elaria?"
+
+Elaria mengangguk.
+
+Wajah pria itu berubah menjadi senyuman.
+
+"Benar-benar Anda! Kakek saya sering bercerita tentang kelompok Pahlawan Fajar."
+
+"Begitu?"
+
+"Katanya, Anda pernah menghancurkan setengah atap kedai ini ketika mencoba membuat sihir."
+
+Elaria terdiam.
+
+"Itu kecelakaan."
+
+Pemilik kedai tertawa.
+
+"Kakek saya mengatakan hal yang sama."
+
+Ia kemudian menyajikan teh.
+
+"Arven sering datang ke sini. Bahkan setelah perang selesai."
+
+Elaria memandangnya.
+
+"Arven?"
+
+"Benar. Dia selalu memesan minuman yang sama."
+
+"Apa?"
+
+"Teh hangat dengan sedikit madu."
+
+Elaria mengangguk.
+
+Ia tidak tahu hal itu.
+
+Pemilik kedai kemudian menunjuk sebuah meja di sudut ruangan.
+
+"Biasanya dia duduk di sana."
+
+Elaria memandang meja tersebut.
+
+"Apakah dia sering datang sendirian?"
+
+"Kadang. Tapi setiap datang, dia selalu bercerita tentang teman-temannya."
+
+Elaria menunduk.
+
+Selama perjalanan dahulu, ia sering menganggap Arven terlalu banyak bicara.
+
+Ia tidak pernah menyadari bahwa pria itu mungkin sedang berusaha menyimpan setiap kenangan.
+
+Sore harinya, Elaria mengunjungi sebuah toko perlengkapan petualang.
+
+Di sana ia menemukan sebuah peta lama.
+
+Peta tersebut menunjukkan jalur yang pernah dilalui kelompok Pahlawan Fajar.
+
+Elaria membelinya.
+
+Ketika keluar dari toko, ia melihat seorang gadis muda sedang berusaha mengangkat sebuah peti besar.
+
+"Berat sekali!"
+
+Peti itu hampir terjatuh.
+
+Elaria mengangkat satu tangan.
+
+Sihir kecil muncul di bawah peti tersebut dan membuatnya melayang.
+
+Gadis itu terkejut.
+
+"Eh?"
+
+"Letakkan saja di sana."
+
+Peti tersebut perlahan turun.
+
+Gadis itu tersenyum lebar.
+
+"Terima kasih!"
+
+Elaria mengangguk.
+
+Gadis itu kemudian memperhatikan telinga panjang Elaria.
+
+"Anda elf?"
+
+"Benar."
+
+"Wah! Aku belum pernah bertemu elf secara langsung."
+
+Elaria hanya tersenyum tipis.
+
+Gadis itu memperkenalkan dirinya.
+
+"Namaku Lunia!"
+
+Elaria mengangguk.
+
+"Senang bertemu denganmu."
+
+"Apakah Anda seorang penyihir?"
+
+"Kurang lebih."
+
+"Apakah Anda seorang petualang?"
+
+Elaria berpikir sebentar.
+
+"Dahulu."
+
+Lunia terlihat kagum.
+
+"Kalau begitu, apakah Anda mengenal kelompok Pahlawan Fajar?"
+
+Elaria memandang gadis itu.
+
+"Aku salah satu anggotanya."
+
+Mata Lunia langsung membesar.
+
+"Benarkah?!"
+
+Elaria menghela napas.
+
+Sepertinya, kehidupannya yang tenang di kota ini tidak akan berlangsung lama.''',
       ),
       NovelChapter(
-        title: 'Nama di Buku Telepon',
-        content: '''Maya adalah jurnalis lokal yang pernah mengkritik stasiun radio. Ia menolak percaya pada cerita Seno, sampai ia mendengar rekaman yang menyebut alamat rumahnya dengan tepat.
+        title: 'GADIS YANG INGIN MENJADI PETUALANG',
+        content: '''Lunia ternyata sangat menyukai cerita petualangan.
 
-Mereka sepakat menyelidiki tanpa mengumumkannya. Siaran masa depan berkata sebuah jembatan akan ditutup terlalu lambat.''',
+Sejak mengetahui identitas Elaria, ia terus mengikutinya dan mengajukan berbagai pertanyaan.
+
+"Apakah benar kalian pernah melawan naga?"
+
+"Benar."
+
+"Apakah kalian pernah memasuki dungeon kuno?"
+
+"Sering."
+
+"Apakah Anda pernah bertarung melawan Raja Iblis?"
+
+Elaria mengangguk.
+
+Lunia hampir tidak bisa menyembunyikan kegembiraannya.
+
+"Hebat sekali!"
+
+Elaria meminum tehnya.
+
+"Pertarungan itu tidak sehebat yang kamu bayangkan."
+
+"Kenapa?"
+
+"Karena perjalanan panjang lebih melelahkan daripada pertarungannya."
+
+Lunia terdiam.
+
+Kemudian ia tersenyum.
+
+"Aku ingin menjadi petualang seperti Anda."
+
+Elaria menatapnya.
+
+"Kenapa?"
+
+"Karena aku ingin melihat dunia."
+
+Elaria mengingat sesuatu.
+
+Dahulu, Arven juga mengatakan hal serupa.
+
+Beberapa hari kemudian, Lunia datang ke penginapan tempat Elaria tinggal.
+
+"Aku punya permintaan!"
+
+Elaria sedang membaca buku sihir.
+
+"Apa?"
+
+"Bolehkah aku ikut perjalanan Anda?"
+
+Elaria menutup bukunya.
+
+"Tidak."
+
+"Kenapa?"
+
+"Perjalanan jauh itu melelahkan. Kamu juga belum memiliki pengalaman."
+
+"Aku bisa belajar!"
+
+Elaria menggeleng.
+
+Lunia tidak menyerah.
+
+"Kalau begitu, ajari aku sihir dasar."
+
+Elaria memandang gadis tersebut.
+
+"Kenapa harus aku?"
+
+"Karena Anda adalah penyihir hebat."
+
+Elaria terdiam cukup lama.
+
+Akhirnya ia menghela napas.
+
+"Baiklah. Tapi hanya dasar."
+
+Lunia langsung tersenyum.
+
+Pelajaran pertama dimulai di halaman belakang penginapan.
+
+Elaria meletakkan sebuah batu kecil di atas meja.
+
+"Untuk menggunakan sihir, kamu harus memahami aliran mana di dalam tubuhmu."
+
+Lunia mengangguk serius.
+
+"Baik!"
+
+"Jangan terburu-buru."
+
+Lunia mengangkat tangannya.
+
+Beberapa detik kemudian, batu itu bergerak sedikit.
+
+"Berhasil!"
+
+Elaria memperhatikan batu tersebut.
+
+"Lumayan."
+
+Lunia tersenyum bangga.
+
+Namun, beberapa saat kemudian, batu itu terlempar ke arah jendela.
+
+*Prang!*
+
+Kaca penginapan pecah.
+
+Elaria menutup mata.
+
+"Sepertinya aku harus mulai dari pelajaran memperbaiki jendela."
+
+Lunia tertawa gugup.
+
+Hari itu, Elaria mulai memahami bahwa menemani seseorang belajar membutuhkan kesabaran yang jauh lebih besar daripada yang ia bayangkan.''',
       ),
       NovelChapter(
-        title: 'Jembatan Pukul Delapan',
-        content: '''Seno dan Maya menuju jembatan sebelum jam sibuk. Mereka menemukan baut penyangga longgar dan memperingatkan petugas, yang menutup jalur sementara.
+        title: 'DESA DI UJUNG MUSIM GUGUR',
+        content: '''Setelah beberapa minggu tinggal di Edras, Elaria memutuskan melanjutkan perjalanan.
 
-Berita kecelakaan besar berubah menjadi kemacetan ringan. Namun siaran berikutnya terdengar kacau, seolah perubahan itu mengganggu sesuatu yang lain.''',
+Lunia berhasil mendapatkan izin dari keluarganya untuk ikut sampai ke desa berikutnya.
+
+Mereka berjalan melewati jalan setapak yang dikelilingi pepohonan.
+
+Daun-daun berwarna merah dan kuning berguguran.
+
+"Indah sekali," ujar Lunia.
+
+Elaria mengangguk.
+
+"Ini musim gugur."
+
+"Aku tahu."
+
+"Kalau begitu kenapa bertanya?"
+
+Lunia tertawa.
+
+Mereka berjalan cukup lama hingga tiba di sebuah desa kecil bernama Velmora.
+
+Desa itu terkenal karena festival musim gugurnya.
+
+Penduduk desa sedang mempersiapkan berbagai makanan dan hiasan.
+
+Seorang nenek menyambut mereka.
+
+"Kalian datang tepat waktu. Festival akan dimulai besok."
+
+Lunia langsung bersemangat.
+
+"Festival apa?"
+
+"Festival Panen. Kami merayakan hasil panen dan mengenang orang-orang yang telah membantu desa ini."
+
+Elaria memperhatikan hiasan yang digantung di sepanjang jalan.
+
+Sebuah papan kayu berisi nama-nama penduduk yang telah meninggal.
+
+Di antara nama tersebut, terdapat nama seorang petani tua yang dahulu pernah membantu kelompok Pahlawan Fajar.
+
+Elaria mengingat wajahnya.
+
+"Dulu dia masih muda."
+
+Nenek itu tersenyum.
+
+"Anda mengenalnya?"
+
+"Dia pernah membantu kami ketika melewati desa ini."
+
+"Dia selalu bercerita tentang kalian."
+
+Lunia menoleh kepada Elaria.
+
+"Kalian benar-benar pernah mengunjungi banyak tempat."
+
+Elaria mengangguk.
+
+Namun, ia tidak pernah berpikir bahwa orang-orang yang mereka temui dahulu akan mengingat perjalanan itu selama hidup mereka.
+
+Malamnya, penduduk desa mengadakan pesta kecil.
+
+Lunia ikut menari bersama anak-anak desa.
+
+Elaria duduk di dekat api unggun.
+
+Seorang anak kecil datang menghampirinya.
+
+"Nenek elf, kenapa tidak ikut menari?"
+
+Elaria menoleh.
+
+"Aku tidak bisa."
+
+"Kenapa?"
+
+"Belum pernah belajar."
+
+Anak itu mengulurkan tangan.
+
+"Aku ajari!"
+
+Elaria memandang tangan kecil tersebut.
+
+Kemudian ia berdiri.
+
+Gerakannya kaku dan beberapa kali hampir salah langkah.
+
+Anak-anak tertawa.
+
+Lunia juga ikut tertawa dari kejauhan.
+
+Elaria tidak merasa tersinggung.
+
+Malam itu, ia justru menikmati sesuatu yang sederhana.
+
+Tidak ada monster.
+
+Tidak ada peperangan.
+
+Tidak ada misi menyelamatkan dunia.
+
+Hanya sebuah desa kecil yang merayakan hasil panen bersama orang-orang yang mereka sayangi.
+
+Ketika kembali ke penginapan, Elaria menulis di buku catatannya:
+
+*Hari ini aku menghadiri festival musim gugur.*
+
+*Lunia tertawa sangat keras ketika melihatku menari.*
+
+*Sepertinya manusia memiliki banyak cara sederhana untuk merasa bahagia.*''',
       ),
       NovelChapter(
-        title: 'Suara Maya',
-        content: '''Penyiar masa depan ternyata bersuara seperti Maya. Ia menyebut Seno sebagai teman lama dan memperingatkan agar mereka tidak mengubah lebih banyak kejadian.
+        title: 'PANDAI BESI YANG SUDAH TUA',
+        content: '''Perjalanan Elaria dan Lunia membawa mereka menuju Pegunungan Durn.
 
-Maya takut masa depan itu miliknya sendiri. Ia meminta Seno berhenti menjawab, tetapi ia juga tidak dapat mengabaikan pesan berikutnya tentang seorang anak hilang.''',
+Di sana terdapat sebuah kota kecil yang terkenal dengan hasil kerajinan besinya.
+
+Elaria mengenal tempat tersebut.
+
+Dahulu, Doran pernah tinggal di sana.
+
+Mereka menemukan sebuah bengkel tua di pinggir kota.
+
+Seorang kurcaci sedang memukul besi di depan tungku.
+
+"Selamat siang," ujar Elaria.
+
+Kurcaci itu berhenti.
+
+Ia memandang wajah Elaria.
+
+Kemudian tertawa keras.
+
+"HA! Aku tahu telinga itu!"
+
+Elaria tersenyum kecil.
+
+"Doran."
+
+Kurcaci tua tersebut berjalan menghampirinya.
+
+"Kau akhirnya datang juga!"
+
+Doran memeluk Elaria dengan kedua tangannya.
+
+"Sudah berapa lama?"
+
+"Lima puluh tahun."
+
+"Lima puluh tahun?! Bagiku baru seperti kemarin!"
+
+Elaria tertawa kecil.
+
+Lunia memperhatikan mereka dengan kagum.
+
+"Jadi, Anda benar-benar mengenal semua anggota Pahlawan Fajar?"
+
+Doran mengangguk.
+
+"Sayangnya, sebagian besar sudah pergi."
+
+Ia kemudian mengajak mereka masuk ke bengkel.
+
+Di dalam bengkel terdapat berbagai senjata tua.
+
+Salah satunya adalah pedang milik Arven.
+
+Elaria mendekatinya.
+
+"Kenapa pedang ini ada di sini?"
+
+Doran mengusap jenggotnya.
+
+"Arven pernah datang beberapa tahun lalu. Dia memintaku memperbaiki pedangnya, tetapi akhirnya tidak pernah mengambilnya."
+
+Elaria menyentuh gagang pedang tersebut.
+
+"Dia masih menggunakan pedang ini?"
+
+"Sesekali. Katanya pedang itu mengingatkannya pada perjalanan kalian."
+
+Doran kemudian duduk.
+
+"Kau tahu, Elaria? Arven sering datang kemari."
+
+"Untuk apa?"
+
+"Untuk berbicara tentang masa lalu."
+
+Doran tertawa kecil.
+
+"Dia selalu mengingat kejadian-kejadian kecil. Bahkan pertengkaran kalian karena masalah makanan."
+
+Elaria mengingat kejadian tersebut.
+
+Ia memang pernah berdebat dengan Arven karena pria itu menghabiskan makanan yang seharusnya menjadi bagiannya.
+
+"Dia benar-benar mengingat hal seperti itu?"
+
+"Manusia memang seperti itu. Kami tidak punya waktu sebanyak kalian, jadi hal-hal kecil terkadang menjadi sangat berharga."
+
+Elaria terdiam.
+
+Sebelum mereka pergi, Doran memberikan sebuah benda kecil.
+
+Sebuah liontin berbentuk bintang.
+
+"Ini milik Arven. Dia menitipkannya untukmu."
+
+Elaria menerima benda tersebut.
+
+"Apa katanya?"
+
+Doran tersenyum.
+
+"Katanya, kalau suatu hari kau kembali, berikan ini kepadanya."
+
+Elaria memandang liontin itu.
+
+"Dia seharusnya memberikan langsung."
+
+Doran tidak menjawab.
+
+Ia hanya tersenyum.
+
+Elaria kemudian menyimpan liontin tersebut.
+
+Hari itu, ia kembali menyadari bahwa manusia bisa menyimpan begitu banyak kenangan dalam benda-benda sederhana.''',
       ),
       NovelChapter(
-        title: 'Anak di Terminal',
-        content: '''Mereka mencari anak itu di terminal dan menemukannya sebelum naik bus yang salah. Orang tuanya berterima kasih, sementara Maya merasa lega telah mendengarkan.
+        title: 'SURAT YANG TERLAMBAT DIBACA',
+        content:
+            '''Di kota berikutnya, Elaria menerima sebuah paket dari Mirelle.
 
-Di rekaman malam itu, suara Maya berkata bahwa mereka menyelamatkan anak itu tetapi membuat seseorang lain kehilangan pekerjaan.''',
+Paket itu berisi beberapa surat lama yang dahulu dikirim Arven.
+
+Mirelle menyertakan sebuah pesan.
+
+*Elaria, aku menemukan surat-surat ini di rumah lama Arven. Sepertinya beberapa di antaranya tidak pernah sampai kepadamu.*
+
+Elaria duduk di penginapan dan membuka surat pertama.
+
+*Elaria.*
+
+*Aku harap kau masih mengingat perjalanan kita.*
+
+*Lunia? Tidak, bukan. Itu nama gadis yang mungkin akan kutemui di masa depan. Aku hanya sedang menulis agar tidak lupa.*
+
+*Beberapa tahun terakhir aku mulai merasa tubuhku semakin lemah. Dokter mengatakan itu hal biasa.*
+
+*Namun, ada satu hal yang membuatku penasaran.*
+
+*Apakah kau masih melakukan perjalanan?*
+
+Elaria membuka surat berikutnya.
+
+*Hari ini aku pergi ke bukit tempat kita pertama kali bertemu.*
+
+*Aku duduk cukup lama di sana.*
+
+*Aku ingat bagaimana kau menolak bergabung dengan kelompok kami karena menganggap manusia terlalu merepotkan.*
+
+Elaria tersenyum kecil.
+
+Ia mengingat kejadian itu.
+
+Arven memang membutuhkan waktu berhari-hari untuk meyakinkannya.
+
+Surat ketiga lebih pendek.
+
+*Elaria, jika suatu hari kau kembali ke kota ini, aku ingin mengajakmu melihat matahari terbit dari bukit timur.*
+
+*Dahulu kita pernah berjanji akan melakukannya setelah perang selesai.*
+
+*Sayangnya, sepertinya aku terlalu sering menunda.*
+
+Elaria berhenti membaca.
+
+Ia memandang jendela.
+
+Matahari hampir tenggelam.
+
+Selama bertahun-tahun, ia tidak pernah menganggap janji tersebut penting.
+
+Baginya, bukit itu akan selalu ada.
+
+Matahari akan selalu terbit.
+
+Dan mereka masih memiliki banyak waktu.
+
+Namun, ternyata tidak semua orang memiliki waktu yang sama.
+
+Malam itu, Lunia menemukan Elaria duduk di dekat jendela.
+
+"Anda belum tidur?"
+
+"Belum."
+
+Lunia melihat surat di tangannya.
+
+"Surat dari teman Anda?"
+
+Elaria mengangguk.
+
+"Apakah isinya menyedihkan?"
+
+Elaria berpikir sebentar.
+
+"Sedikit."
+
+Lunia duduk di sebelahnya.
+
+"Kalau begitu, jangan disimpan sendiri."
+
+Elaria memandang gadis tersebut.
+
+"Apa maksudmu?"
+
+"Ceritakan saja. Kadang, bercerita membuat sesuatu terasa lebih ringan."
+
+Elaria kemudian mulai bercerita tentang Arven.
+
+Tentang perjalanan mereka, pertengkaran kecil, dan janji yang belum sempat ditepati.
+
+Lunia mendengarkan tanpa menyela.
+
+Ketika Elaria selesai, Lunia berkata:
+
+"Kalau begitu, kita bisa pergi ke bukit itu."
+
+Elaria menoleh.
+
+"Untuk apa?"
+
+"Untuk menepati janji yang belum sempat dilakukan."
+
+Elaria tersenyum tipis.
+
+"Benar juga."''',
       ),
       NovelChapter(
-        title: 'Harga Perubahan',
-        content: '''Seno menemukan bahwa pengemudi bus yang tertahan kehilangan jadwal penting dan dipecat. Ia sadar peringatan yang tepat tetap dapat menciptakan akibat tak terduga.
+        title: 'TEMPAT YANG PERNAH KITA JANJIKAN',
+        content: '''Pagi hari, Elaria dan Lunia tiba di bukit timur.
 
-Maya mengusulkan mencatat setiap perubahan dan dampaknya. Mereka tidak akan mengubah apa pun sebelum mengetahui siapa yang akan terkena.''',
+Langit masih gelap.
+
+Mereka duduk di atas rumput sambil menunggu matahari terbit.
+
+Lunia menguap.
+
+"Kenapa harus sepagi ini?"
+
+"Karena matahari terbit pada pagi hari."
+
+"Aku tahu..."
+
+Elaria tersenyum kecil.
+
+Beberapa menit berlalu.
+
+Cahaya jingga mulai muncul di balik pegunungan.
+
+Lunia memandang langit.
+
+"Wah..."
+
+Elaria juga memperhatikan pemandangan tersebut.
+
+Ia membayangkan Arven duduk di tempat yang sama, puluhan tahun lalu.
+
+Mungkin pria itu pernah datang sendirian.
+
+Mungkin ia juga menunggu matahari seperti mereka sekarang.
+
+"Indah, ya?" tanya Lunia.
+
+Elaria mengangguk.
+
+"Benar."
+
+"Apakah Anda sedih karena teman Anda tidak bisa melihatnya lagi?"
+
+Elaria terdiam.
+
+"Aku tidak tahu."
+
+Lunia menoleh.
+
+"Kenapa?"
+
+"Karena selama ini aku tidak pernah berpikir bahwa suatu hari dia tidak akan ada."
+
+Lunia kembali melihat matahari.
+
+"Menurutku, mungkin dia pernah melihat matahari terbit di sini."
+
+Elaria memandangnya.
+
+"Benar."
+
+Ia tersenyum.
+
+"Dan mungkin itu sudah cukup."
+
+Setelah matahari terbit, mereka berjalan menuruni bukit.
+
+Di tengah perjalanan, Lunia tersandung batu kecil dan hampir jatuh.
+
+Elaria menangkap tangannya.
+
+"Hati-hati."
+
+Lunia tertawa malu.
+
+"Maaf."
+
+Elaria tidak melepaskan tangannya sampai mereka tiba di jalan yang lebih rata.
+
+Lunia kemudian bertanya.
+
+"Apakah Anda akan terus mengembara setelah ini?"
+
+"Sepertinya."
+
+"Bolehkah aku terus ikut?"
+
+Elaria memandang gadis itu.
+
+"Perjalanan kita masih panjang. Kamu mungkin akan merasa bosan."
+
+Lunia tersenyum.
+
+"Kalau bersama Anda, sepertinya tidak."
+
+Elaria menghela napas.
+
+"Baiklah."
+
+Lunia bersorak kecil.
+
+Elaria kembali berjalan.
+
+Namun, kali ini ia tidak merasa keberatan dengan seseorang yang berjalan di sampingnya.''',
       ),
       NovelChapter(
-        title: 'Studio yang Kosong',
-        content: '''Siaran memberi koordinat sebuah studio tua yang telah ditutup. Di dalam, mereka menemukan pemancar serupa dengan alat Seno, tetapi semua komponennya mati.
+        title: 'KEHIDUPAN YANG TIDAK ABADI',
+        content: '''Dua tahun berlalu.
 
-Pada dinding tertulis tanggal setahun ke depan. Maya menemukan foto dirinya sebagai penyiar, berdiri di samping Seno yang jauh lebih tua.''',
+Elaria dan Lunia telah mengunjungi banyak tempat.
+
+Mereka pernah membantu sebuah desa menghadapi monster hutan, menemukan reruntuhan penyihir kuno, dan mengantarkan obat ke sebuah kota kecil.
+
+Lunia kini telah menjadi penyihir pemula yang cukup terampil.
+
+Suatu hari, mereka tiba di sebuah desa bernama Lothen.
+
+Desa itu terkenal dengan taman bunga yang luas.
+
+Di sana tinggal seorang wanita tua yang dahulu merupakan teman perjalanan Mirelle.
+
+Namanya Selma.
+
+Elaria mengunjungi rumahnya.
+
+"Selma?"
+
+Wanita itu membuka pintu.
+
+"Siapa?"
+
+"Ini aku. Elaria."
+
+Selma memperhatikan wajahnya.
+
+Kemudian tersenyum.
+
+"Oh... Elf dari kelompok Arven."
+
+Mereka duduk di ruang tamu.
+
+Selma mulai bercerita tentang masa lalu.
+
+Tentang bagaimana Mirelle pernah membantu desa tersebut ketika wabah penyakit menyebar.
+
+Tentang bagaimana Arven membangun jembatan kecil untuk menghubungkan dua bagian desa.
+
+Tentang bagaimana Doran membuat alat pertanian tanpa meminta bayaran.
+
+Elaria mendengarkan dengan saksama.
+
+Ia baru menyadari bahwa teman-temannya pernah melakukan begitu banyak hal yang tidak pernah ia ketahui.
+
+"Mereka semua orang baik," ujar Selma.
+
+Elaria mengangguk.
+
+"Benar."
+
+Selma kemudian bertanya.
+
+"Apakah mereka masih hidup?"
+
+Elaria menunduk.
+
+"Sebagian besar sudah meninggal."
+
+Selma terdiam.
+
+Kemudian ia tersenyum.
+
+"Setidaknya mereka pernah ada."
+
+Kalimat itu terus terngiang di kepala Elaria.
+
+Sore harinya, Elaria berjalan di taman bunga bersama Lunia.
+
+"Menurutmu, apa yang terjadi setelah seseorang meninggal?" tanya Lunia.
+
+Elaria berpikir.
+
+"Aku tidak tahu."
+
+"Anda sudah hidup selama ratusan tahun. Pasti sudah melihat banyak orang meninggal."
+
+"Benar."
+
+"Apakah itu tidak membuat Anda terbiasa?"
+
+Elaria berhenti berjalan.
+
+"Tidak."
+
+Lunia memandangnya.
+
+Elaria melanjutkan.
+
+"Awalnya aku mengira, karena aku hidup lebih lama, aku akan terbiasa melihat orang-orang pergi."
+
+Ia memandang bunga-bunga di taman.
+
+"Ternyata, setiap orang memiliki sesuatu yang berbeda. Kehilangan satu orang tidak pernah sama dengan kehilangan orang lain."
+
+Lunia terdiam.
+
+Kemudian ia tersenyum.
+
+"Kalau begitu, mari kita membuat lebih banyak kenangan."
+
+Elaria mengangguk.
+
+"Ya."
+
+Hari itu, mereka membeli beberapa bunga dan menanamnya di taman desa.
+
+Elaria tidak tahu berapa lama bunga tersebut akan hidup.
+
+Namun, ia mulai memahami bahwa sesuatu tidak harus bertahan selamanya agar memiliki arti.''',
       ),
       NovelChapter(
-        title: 'Rekaman Kedua',
-        content: '''Kaset lama berisi pesan yang direkam oleh Maya masa depan. Ia menjelaskan bahwa sebuah badai besar akan merusak menara pemancar dan memutus komunikasi kota.
+        title: 'NAMA-NAMA YANG TERTINGGAL',
+        content: '''Bertahun-tahun berlalu.
 
-Pesan itu meminta mereka mengumpulkan data cuaca, bukan langsung mengevakuasi seluruh wilayah. Seno dan Maya mulai bekerja sama dengan petugas setempat.''',
+Lunia kini berusia 25 tahun.
+
+Ia telah menjadi penyihir yang cukup terkenal di beberapa kota.
+
+Sementara Elaria masih terlihat sama seperti dahulu.
+
+Mereka kembali ke Kota Edras setelah perjalanan panjang.
+
+Di sana, Elaria menerima kabar bahwa Mirelle telah meninggal dunia.
+
+Ia meninggal dengan tenang di rumah perawatannya.
+
+Elaria datang mengunjungi makamnya.
+
+Di samping makam Mirelle terdapat sebuah batu kecil bertuliskan:
+
+*Untuk orang-orang yang pernah membuat dunia menjadi lebih baik.*
+
+Elaria duduk cukup lama.
+
+Lunia berdiri di belakangnya.
+
+"Apakah Anda baik-baik saja?"
+
+Elaria mengangguk.
+
+"Aku hanya berpikir."
+
+"Tentang apa?"
+
+"Dahulu, aku mengira perang adalah hal terbesar yang pernah dilakukan kelompok kami."
+
+Ia memandang makam Mirelle.
+
+"Tapi ternyata, setelah perang berakhir, mereka tetap melakukan banyak hal. Arven membantu penduduk desa. Mirelle merawat orang sakit. Doran membuat peralatan bagi para petani."
+
+Lunia duduk di sampingnya.
+
+"Dan Anda?"
+
+Elaria terdiam.
+
+"Aku hanya mengumpulkan sihir."
+
+Lunia tersenyum.
+
+"Anda juga membantu banyak orang."
+
+Elaria menoleh.
+
+"Benarkah?"
+
+"Tentu saja. Anda membantu desa, mengajari anak-anak sihir, dan menemani saya selama perjalanan."
+
+Elaria tersenyum kecil.
+
+"Begitu rupanya."
+
+Malam harinya, Elaria membuka buku catatannya.
+
+Halaman-halamannya kini dipenuhi tulisan.
+
+Tentang Arven.
+
+Tentang Mirelle.
+
+Tentang Doran.
+
+Tentang desa-desa yang pernah mereka kunjungi.
+
+Dan tentang Lunia.
+
+Ia membalik halaman terakhir.
+
+Kemudian menulis:
+
+*Dahulu aku tidak pernah mengerti mengapa manusia begitu menghargai kenangan.*
+
+*Mereka menyimpan foto, surat, benda-benda kecil, bahkan cerita tentang hal-hal yang sudah lama berlalu.*
+
+*Sekarang aku mulai mengerti.*
+
+*Karena bagi mereka, waktu tidak pernah cukup panjang.*
+
+Elaria menutup buku itu.
+
+Di luar jendela, bintang-bintang terlihat memenuhi langit.
+
+Ia memandangnya cukup lama.
+
+Kemudian berkata pelan:
+
+"Terima kasih, Arven."''',
       ),
       NovelChapter(
-        title: 'Badai yang Berubah',
-        content: '''Mereka menyebarkan informasi cuaca dan membantu warga memperkuat rumah. Badai datang lebih cepat dari ramalan, tetapi tidak sebesar yang diperkirakan.
+        title: 'PERJALANAN YANG BELUM SELESAI',
+        illustration: 'assets/story_illustrations/seribu_musim_untuk_memahami_manusia_bab_10.png',
+        content: '''[Why Frieren Beyond Journey's End Hits So Hard
+ – Rescene Studio](https://images.openai.com/static-rsc-4/PEtzjHvogeQY-e19yngCQfJOfvD6N1W_BZwqhhR2FQNsyhifAerLn-P-hsJBeyfMOSYhdOppheb_c6dqNnVIlNFjXS0pkLMunHMUfPpvkOSdO0sM-QV3p-mAUxeFreGmNxc1YufMgKH9hbeQubMx0uYnmcnXis2Z9RZP_-yoLQA?purpose=inline)
 
-Siaran masa depan menghilang beberapa malam. Seno khawatir mereka telah memutus jalur waktu, sementara Maya percaya radio hanya kehilangan daya.''',
-      ),
-      NovelChapter(
-        title: 'Panggilan Tanpa Jawaban',
-        content: '''Seno memperbaiki pemancar, tetapi tak ada suara yang kembali. Ia mulai mengandalkan sumber resmi dan tim relawan yang dibentuk Maya.
+[rescenestudio.com](https://rescenestudio.com/blogs/news/why-frieren-beyond-journeys-end-hits-so-hard?utm_source=chatgpt.com)
 
-Saat hujan membesar, mereka menyelamatkan arsip kota dari ruang bawah tanah. Dalam kotak dokumen terdapat rancangan menara radio yang belum pernah dibangun.''',
-      ),
-      NovelChapter(
-        title: 'Menara di Bukit',
-        content: '''Rancangan itu menunjukkan lokasi menara cadangan di bukit. Pemerintah kota menyetujui perbaikan, tetapi anggaran dan waktu sangat terbatas.
+Pagi itu, Elaria dan Lunia meninggalkan Kota Edras.
 
-Seno mengajak teknisi lama, sedangkan Maya mengumpulkan relawan. Mereka bekerja siang malam, menyadari siaran masa depan mungkin tidak lagi diperlukan.''',
-      ),
-      NovelChapter(
-        title: 'Pesan Terakhir',
-        content: '''Radio kembali menyala saat badai mencapai kota. Suara Maya masa depan berkata bahwa menara utama akan runtuh dan meminta Seno tetap tinggal di studio.
+Mereka membawa dua tas perjalanan dan sebuah peta tua.
 
-Maya sekarang menolak menuruti pesan tanpa penjelasan. Ia memeriksa jalur evakuasi dan menemukan studio berada di area yang akan terkena longsor.''',
-      ),
-      NovelChapter(
-        title: 'Keputusan Sendiri',
-        content: '''Seno mematikan pemancar dan membantu Maya mengevakuasi warga. Mereka memilih percaya pada data dan pengalaman, bukan suara yang tak dapat mereka pastikan.
+Lunia berjalan sambil melihat peta.
 
-Longsor menghancurkan studio lama, tetapi semua orang berhasil keluar. Setelah listrik pulih, siaran masa depan tidak terdengar lagi.''',
-      ),
-      NovelChapter(
-        title: 'Hening di Udara',
-        content: '''Kota menilai radio mereka berjasa dalam membantu evakuasi. Seno dan Maya memulai siaran dari menara cadangan, membahas informasi yang telah diverifikasi.
+"Kita akan pergi ke mana sekarang?"
 
-Mereka menyimpan pemancar aneh sebagai bukti, tanpa mencoba menggunakannya. Namun setiap malam, Seno tetap memeriksa frekuensi sebelum menutup studio.''',
-      ),
-      NovelChapter(
-        title: 'Satu Tahun Kemudian',
-        content: '''Setahun berlalu tanpa pesan dari masa depan. Maya menjadi pembawa acara tetap, sementara Seno mengajar teknisi muda memperbaiki alat.
+Elaria memandang jalan di hadapannya.
 
-Mereka mendengar kembali frekuensi asing tepat pada malam peringatan badai. Kali ini, suara yang muncul adalah suara Seno sendiri.''',
-      ),
-      NovelChapter(
-        title: 'Suara Seno',
-        content: '''Seno masa depan berkata bahwa ia baik-baik saja dan meminta mereka tidak mencari tahu bagaimana pesan itu terkirim. Ia hanya ingin memastikan Maya mendengar satu hal: pilih hidupmu sendiri.
+"Ada sebuah desa di sebelah barat."
 
-Maya tertawa saat mendengar kalimat itu. Seno menyadari masa depan tidak meminta mereka menyelamatkan seseorang, hanya mengingatkan agar mereka tetap memilih.''',
-      ),
-      NovelChapter(
-        title: 'Arsip Frekuensi',
-        content: '''Mereka menyimpan rekaman terakhir dalam arsip stasiun dan menulis semua kejadian dengan jujur. Tidak ada bukti kuat bahwa suara itu benar-benar berasal dari masa depan.
+"Untuk mencari sihir?"
 
-Maya berkata ketidakpastian tidak menghapus keberanian mereka mengambil keputusan. Seno setuju bahwa radio sebaiknya menjadi alat untuk mendengar orang yang hidup sekarang.''',
-      ),
-      NovelChapter(
-        title: 'Siaran untuk Hari Ini',
-        content: '''Seno dan Maya mengadakan program tentang cerita warga setelah badai. Para pendengar berbagi informasi yang membantu lingkungan mereka, bukan ramalan yang tak pasti.
+"Bukan."
 
-Frekuensi asing kadang berdesis, tetapi mereka tidak lagi menunggu pesan. Mereka mengisi udara dengan suara nyata dan tindakan yang dapat dipilih bersama.''',
-      ),
-      NovelChapter(
-        title: 'Masa Depan Terbuka',
-        content: '''Pada akhir siaran, Maya dan Seno berjalan pulang melewati kota yang mulai pulih. Mereka tidak tahu bagaimana hidup setahun lagi, dan untuk pertama kalinya itu tidak menakutkan.
+Lunia terlihat terkejut.
 
-Radio tetap menyala di studio, siap menangkap suara siapa pun yang membutuhkan. Masa depan bukan pesan yang harus dituruti, melainkan sesuatu yang dibangun dari pilihan hari ini.''',
+"Lalu?"
+
+"Arven pernah bercerita tentang desa itu. Katanya, ada sebuah danau yang airnya bisa memantulkan bintang dengan sangat jelas."
+
+Lunia tersenyum.
+
+"Kita akan melihatnya?"
+
+"Ya."
+
+Lunia melompat kecil.
+
+"Bagus! Aku ingin melihatnya!"
+
+Mereka melanjutkan perjalanan.
+
+Setelah beberapa saat, Lunia bertanya.
+
+"Elaria."
+
+"Hm?"
+
+"Apakah Anda masih merasa waktu berjalan terlalu cepat?"
+
+Elaria berpikir sebentar.
+
+"Dahulu, aku selalu merasa manusia terlalu terburu-buru."
+
+"Kalau sekarang?"
+
+"Sekarang aku mulai memahami alasannya."
+
+Lunia tersenyum.
+
+Elaria kemudian berhenti berjalan.
+
+Ia memandang pepohonan yang tertiup angin.
+
+"Selama ratusan tahun, aku selalu berpikir bahwa aku memiliki banyak waktu untuk melakukan apa pun."
+
+Ia melanjutkan langkahnya.
+
+"Tapi ternyata, memiliki banyak waktu bukan berarti aku harus menunda semuanya."
+
+Lunia mengangguk.
+
+"Benar."
+
+Elaria menoleh kepadanya.
+
+"Kalau ada seseorang yang ingin kamu temui, temuilah. Kalau ada tempat yang ingin kamu kunjungi, pergilah. Jangan menunggu terlalu lama."
+
+Lunia tersenyum.
+
+"Apakah itu nasihat dari pengalaman Anda?"
+
+"Kurang lebih."
+
+Mereka tertawa kecil.
+
+Malam tiba.
+
+Mereka beristirahat di sebuah bukit.
+
+Lunia sudah tertidur di dekat api unggun.
+
+Elaria masih terjaga.
+
+Ia membuka buku catatan dan melihat tulisan-tulisan lama.
+
+Pada halaman paling awal terdapat catatan tentang perjalanan mengalahkan Raja Iblis.
+
+Pada halaman-halaman berikutnya terdapat nama teman-temannya.
+
+Arven.
+
+Mirelle.
+
+Doran.
+
+Sylas.
+
+Dan sekarang, Lunia.
+
+Elaria mengambil pena.
+
+Ia menulis sebuah kalimat baru.
+
+*Dahulu aku mengembara untuk menemukan sihir yang belum pernah kulihat.*
+
+*Sekarang aku mengembara untuk mengenal dunia dan orang-orang yang ada di dalamnya.*
+
+Ia berhenti sebentar.
+
+Kemudian menambahkan:
+
+*Mungkin, inilah arti sebuah perjalanan yang sesungguhnya.*
+
+Elaria menutup buku tersebut.
+
+Ia memandang Lunia yang sedang tertidur.
+
+Kemudian tersenyum kecil.
+
+"Besok kita lanjutkan perjalanan."
+
+Angin malam bertiup pelan.
+
+Di langit, bintang-bintang bersinar seperti biasanya.
+
+Dunia telah berubah sejak Raja Iblis dikalahkan.
+
+Orang-orang yang dahulu berjuang bersama Elaria telah pergi satu per satu.
+
+Namun, perjalanan tidak benar-benar berakhir.
+
+Selama masih ada tempat yang belum dikunjungi, cerita yang belum didengar, dan orang-orang yang belum dikenal, Elaria masih memiliki alasan untuk terus melangkah.
+
+**TAMAT — SEASON 1**''',
       ),
     ],
   ),
   NovelStory(
-    title: 'Rumah Nomor Tujuh',
-    author: 'Tania Puspa',
-    genre: 'Misteri • Keluarga',
-    synopsis: 'Arsiparis muda mewarisi rumah keluarga yang tak tercatat di peta kampung. Setiap kamar menyimpan petunjuk tentang hilangnya seorang anak dan rahasia yang dijaga tiga generasi.',
+    title: 'Sebelum Lagu Terakhir Berakhir',
+    assetSlugOverride: 'sebelum_lagu_terakhir_berakhir',
+    coverAssetSlugOverride: 'sebelum_lagu_terakhir_berakhir',
+    author: 'Penulis KisahKu',
+    genre: 'Romansa • Musik • Slice of Life',
+    synopsis: 'Alya, vokalis band idol Starlight, tanpa sengaja bertemu Raka di stasiun setelah keduanya melewatkan kereta terakhir. Pertemuan sederhana itu mengubah cara mereka memahami mimpi, rahasia, dan cinta.',
     isVip: false,
     chapters: [
       NovelChapter(
-        title: 'Alamat yang Hilang',
-        content: '''Dara menerima kunci rumah dari bibinya, tetapi alamatnya tidak ditemukan di peta. Para tetangga hanya menunjuk gang buntu dan berkata rumah nomor tujuh sudah lama kosong.
+        title: 'Kereta Terakhir yang Terlewat',
+        illustration: 'assets/story_illustrations/sebelum_lagu_terakhir_berakhir_bab_01.png',
+        content: '''Pukul 23.48.
 
-Di ujung gang, Dara menemukan pintu kayu dengan angka tujuh terukir terbalik. Kunci itu pas, dan dari dalam terdengar jam berdetak.''',
+Suara langkah kaki terdengar menggema di lorong stasiun yang mulai sepi.
+
+Seorang perempuan berlari kecil sambil memegang tas selempangnya.
+
+"Tunggu! Tunggu sebentar!"
+
+Namun, saat ia tiba di depan gerbang tiket, kereta terakhir sudah berangkat.
+
+Perempuan itu berhenti dan menatap papan jadwal.
+
+*Kereta berikutnya akan beroperasi mulai pukul 05.00.*
+
+"Serius? Cuma telat dua menit..."
+
+Namanya Alya Renata. Usianya sembilan belas tahun dan ia merupakan vokalis utama Starlight, sebuah band idol yang sedang berada di puncak popularitas.
+
+Wajahnya sering muncul di televisi, poster, dan berbagai iklan. Namun malam ini, ia hanya ingin pulang tanpa dikenali siapa pun.
+
+Karena itulah ia mengenakan hoodie abu-abu, masker, dan topi.
+
+Alya duduk di bangku tunggu dan menghela napas.
+
+"Besok latihan jam sepuluh lagi..."
+
+Beberapa menit kemudian, seorang laki-laki datang dengan napas terengah-engah.
+
+"Ah... sial."
+
+Namanya Raka Aditya. Ia mahasiswa yang bekerja paruh waktu di sebuah toko musik.
+
+Raka juga terlambat mengejar kereta terakhir.
+
+Ia melihat Alya duduk sendirian, lalu mengambil tempat di ujung bangku yang sama.
+
+"Kereta terakhir juga?"
+
+Alya sedikit terkejut.
+
+"Iya."
+
+"Berarti kita senasib."
+
+Raka tertawa kecil.
+
+Mereka kemudian berbincang sambil menunggu waktu berlalu. Raka bercerita tentang pekerjaannya di toko musik, sedangkan Alya mengaku bekerja di sebuah perusahaan hiburan.
+
+Ketika Raka mengeluarkan ponselnya, Alya melihat aplikasi musik yang terbuka.
+
+"Starlight?" tanyanya.
+
+Raka langsung bersemangat.
+
+"Kamu suka juga?"
+
+Alya mengangguk.
+
+"Suka beberapa lagunya."
+
+"Aku penggemar mereka. Terutama vokalisnya."
+
+Alya menahan senyum di balik masker.
+
+"Kenapa?"
+
+"Karena suaranya bagus. Rasanya seperti dia benar-benar memahami lagu yang dinyanyikannya."
+
+Alya terdiam.
+
+"Kalau suatu hari kamu bertemu dengannya, apa yang akan kamu katakan?"
+
+Raka berpikir sejenak.
+
+"Aku akan bilang terima kasih. Lagu-lagunya pernah membantu aku melewati hari yang berat."
+
+Alya menunduk.
+
+Untuk pertama kalinya malam itu, seseorang membicarakan musiknya tanpa meminta foto atau tanda tangan.
+
+Pukul 04.52, pengumuman kereta pertama terdengar.
+
+Mereka berdiri dan bersiap menuju peron masing-masing.
+
+"Oh iya, namamu siapa?" tanya Raka.
+
+Alya sempat ragu.
+
+"Aira."
+
+"Kalau aku Raka. Senang bertemu denganmu, Aira."
+
+Alya tersenyum.
+
+"Senang bertemu denganmu juga."
+
+Sebelum berpisah, Raka memberikan rekomendasi lagu Starlight berjudul *Until Tomorrow*.
+
+Alya mengangguk dan berjanji akan mendengarkannya.
+
+Ketika kereta mulai bergerak, Alya membuka ponselnya dan memutar lagu tersebut.
+
+Lagu itu adalah lagu yang ia tulis sendiri.
+
+Ia kemudian mengirim pesan kepada sahabatnya, Keira.
+
+**Alya:** Kei, menurutmu aneh nggak kalau ada seseorang menyukai lagu kita, tapi nggak tahu kalau kita yang menyanyikannya?
+
+**Keira:** Kamu habis ketemu siapa?
+
+**Alya:** Seseorang yang menarik.
+
+Alya memandang jendela kereta.
+
+Malam itu, ia berharap bisa bertemu Raka lagi.
+
+Bukan sebagai Alya Renata, sang vokalis Starlight.
+
+Melainkan sebagai Aira.''',
       ),
       NovelChapter(
-        title: 'Tujuh Kamar',
-        content: '''Rumah itu memiliki tujuh kamar, meski dari luar tampak terlalu kecil. Setiap pintu dikunci berbeda dan diberi nama anggota keluarga yang tidak pernah Dara temui.
+        title: 'Gadis Bernama Aira',
+        content: '''
 
-Di meja ruang tengah, ia menemukan foto anak kecil tanpa nama. Bagian belakangnya mencatat tanggal yang sama dengan hilangnya sepupunya, Rafi.''',
+Tiga hari setelah pertemuan di stasiun, Alya kembali menjalani rutinitasnya.
+
+Latihan vokal, latihan koreografi, wawancara, pemotretan, dan rapat bersama manajemen.
+
+Semuanya terasa seperti biasa.
+
+Namun, ada satu hal yang terus mengganggu pikirannya.
+
+Raka.
+
+"Hei, Alya!"
+
+Keira menepuk bahunya.
+
+"Kamu dari tadi melamun."
+
+Alya tersentak.
+
+"Enggak."
+
+"Jangan bohong. Sejak tadi kamu melihat ponsel."
+
+Keira mendekat dan mencoba mengintip layar.
+
+Alya buru-buru mematikannya.
+
+"Rahasia!"
+
+Keira langsung tertawa.
+
+"Wah, menarik sekali."
+
+Sementara itu, di toko musik tempat Raka bekerja, sebuah kejadian kecil sedang berlangsung.
+
+Raka sedang merapikan beberapa CD ketika pintu toko terbuka.
+
+Ting!
+
+Seorang perempuan masuk mengenakan hoodie abu-abu dan masker.
+
+Raka tidak langsung memperhatikannya.
+
+Namun, ketika perempuan itu mendekati rak CD Starlight, Raka merasa pernah melihatnya.
+
+"Eh?"
+
+Perempuan itu menoleh.
+
+Raka menunjuk wajahnya.
+
+"Kamu... Aira?"
+
+Perempuan tersebut langsung terkejut.
+
+"Raka?"
+
+Raka tertawa.
+
+"Benar-benar kamu! Kebetulan sekali."
+
+Alya sebenarnya sengaja datang ke toko tersebut setelah menemukan alamatnya dari nama toko yang disebutkan Raka saat mereka bertemu.
+
+Namun, ia tidak menyangka akan langsung bertemu dengannya.
+
+"Aku cuma sedang lewat," jawab Alya.
+
+"Sedang mencari CD?"
+
+"Iya. Aku ingin melihat-lihat."
+
+Raka kemudian menunjukkan beberapa album Starlight.
+
+"Kalau kamu suka mereka, aku rekomendasikan album ini."
+
+Alya mengambil album tersebut.
+
+"Ini album terbaru, kan?"
+
+"Iya. Tapi menurutku album pertama mereka lebih bagus."
+
+"Kenapa?"
+
+"Karena terasa lebih jujur. Mereka belum terlalu terkenal waktu itu, jadi lagunya terasa lebih sederhana."
+
+Alya tersenyum kecil.
+
+"Aku juga suka album pertama mereka."
+
+Raka kemudian menawarkan kursi di dekat meja kasir.
+
+Mereka berbincang cukup lama hingga Raka hampir lupa bahwa ia sedang bekerja.
+
+Sebelum pulang, Alya membeli satu CD Starlight.
+
+"Terima kasih sudah merekomendasikannya."
+
+"Sama-sama. Datang lagi kalau mau."
+
+Alya mengangguk.
+
+Saat berjalan keluar, Raka tiba-tiba memanggilnya.
+
+"Aira!"
+
+Alya menoleh.
+
+"Ya?"
+
+"Kalau kamu tidak keberatan, boleh minta kontakmu?"
+
+Alya terdiam sebentar.
+
+Kemudian ia tersenyum.
+
+"Boleh."
+
+Malam itu, Raka mendapatkan nomor telepon perempuan yang ditemuinya di stasiun.
+
+Ia tidak tahu bahwa perempuan tersebut adalah orang yang fotonya terpampang di poster besar tepat di seberang jalan toko musiknya.''',
       ),
       NovelChapter(
-        title: 'Kamar Ibu',
-        content: '''Kamar pertama milik ibu Dara berisi buku harian yang berhenti pada tahun Rafi menghilang. Ibunya menulis bahwa ia mendengar langkah kecil di loteng setelah semua orang tidur.
+        title: 'Lagu yang Selalu Kudengar',
+        content: '''
 
-Dara menghubungi ibunya, tetapi panggilan terputus setiap kali ia menyebut nama Rafi. Ia memutuskan mengumpulkan bukti sebelum menanyakan lebih jauh.''',
+Sejak pertemuan di toko musik, Raka dan Alya mulai sering bertukar pesan.
+
+Awalnya hanya percakapan sederhana.
+
+**Raka:** Sudah dengar album yang kemarin?
+
+**Aira:** Sudah.
+
+**Raka:** Bagaimana menurutmu?
+
+**Aira:** Bagus. Terutama lagu terakhir.
+
+**Raka:** Nah, kan! Aku juga suka lagu itu.
+
+Percakapan yang awalnya singkat perlahan menjadi lebih panjang.
+
+Mereka membicarakan musik, film, makanan, dan hal-hal sederhana lainnya.
+
+Suatu sore, Raka mengajak Alya pergi ke sebuah kafe kecil yang sering ia kunjungi.
+
+Alya datang menggunakan pakaian sederhana seperti biasanya.
+
+"Kamu sudah lama menunggu?" tanyanya.
+
+"Baru lima menit."
+
+Alya duduk di hadapannya.
+
+"Tempatnya nyaman."
+
+"Makanya aku sering ke sini."
+
+Raka mengeluarkan sebuah buku kecil dari tasnya.
+
+Alya melihat beberapa tulisan dan coretan notasi musik.
+
+"Itu apa?"
+
+Raka sedikit gugup.
+
+"Ah, ini cuma catatan."
+
+"Kamu menulis lagu?"
+
+"Sedikit."
+
+"Boleh aku lihat?"
+
+Raka menyerahkan buku tersebut.
+
+Alya membaca beberapa baris lirik yang ditulis Raka.
+
+Tulisan itu sederhana, tetapi terasa tulus.
+
+"Bagus."
+
+Raka langsung menggeleng.
+
+"Belum selesai."
+
+"Kenapa belum?"
+
+"Aku tidak tahu bagaimana melanjutkannya."
+
+Alya mengembalikan buku tersebut.
+
+"Mungkin kamu terlalu memikirkan bagaimana lagu itu akan terdengar."
+
+Raka menatapnya.
+
+"Menurutmu?"
+
+"Menurutku, tulis saja apa yang ingin kamu ceritakan. Tidak semua lagu harus sempurna."
+
+Raka tersenyum.
+
+"Kamu terdengar seperti penyanyi profesional."
+
+Alya tertawa kecil.
+
+"Mungkin aku memang suka musik."
+
+Mereka menghabiskan sore itu dengan mendengarkan lagu bersama.
+
+Saat sebuah lagu Starlight diputar, Raka memberikan satu sisi earphone kepada Alya.
+
+"Kamu tahu? Ini lagu yang paling sering aku dengarkan saat sedang lelah."
+
+Alya menatap layar ponselnya.
+
+"Kenapa?"
+
+"Karena lagu ini mengingatkanku bahwa tidak apa-apa kalau hari ini gagal. Besok masih ada kesempatan."
+
+Alya tersenyum.
+
+"Kalau begitu, aku senang kamu menyukainya."
+
+Hari itu, Alya pulang dengan perasaan yang sulit dijelaskan.
+
+Ia mulai menyukai percakapan sederhana bersama Raka.
+
+Bahkan, ia mulai menantikan pesan darinya setiap malam.''',
       ),
       NovelChapter(
-        title: 'Tetangga Sebelah',
-        content: '''Pak Jaya, tetangga lama, mengaku keluarga Dara pernah menyembunyikan seseorang di rumah. Ia tidak tahu apakah itu Rafi atau anak lain yang ditemukan saat banjir.
+        title: 'Dunia yang Berbeda',
+        content: '''
 
-Ia memberikan potongan surat kabar tentang pencarian anak hilang. Nama pada berita sengaja ditutup tinta.''',
+Hari Sabtu menjadi hari yang sangat sibuk bagi Starlight.
+
+Mereka dijadwalkan tampil dalam sebuah konser musik besar.
+
+Raka sudah membeli tiket sejak beberapa minggu sebelumnya.
+
+Dimas, sahabatnya, ikut menemani.
+
+"Rak, kamu yakin mau datang sepagi ini?"
+
+"Ya. Aku ingin dapat tempat yang bagus."
+
+"Padahal konsernya masih beberapa jam lagi."
+
+Raka mengangkat tiketnya.
+
+"Ini Starlight, Dim."
+
+Dimas tertawa.
+
+"Iya, iya. Aku tahu kamu penggemar berat mereka."
+
+Di belakang panggung, Alya sedang mempersiapkan diri.
+
+Keira mendekatinya.
+
+"Kamu tahu? Hari ini banyak sekali penggemar yang datang."
+
+Alya mengangguk.
+
+"Semoga semuanya berjalan lancar."
+
+Miranda, manajer mereka, masuk ke ruang tunggu.
+
+"Lima menit lagi kalian naik panggung."
+
+Alya menarik napas panjang.
+
+Ia selalu menyukai momen sebelum pertunjukan dimulai.
+
+Ketika lampu panggung padam, teriakan penonton langsung memenuhi arena.
+
+Musik pembuka terdengar.
+
+Starlight muncul di atas panggung.
+
+Raka berdiri di antara ribuan penonton.
+
+"STAAARLIGHT!"
+
+Dimas menutup salah satu telinganya.
+
+"Berisik banget!"
+
+Raka tertawa.
+
+Namun, ketika Alya mulai menyanyikan lagu pertama, ia terdiam.
+
+Suara itu.
+
+Suara yang selama ini ia dengarkan melalui earphone.
+
+Kini terdengar langsung di hadapannya.
+
+Raka tersenyum lebar.
+
+"Dia benar-benar hebat..."
+
+Setelah beberapa lagu, Alya mengambil mikrofon.
+
+"Terima kasih sudah datang malam ini!"
+
+Penonton bersorak.
+
+Alya memandang ke arah penonton.
+
+Matanya tanpa sengaja berhenti pada seorang laki-laki yang berdiri di bagian tengah.
+
+Raka.
+
+Ia mengenali wajah itu.
+
+Raka sedang mengangkat lightstick sambil tersenyum.
+
+Alya hampir kehilangan fokus.
+
+Keira yang berdiri di sebelahnya menyadari hal tersebut.
+
+Namun, Alya segera kembali bernyanyi.
+
+Malam itu, Raka pulang dengan hati senang.
+
+Ia mengunggah foto konser ke media sosial.
+
+**Raka:** Konser terbaik tahun ini. Suara Alya benar-benar luar biasa!
+
+Di tempat lain, Alya membaca unggahan itu.
+
+Ia tersenyum sendiri.
+
+Namun, kemudian ia melihat foto dirinya di panggung.
+
+Sebuah pengingat bahwa dunia mereka sebenarnya sangat berbeda.
+
+Raka mengenal Alya sebagai seorang idol.
+
+Tetapi Aira adalah seseorang yang mulai ia sukai.
+
+Dan kedua identitas itu tidak mungkin terus dipisahkan.''',
       ),
       NovelChapter(
-        title: 'Suara dari Loteng',
-        content: '''Malamnya, Dara mendengar benda jatuh di loteng. Ia menemukan jejak kaki kecil di debu, berakhir di depan lemari yang tak memiliki pintu belakang.
+        title: 'Rahasia di Balik Panggung',
+        content: '''
 
-Di dalam lemari ada tangga sempit menuju ruang rahasia. Sebuah gambar anak-anak menunjukkan tujuh rumah berjajar, padahal gang itu hanya punya enam.''',
+Beberapa hari setelah konser, Alya mulai merasa kesulitan mengatur waktunya.
+
+Jadwal Starlight semakin padat karena mereka akan merilis album baru.
+
+Latihan berlangsung hampir setiap hari.
+
+Sementara itu, Raka juga memiliki kesibukan kuliah dan pekerjaan.
+
+Mereka semakin jarang bertemu.
+
+Suatu malam, Raka mengirim pesan.
+
+**Raka:** Minggu ini kamu sibuk?
+
+**Aira:** Sedikit.
+
+**Raka:** Mau makan bersama kalau ada waktu?
+
+Alya membaca pesan itu cukup lama.
+
+Ia ingin bertemu Raka.
+
+Namun, Miranda baru saja memberitahunya bahwa jadwal latihan akan ditambah.
+
+**Aira:** Maaf, sepertinya belum bisa.
+
+**Raka:** Tidak apa-apa. Jangan terlalu memaksakan diri.
+
+Alya tersenyum kecil.
+
+Raka selalu mengatakan hal seperti itu.
+
+Sementara itu, Keira mulai menyadari perubahan sikap Alya.
+
+"Kamu sedang dekat dengan seseorang?"
+
+Alya langsung menoleh.
+
+"Kenapa tiba-tiba bertanya begitu?"
+
+"Karena kamu selalu tersenyum setiap melihat ponsel."
+
+Alya diam.
+
+Keira mendekat.
+
+"Siapa orangnya?"
+
+"Teman."
+
+"Teman biasa?"
+
+Alya tidak menjawab.
+
+Keira tersenyum jahil.
+
+"Jadi benar!"
+
+Alya menutupi wajahnya dengan bantal.
+
+"Jangan berisik!"
+
+Namun, percakapan mereka ternyata didengar Miranda yang baru masuk.
+
+"Alya."
+
+Alya langsung duduk tegak.
+
+"Ya?"
+
+"Apakah kamu sedang berhubungan dengan seseorang?"
+
+Ruangan menjadi hening.
+
+Alya menunduk.
+
+"Belum..."
+
+Miranda menghela napas.
+
+"Aku tidak melarangmu berteman dengan siapa pun. Tapi kamu harus ingat bahwa sekarang kamu membawa nama Starlight."
+
+"Aku tahu."
+
+"Jangan sampai ada hal yang mengganggu pekerjaanmu."
+
+Alya mengangguk.
+
+Malam itu, Alya kembali mengirim pesan kepada Raka.
+
+**Aira:** Maaf kalau akhir-akhir ini aku jarang membalas.
+
+**Raka:** Tidak perlu minta maaf. Semua orang punya kesibukan.
+
+**Aira:** Kamu tidak kesal?
+
+**Raka:** Tidak. Aku juga tidak ingin menjadi alasan kamu merasa terbebani.
+
+Alya membaca pesan itu berulang kali.
+
+Ia mulai takut kehilangan seseorang yang bahkan belum benar-benar ia miliki.''',
       ),
       NovelChapter(
-        title: 'Kamar Kedua',
-        content: '''Kamar kedua menyimpan barang-barang sekolah dan buku latihan dengan tulisan berbeda. Nama Rafi muncul pada halaman terakhir, ditulis berkali-kali hingga kertas hampir robek.
+        title: 'Orang yang Tidak Mengenalku',
+        content: '''
 
-Dara menemukan nomor sekolah lama dan meminta arsip murid. Petugas mengingat keluarga itu, tetapi catatan Rafi hilang dari daftar resmi.''',
+Hari Minggu sore.
+
+Raka sedang membantu menjaga toko musik ketika Alya datang.
+
+Kali ini, Alya terlihat sedikit berbeda. Ia tidak langsung menghampiri rak CD seperti biasanya.
+
+"Raka."
+
+Raka menoleh.
+
+"Aira! Kamu datang."
+
+Alya mengangguk.
+
+"Kamu sedang sibuk?"
+
+"Tidak terlalu."
+
+Mereka duduk di dekat meja kasir.
+
+Raka memperhatikan wajah Alya.
+
+"Kamu kelihatan lelah."
+
+"Memangnya?"
+
+"Iya. Ada masalah?"
+
+Alya menggeleng.
+
+"Hanya banyak pekerjaan."
+
+Raka tidak memaksanya bercerita.
+
+Ia kemudian mengambil sebuah minuman dari kulkas kecil.
+
+"Nih."
+
+Alya menerimanya.
+
+"Terima kasih."
+
+Beberapa saat kemudian, mereka mulai membicarakan musik.
+
+Raka mengeluarkan buku catatan yang pernah diperlihatkannya.
+
+"Aku sudah melanjutkan lagu yang kemarin."
+
+Alya membaca tulisan tersebut.
+
+Kali ini liriknya lebih panjang.
+
+"Bagus sekali."
+
+"Menurutmu?"
+
+"Iya. Kamu sudah menemukan bagian akhirnya?"
+
+Raka menggeleng.
+
+"Belum."
+
+Alya berpikir sebentar.
+
+"Mungkin lagu ini belum perlu berakhir."
+
+Raka menatapnya.
+
+"Kenapa?"
+
+"Karena terkadang ada cerita yang masih ingin dilanjutkan."
+
+Raka tersenyum.
+
+"Kamu selalu punya jawaban yang menarik."
+
+Tiba-tiba, ponsel Alya berdering.
+
+Nama Miranda muncul di layar.
+
+Alya langsung berdiri.
+
+"Maaf, aku harus pergi."
+
+"Baiklah."
+
+Alya berjalan menuju pintu.
+
+Namun, sebelum keluar, ia menoleh.
+
+"Raka."
+
+"Ya?"
+
+"Kalau suatu hari kamu mengetahui sesuatu tentangku yang mungkin membuatmu terkejut, apa kamu akan tetap mau berteman denganku?"
+
+Raka terlihat bingung.
+
+"Tentu saja. Memangnya kamu melakukan sesuatu yang aneh?"
+
+Alya tertawa kecil.
+
+"Belum."
+
+"Kalau begitu, tidak masalah."
+
+Alya tersenyum.
+
+Namun, ketika ia keluar dari toko, sebuah mobil hitam sudah menunggunya.
+
+Di dalam mobil, Miranda terlihat serius.
+
+"Alya, kamu tidak bisa terus seperti ini."
+
+Alya terdiam.
+
+Miranda kemudian menunjukkan sebuah foto.
+
+Foto Alya yang sedang keluar dari toko musik bersama Raka.
+
+"Orang ini siapa?"
+
+Alya tidak menjawab.
+
+Untuk pertama kalinya, rahasianya mulai terancam.''',
       ),
       NovelChapter(
-        title: 'Catatan Hujan',
-        content: '''Buku harian bibinya mencatat banjir besar pada malam Rafi menghilang. Keluarga mengungsi ke rumah nomor tujuh, namun satu halaman tentang setelah banjir disobek.
+        title: 'Lagu yang Belum Selesai',
+        content: '''
 
-Dara mencari bagian yang hilang di sela lantai. Ia menemukan potongan kertas bertuliskan: kami mendengar ketukan dari kamar yang tidak pernah dibangun.''',
+Beberapa hari berlalu.
+
+Raka sedang duduk di kamarnya sambil memetik gitar.
+
+Di hadapannya terdapat buku catatan yang sudah hampir penuh.
+
+Ia sedang mengerjakan lagu yang beberapa minggu terakhir terus ia pikirkan.
+
+Lagu itu terinspirasi dari seseorang.
+
+Seseorang yang ditemuinya di stasiun.
+
+Seseorang bernama Aira.
+
+Raka mulai menyanyikan melodinya pelan.
+
+Ia kemudian berhenti.
+
+"Kurang sesuatu..."
+
+Dimas yang sedang duduk di kasur langsung menoleh.
+
+"Kurang apa?"
+
+"Entahlah."
+
+"Kalau lagu, ya tinggal diselesaikan."
+
+Raka tertawa.
+
+"Semudah itu?"
+
+"Kalau tidak selesai, ya simpan saja. Besok dilanjutkan."
+
+Dimas mengambil ponsel.
+
+"Ngomong-ngomong, kamu akhir-akhir ini sering sekali pergi."
+
+"Memangnya?"
+
+"Iya. Jangan-jangan kamu sedang dekat dengan seseorang."
+
+Raka terdiam.
+
+Dimas langsung menunjuknya.
+
+"Nah! Benar, kan?"
+
+"Berisik."
+
+"Siapa namanya?"
+
+"Aira."
+
+Dimas tertawa.
+
+"Nama yang bagus."
+
+Raka hanya tersenyum.
+
+Sementara itu, Alya sedang berada di studio latihan.
+
+Ia baru selesai merekam vokal untuk album terbaru Starlight.
+
+Keira mendekatinya.
+
+"Bagaimana dengan temanmu itu?"
+
+Alya meletakkan headphone.
+
+"Masih baik."
+
+"Sudah bilang siapa dirimu?"
+
+Alya menggeleng.
+
+Keira duduk di sebelahnya.
+
+"Alya, kamu tidak bisa menyembunyikan itu selamanya."
+
+"Aku tahu."
+
+"Terus?"
+
+Alya memandang mikrofon di depannya.
+
+"Aku takut semuanya berubah."
+
+Keira terdiam.
+
+Alya melanjutkan.
+
+"Ketika bersama dia, aku tidak perlu menjadi seseorang yang selalu tersenyum di depan kamera. Aku bisa menjadi diriku sendiri."
+
+Keira tersenyum lembut.
+
+"Kalau begitu, mungkin kamu harus memberinya kesempatan untuk mengenal dirimu yang sebenarnya."
+
+Malam itu, Raka mengirimkan rekaman lagu kepada Alya.
+
+**Raka:** Aku akhirnya menyelesaikannya.
+
+Alya memasang earphone dan memutar rekaman tersebut.
+
+Melodinya sederhana, dimainkan dengan gitar akustik.
+
+Liriknya menceritakan seseorang yang bertemu orang asing pada malam ketika ia melewatkan kereta terakhir.
+
+Alya tersenyum.
+
+**Aira:** Aku suka lagunya.
+
+**Raka:** Benarkah?
+
+**Aira:** Iya. Rasanya hangat.
+
+**Raka:** Aku menulisnya karena teringat seseorang.
+
+Alya menatap layar.
+
+**Aira:** Siapa?
+
+**Raka:** Rahasia.
+
+Alya tertawa kecil.
+
+Ia tidak tahu bahwa lagu itu sebenarnya ditulis untuk dirinya.''',
       ),
       NovelChapter(
-        title: 'Denah Lama',
-        content: '''Arsip kota menyimpan denah sebelum gang direnovasi. Rumah nomor tujuh ternyata pernah menjadi panti sementara untuk anak-anak korban banjir.
+        title: 'Nama yang Sebenarnya',
+        content: '''
 
-Dara menemukan nama pengurusnya, seorang perempuan bernama Lastri. Di alamat terakhir Lastri, ia mendapat foto yang memperlihatkan Rafi berdiri bersama seorang anak lain.''',
+Hari yang selama ini ditakuti Alya akhirnya datang.
+
+Starlight mengumumkan acara khusus untuk penggemar. Beberapa orang terpilih mendapatkan kesempatan mengunjungi studio dan bertemu anggota band.
+
+Raka berhasil mendapatkan undangan melalui undian resmi.
+
+Ia sangat senang.
+
+Dimas bahkan ikut mengantarnya.
+
+"Selamat, penggemar nomor satu."
+
+"Jangan mengejek."
+
+"Kalau bertemu Alya, jangan pingsan."
+
+Raka tertawa.
+
+"Memangnya aku anak kecil?"
+
+Di dalam studio, para anggota Starlight sedang bersiap.
+
+Alya mengetahui bahwa Raka termasuk salah satu pengunjung hari itu.
+
+Ia berdiri di depan cermin cukup lama.
+
+Keira mendekatinya.
+
+"Kamu siap?"
+
+Alya mengangguk, meski wajahnya terlihat gugup.
+
+Acara dimulai.
+
+Para penggemar masuk secara bergantian untuk menyapa anggota band.
+
+Raka akhirnya mendapat giliran.
+
+Ia berjalan memasuki ruangan dan melihat seluruh anggota Starlight duduk di depan meja.
+
+"Selamat datang!" sapa Keira.
+
+Raka tersenyum.
+
+"Terima kasih."
+
+Kemudian matanya berhenti pada sosok di tengah.
+
+Alya.
+
+Vokalis yang selama ini ia kagumi.
+
+Raka tersenyum lebar.
+
+"Senang sekali akhirnya bisa bertemu denganmu."
+
+Alya tersenyum, tetapi kali ini ia terlihat gugup.
+
+"Terima kasih sudah datang."
+
+Raka kemudian duduk dan berbincang dengan anggota lainnya.
+
+Ketika acara hampir selesai, Alya meminta izin kepada staf untuk berbicara sebentar dengan Raka di ruang sebelah.
+
+Raka terlihat bingung.
+
+"Ada apa?"
+
+Alya menarik napas panjang.
+
+"Raka, ada sesuatu yang harus aku ceritakan."
+
+"Ya?"
+
+Alya perlahan membuka masker yang selama ini ia kenakan saat bertemu Raka.
+
+Kemudian ia menatapnya.
+
+"Namaku bukan Aira."
+
+Raka terdiam.
+
+"Namaku Alya Renata."
+
+Dunia Raka terasa berhenti sesaat.
+
+Ia menatap perempuan di depannya.
+
+Alya.
+
+Alya dari Starlight.
+
+Perempuan yang selama ini menjadi idol favoritnya.
+
+Perempuan yang fotonya selalu ia simpan di ponsel.
+
+Perempuan yang pernah ia ceritakan kepada Aira.
+
+"Kamu..."
+
+Alya menunduk.
+
+"Maaf karena sudah berbohong."
+
+Raka tidak langsung menjawab.
+
+Ia masih mencoba memahami semuanya.
+
+"Jadi selama ini..."
+
+"Iya. Aku adalah Alya yang selama ini kamu sukai sebagai penyanyi."
+
+Raka duduk perlahan.
+
+Ia kemudian tertawa kecil karena tidak tahu harus bereaksi bagaimana.
+
+"Jadi perempuan yang pernah aku temui di stasiun itu..."
+
+"Adalah aku."
+
+Raka menatap Alya cukup lama.
+
+"Aku tidak tahu harus berkata apa."
+
+Alya menunduk lebih dalam.
+
+"Kalau kamu marah, aku mengerti."
+
+Namun, Raka justru menggeleng.
+
+"Aku tidak marah karena kamu seorang idol."
+
+Alya mengangkat wajahnya.
+
+"Aku hanya sedikit sedih karena kamu merasa harus menyembunyikan hal itu dariku."
+
+Alya terdiam.
+
+Raka melanjutkan.
+
+"Tapi aku ingin tahu satu hal."
+
+"Apa?"
+
+"Selama kita bersama, apakah kamu benar-benar menikmati waktu itu?"
+
+Alya tersenyum tipis.
+
+"Iya. Itu adalah salah satu bagian terbaik dari hariku."
+
+Raka mengangguk.
+
+"Kalau begitu, aku tidak keberatan mengenalmu lagi."
+
+Alya menahan senyum.
+
+Namun, kini mereka sama-sama tahu bahwa hubungan mereka tidak akan sesederhana sebelumnya.''',
       ),
       NovelChapter(
-        title: 'Anak dalam Foto',
-        content: '''Anak kedua dalam foto adalah Bima, yang kini menjadi pemilik toko di dekat gang. Ia mengingat Rafi sebagai teman yang tinggal beberapa bulan di rumah keluarga Dara.
+        title: 'Antara Cinta dan Mimpi',
+        content: '''
 
-Bima berkata Rafi tidak hilang; ia dibawa kerabat jauh setelah banjir. Keluarga Dara merahasiakannya karena pertengkaran tentang hak asuh.''',
+Setelah mengetahui identitas Alya, hubungan mereka berubah.
+
+Bukan karena Raka berhenti menyukai Alya.
+
+Justru karena sekarang ia memahami betapa besar dunia yang harus dijaga perempuan itu.
+
+Mereka tidak bisa lagi bertemu sembarangan.
+
+Setiap pertemuan harus direncanakan.
+
+Setiap pesan harus berhati-hati.
+
+Alya juga mulai mendapat tekanan dari manajemen.
+
+Suatu hari, Miranda memanggilnya ke ruang rapat.
+
+"Alya, ada beberapa foto yang mulai beredar."
+
+Alya menatap layar.
+
+Terlihat foto dirinya bersama Raka di toko musik.
+
+"Siapa laki-laki itu?"
+
+Alya diam sejenak.
+
+"Temanku."
+
+Miranda menghela napas.
+
+"Kamu tahu bagaimana publik bisa bereaksi."
+
+"Aku tahu."
+
+"Karier Starlight sedang berkembang. Jangan sampai masalah pribadi mengganggu semuanya."
+
+Alya menunduk.
+
+Sementara itu, Raka mulai merasa tidak nyaman.
+
+Ia tidak ingin menjadi alasan Alya mendapatkan masalah.
+
+Suatu malam, mereka bertemu di sebuah taman kecil.
+
+Alya datang menggunakan topi dan masker.
+
+Raka sudah menunggu di bangku.
+
+"Maaf menunggu lama."
+
+"Tidak apa-apa."
+
+Alya duduk di sebelahnya.
+
+Mereka terdiam beberapa saat.
+
+Kemudian Raka membuka suara.
+
+"Alya."
+
+"Hm?"
+
+"Menurutmu, kita sebaiknya bagaimana?"
+
+Alya menatapnya.
+
+"Maksudmu?"
+
+"Aku tidak ingin membuat hidupmu semakin sulit."
+
+Alya terdiam.
+
+Raka melanjutkan.
+
+"Aku tahu kamu punya mimpi. Kamu sudah bekerja keras untuk sampai di posisi sekarang."
+
+Alya menggenggam kedua tangannya.
+
+"Aku juga ingin tetap bertemu denganmu."
+
+"Tapi..."
+
+"Aku tahu risikonya."
+
+Raka menatap Alya.
+
+"Kalau begitu, kita harus menemukan cara agar keduanya tetap bisa berjalan."
+
+Alya tersenyum sedih.
+
+Namun, tidak semua hal dapat diselesaikan semudah itu.
+
+Beberapa hari kemudian, Raka menerima pesan dari Alya.
+
+**Alya:** Maaf. Untuk sementara, mungkin kita tidak bisa bertemu dulu.
+
+Raka membaca pesan itu lama sekali.
+
+**Raka:** Tidak apa-apa. Fokuslah pada pekerjaanmu.
+
+**Alya:** Kamu tidak kecewa?
+
+**Raka:** Tentu aku ingin bertemu denganmu. Tapi aku juga ingin melihatmu berhasil meraih mimpimu.
+
+Alya menatap layar ponselnya.
+
+Air matanya hampir jatuh.
+
+Ia kemudian membalas.
+
+**Alya:** Terima kasih, Raka.
+
+Malam itu, mereka tidak saling bertemu.
+
+Namun, Raka tetap mendengarkan lagu Starlight sebelum tidur.
+
+Dan Alya tetap membaca pesan terakhir Raka sebelum naik panggung.''',
       ),
       NovelChapter(
-        title: 'Kamar Ketiga',
-        content: '''Kamar ketiga berisi koper lama dengan nama Bima, bukan anggota keluarga. Di dalamnya ada surat-surat yang menunjukkan ia sempat tinggal di rumah nomor tujuh bersama Rafi.
+        title: 'Sebelum Lagu Terakhir Berakhir',
+        illustration: 'assets/story_illustrations/sebelum_lagu_terakhir_berakhir_bab_10.png',
+        content: '''
 
-Bima mengaku keluarganya mengasuh Rafi, tetapi ia tidak tahu mengapa semua orang menyebut anak itu hilang. Ia bersedia membantu Dara mencari jawabannya.''',
-      ),
-      NovelChapter(
-        title: 'Surat yang Disimpan',
-        content: '''Mereka menemukan surat dari ibu Rafi yang meminta keluarga Dara tidak mengungkap lokasi anaknya selama proses hukum berjalan. Surat itu disimpan setelah masalah selesai, tetapi tak pernah dibuka kembali.
+Tiga bulan berlalu.
 
-Dara mulai memahami bahwa rumah itu bukan tempat menyembunyikan kejahatan, melainkan tempat keluarga mengambil keputusan dalam kepanikan.''',
-      ),
-      NovelChapter(
-        title: 'Perjalanan ke Selatan',
-        content: '''Alamat baru Rafi berada di kota selatan. Dara dan Bima pergi bersama, membawa foto dan surat sebagai bukti hubungan keluarga.
+Starlight sedang mempersiapkan konser terbesar mereka sejak debut.
 
-Di perjalanan, Bima mengaku pernah merasa dilupakan karena semua perhatian tertuju pada Rafi. Ia ingin membantu tanpa menghapus rasa sakitnya sendiri.''',
-      ),
-      NovelChapter(
-        title: 'Rafi yang Dewasa',
-        content: '''Rafi kini bekerja sebagai guru dan menyambut mereka dengan bingung. Ia mengingat banjir, tetapi tidak tahu keluarga Dara sempat mencari atau menunggunya.
+Konser tersebut menjadi penutup rangkaian tur nasional sekaligus perayaan album terbaru.
 
-Dara menunjukkan foto masa kecil. Rafi tertawa kecil melihat rambutnya, lalu bertanya mengapa mereka baru datang setelah bertahun-tahun.''',
-      ),
-      NovelChapter(
-        title: 'Kebenaran Keluarga',
-        content: '''Dara menceritakan surat dan keputusan keluarga. Rafi marah karena ia tumbuh dengan kisah bahwa orang tuanya meninggalkannya tanpa jejak.
+Alya semakin sibuk.
 
-Bima mengakui ia dulu merasa lega ketika Rafi pergi, lalu menyesal karena tidak berusaha menghubunginya. Rafi meminta waktu untuk menerima semuanya.''',
-      ),
-      NovelChapter(
-        title: 'Kamar Keempat',
-        content: '''Setelah kembali, Dara membuka kamar keempat yang milik kakeknya. Di dalamnya terdapat berkas pengasuhan resmi yang membuktikan Rafi tidak pernah diculik.
+Namun, ada sesuatu yang berbeda dalam dirinya.
 
-Berkas itu menjelaskan bahwa keputusan dibuat untuk melindungi anak saat banjir. Nenek Dara menyimpan semuanya, berharap suatu hari keluarga siap membaca bersama.''',
-      ),
-      NovelChapter(
-        title: 'Pulang ke Gang',
-        content: '''Rafi setuju mengunjungi rumah nomor tujuh. Ia berhenti lama di depan pintu, lalu mengenali tanda tinggi badannya di kusen yang masih tersisa.
+Ia mulai menulis lagu lagi.
 
-Dara tidak meminta ia memaafkan siapa pun. Mereka berjalan ke kamar rahasia bersama, membiarkan Rafi memilih apa yang ingin ia lihat.''',
-      ),
-      NovelChapter(
-        title: 'Ketukan Terakhir',
-        content: '''Ketukan dari loteng kembali terdengar, tetapi kali ini Rafi mengenali bunyinya sebagai pipa lama yang memuai. Rahasia rumah berubah menjadi sesuatu yang dapat dijelaskan.
+Bukan lagu tentang popularitas, bukan pula lagu tentang impian menjadi penyanyi terkenal.
 
-Ia tertawa lega dan membantu memperbaiki pipa. Keluarga yang berkumpul mulai berbicara tentang banjir tanpa mengubahnya menjadi kisah hantu.''',
-      ),
-      NovelChapter(
-        title: 'Pertemuan Keluarga',
-        content: '''Dara mengundang keluarga dan tetangga untuk membaca surat-surat lama. Setiap orang menceritakan bagian yang mereka ingat, termasuk rasa takut dan kesalahan mereka.
+Melainkan lagu tentang seseorang yang pernah ia temui pada malam ketika ia kehilangan kereta terakhir.
 
-Rafi mendengarkan tanpa harus langsung memaafkan. Ia meminta salinan arsip agar kisahnya tidak lagi dihapus dari sejarah keluarga.''',
-      ),
-      NovelChapter(
-        title: 'Rumah Dibuka',
-        content: '''Rumah nomor tujuh dibersihkan dan dijadikan ruang arsip kampung. Foto, denah, dan cerita para penyintas banjir ditempatkan di tujuh kamar.
+Judulnya: **Sebelum Lagu Terakhir Berakhir**.
 
-Dara dan Bima membuat katalog agar setiap nama dapat ditemukan. Rafi menyumbangkan buku-buku sekolah yang dulu ia tinggalkan.''',
-      ),
-      NovelChapter(
-        title: 'Alamat Baru',
-        content: '''Rafi kembali ke kotanya, tetapi berjanji mengunjungi gang setiap bulan. Ia dan Bima mulai membangun persahabatan baru, perlahan dan tanpa menuntut masa lalu dihapus.
+Keira membaca lirik lagu tersebut.
 
-Dara menambahkan rumah nomor tujuh ke peta resmi. Kini alamat itu tidak lagi hilang; siapa pun dapat menemukannya dan mengetahui cerita yang tersimpan di dalamnya.''',
+"Ini tentang Raka?"
+
+Alya mengangguk.
+
+Keira tersenyum.
+
+"Bagus sekali."
+
+"Aku belum tahu apakah akan memasukkannya ke konser."
+
+"Kenapa?"
+
+Alya memandang lembaran lirik.
+
+"Karena aku tidak tahu apakah dia akan mendengarnya."
+
+Keira tertawa kecil.
+
+"Kalau dia benar-benar menyukaimu, tentu dia akan mendengarkan."
+
+Hari konser tiba.
+
+Raka mendapatkan tiket dari Dimas yang kebetulan tidak bisa hadir.
+
+Ia datang sendirian.
+
+Lampu arena mulai padam.
+
+Ribuan penonton bersorak ketika Starlight muncul di atas panggung.
+
+Alya berdiri di tengah panggung.
+
+Ia menyapa para penggemar.
+
+"Terima kasih sudah datang malam ini!"
+
+Konser berlangsung meriah.
+
+Mereka menyanyikan lagu-lagu populer, menampilkan koreografi, dan berinteraksi dengan penonton.
+
+Menjelang akhir acara, Alya mengambil mikrofon.
+
+"Ada satu lagu yang ingin kami bawakan malam ini."
+
+Penonton mulai tenang.
+
+"Lagu ini sedikit berbeda dari lagu-lagu kami sebelumnya. Aku menulisnya berdasarkan sebuah pertemuan sederhana."
+
+Alya menarik napas.
+
+"Semoga orang yang menjadi alasan lagu ini ditulis juga sedang mendengarkannya."
+
+Musik mulai dimainkan.
+
+Melodi gitar akustik terdengar lembut.
+
+Alya mulai bernyanyi.
+
+Lagu itu menceritakan dua orang asing yang bertemu di stasiun, dua orang yang sama-sama melewatkan kereta terakhir, dan percakapan sederhana yang ternyata mengubah kehidupan mereka.
+
+Raka terdiam.
+
+Ia mengenali cerita itu.
+
+Bahkan beberapa kalimat di dalam lagu terasa sangat familiar.
+
+Ia tersenyum.
+
+"Alya..."
+
+Di atas panggung, Alya terus bernyanyi.
+
+Untuk pertama kalinya, ia tidak merasa sedang menyanyikan lagu untuk jutaan orang.
+
+Ia merasa sedang menceritakan sesuatu kepada satu orang.
+
+Seseorang yang membuatnya memahami bahwa dirinya bisa dicintai bukan hanya karena suara dan wajahnya.
+
+Tetapi juga karena dirinya sendiri.
+
+Setelah konser selesai, Raka menerima pesan.
+
+**Alya:** Kamu sudah pulang?
+
+**Raka:** Belum. Masih di sekitar arena.
+
+**Alya:** Bisa tunggu sebentar?
+
+**Raka:** Bisa.
+
+Beberapa menit kemudian, Alya muncul di pintu keluar samping.
+
+Ia mengenakan hoodie abu-abu yang sama seperti malam pertama mereka bertemu.
+
+Raka tersenyum ketika melihatnya.
+
+"Sudah lama tidak bertemu."
+
+Alya mengangguk.
+
+"Iya."
+
+Mereka berjalan menuju sebuah taman kecil tidak jauh dari arena.
+
+Malam itu terasa seperti mengulang pertemuan pertama mereka.
+
+Hanya saja, kali ini mereka tidak perlu berpura-pura menjadi orang lain.
+
+"Aku mendengar lagunya," kata Raka.
+
+Alya menoleh.
+
+"Bagaimana?"
+
+Raka tersenyum.
+
+"Bagus sekali."
+
+"Benarkah?"
+
+"Iya. Tapi ada satu hal yang ingin kutanyakan."
+
+"Apa?"
+
+"Apakah lagu itu benar-benar tentang kita?"
+
+Alya menatapnya beberapa saat.
+
+Kemudian ia mengangguk.
+
+"Iya."
+
+Raka tertawa kecil.
+
+"Aku merasa tersanjung."
+
+Alya ikut tertawa.
+
+Beberapa saat kemudian, Alya berhenti berjalan.
+
+"Raka."
+
+"Ya?"
+
+"Aku ingin mengatakan sesuatu."
+
+Raka menunggu.
+
+Alya menarik napas.
+
+"Aku tidak tahu bagaimana masa depanku nanti. Aku masih harus bekerja, tampil, dan mengejar banyak hal. Mungkin akan ada banyak waktu ketika aku tidak bisa bertemu denganmu."
+
+Raka mengangguk.
+
+"Aku mengerti."
+
+"Tapi aku ingin tetap mengenalmu. Bukan hanya sebagai seseorang yang pernah kutemui di stasiun."
+
+Alya menatapnya.
+
+"Aku ingin mengenalmu sebagai Alya. Sebagai diriku sendiri."
+
+Raka tersenyum.
+
+"Kalau begitu, aku juga ingin mengenalmu."
+
+Alya menunduk malu.
+
+Raka kemudian berkata pelan.
+
+"Sejujurnya, dulu aku pikir idol yang kusukai hanya bisa kulihat dari jauh."
+
+Ia berhenti sebentar.
+
+"Tapi sekarang aku sadar, orang yang kusukai ternyata juga punya hari buruk, bisa merasa lelah, dan kadang hanya ingin minum susu stroberi di stasiun."
+
+Alya tertawa.
+
+"Itu bagian yang paling tidak penting!"
+
+"Menurutku penting."
+
+Mereka tertawa bersama.
+
+Kemudian Raka mengeluarkan buku catatannya.
+
+"Aku juga membawa sesuatu."
+
+Alya melihatnya.
+
+"Apa itu?"
+
+"Lagu yang pernah kuceritakan."
+
+Raka membuka halaman terakhir.
+
+Di sana tertulis sebuah judul.
+
+**Sampai Kereta Berikutnya Datang.**
+
+"Aku ingin suatu hari bisa menyelesaikan lagu ini bersamamu."
+
+Alya memandang tulisan tersebut.
+
+Kemudian ia tersenyum lebar.
+
+"Aku mau."
+
+Mereka kembali berjalan menyusuri jalanan malam.
+
+Tidak ada kamera.
+
+Tidak ada sorotan panggung.
+
+Hanya dua orang yang berjalan berdampingan.
+
+Bagi Alya, Raka bukanlah penggemar yang berhasil mendapatkan perhatian idolanya.
+
+Dan bagi Raka, Alya bukan sekadar penyanyi terkenal yang selama ini ia kagumi.
+
+Mereka hanyalah dua orang yang bertemu secara tidak sengaja, lalu perlahan menemukan tempat untuk saling berbagi cerita.
+
+Beberapa minggu kemudian, Starlight merilis album baru.
+
+Lagu *Sebelum Lagu Terakhir Berakhir* menjadi salah satu lagu paling populer dalam album tersebut.
+
+Sementara itu, Raka akhirnya berhasil menyelesaikan lagu ciptaannya.
+
+Suatu sore, mereka bertemu di toko musik tempat Raka bekerja.
+
+Alya duduk di kursi dekat meja kasir sambil memegang sebuah minuman stroberi.
+
+"Raka."
+
+"Hm?"
+
+"Kalau nanti aku terkenal semakin besar, kamu masih mau bertemu denganku?"
+
+Raka tersenyum.
+
+"Selama kamu masih mau datang ke toko ini, tentu saja."
+
+Alya tertawa.
+
+"Jawabanmu selalu sederhana."
+
+"Karena aku memang orang sederhana."
+
+Alya memandangnya beberapa saat.
+
+Kemudian ia berkata pelan.
+
+"Kalau begitu, jangan bosan menungguku."
+
+Raka menggeleng.
+
+"Aku tidak keberatan menunggu. Tapi jangan sampai kamu melewatkan kereta terakhir lagi."
+
+Alya tertawa.
+
+"Baiklah. Aku akan berusaha."
+
+Di luar toko, matahari mulai tenggelam.
+
+Musik dari radio kecil terdengar memenuhi ruangan.
+
+Dan untuk pertama kalinya, Alya merasa tidak perlu terburu-buru mengejar waktu.
+
+Karena sekarang ia tahu, ada seseorang yang ingin berjalan bersamanya, bahkan ketika perjalanan itu tidak selalu mudah.
+
+**Terkadang, lagu terbaik tidak dimulai dari panggung besar atau suara tepuk tangan. Terkadang, lagu terbaik dimulai dari dua orang asing yang bertemu di sebuah stasiun, setelah sama-sama melewatkan kereta terakhir.**
+
+**TAMAT — SEASON 1**''',
       ),
     ],
   ),
   NovelStory(
-    title: 'Lorong Ketiga Belas',
-    author: 'Bagas Wiratama',
-    genre: 'Horor • Misteri',
-    synopsis: 'Petugas malam rumah sakit menemukan lorong yang tidak tercantum di denah. Ia menyelidiki asal suara panggilan dari sana sebelum lorong itu mulai muncul di setiap lantai.',
+    title: 'HEROES: Dewa di Mata Manusia',
+    assetSlugOverride: 'heroes_dewa_di_mata_manusia',
+    coverAssetSlugOverride: 'heroes_dewa_di_mata_manusia',
+    author: 'Penulis KisahKu',
+    genre: 'Superhero • Action • Political Drama',
+    synopsis: 'Tahun 2045, organisasi HEROES mengatur manusia super bernama Apex yang disembah sebagai penyelamat dunia. Di balik citranya, Apex paling populer, Solaris, percaya manusia seharusnya tunduk pada kekuatannya.',
     isVip: false,
     chapters: [
       NovelChapter(
-        title: 'Panggilan Malam',
-        content: '''Reno bekerja sebagai petugas malam di rumah sakit tua. Pada pukul satu lewat tiga belas, pengeras suara memanggil pasien dari lorong yang tidak ada di denah.
+        title: 'Dewa yang Turun dari Langit',
+        illustration:
+            'assets/story_illustrations/heroes_dewa_di_mata_manusia_bab_01.png',
+        content: '''Tahun 2045.
 
-Ia memeriksa semua bangsal dan menemukan pintu baru di ujung tangga. Di atasnya tertulis angka 13, meski rumah sakit hanya memiliki dua belas lantai.''',
+Langit kota New York dipenuhi awan kelabu. Sirene terdengar dari berbagai penjuru kota. Sebuah gedung perkantoran terbakar setelah terjadi ledakan di lantai atas.
+
+Orang-orang berlarian menjauhi bangunan tersebut. Petugas pemadam kebakaran berusaha mengendalikan situasi, sementara beberapa orang masih terjebak di dalam.
+
+Di tengah kekacauan itu, sebuah suara terdengar dari langit.
+
+"Tenanglah. Aku sudah datang."
+
+Cahaya keemasan muncul di antara gedung-gedung tinggi.
+
+Seorang pria berambut pirang dengan pakaian putih keemasan turun perlahan. Jubah merahnya bergerak tertiup angin.
+
+Namanya Adrian Voss.
+
+Namun, dunia mengenalnya dengan nama **Solaris**.
+
+"Solaris!"
+
+"Dia datang!"
+
+"Syukurlah, kita selamat!"
+
+Orang-orang mulai bersorak. Beberapa mengangkat ponsel untuk merekam kedatangannya.
+
+Solaris mengangkat satu tangannya.
+
+Dalam sekejap, cahaya keemasan menyelimuti tubuhnya. Ia terbang menuju gedung yang terbakar, lalu mengangkat bagian bangunan yang runtuh untuk membuka jalan keluar.
+
+Beberapa menit kemudian, seluruh orang yang terjebak berhasil dievakuasi.
+
+Kamera televisi langsung menyorot wajahnya.
+
+"Solaris kembali menyelamatkan ratusan warga! Pahlawan nomor satu dunia sekali lagi membuktikan kekuatannya!"
+
+Solaris tersenyum.
+
+Namun, setelah kamera dimatikan, senyum itu menghilang.
+
+"Berapa banyak kamera yang merekamku?"
+
+Seorang staf HEROES menjawab, "Semua stasiun televisi utama, Tuan."
+
+"Bagus."
+
+Solaris memandang gedung yang terbakar.
+
+"Pastikan rekaman penyelamatan tadi menjadi berita utama."
+
+Staf itu mengangguk.
+
+Di tempat lain, seorang jurnalis muda bernama Noah Bennett sedang menonton siaran tersebut melalui televisi kecil di kantornya.
+
+Ia memperhatikan sesuatu yang aneh.
+
+Menurut laporan resmi, seluruh korban telah dievakuasi dengan selamat. Namun, sebuah video warga yang beredar di internet memperlihatkan bahwa ada bagian gedung yang runtuh sebelum Solaris tiba.
+
+Noah membuka laptopnya dan membandingkan kedua rekaman tersebut.
+
+"Waktunya tidak cocok..."
+
+Ia mulai mencari laporan lama mengenai kejadian serupa.
+
+Semakin banyak ia membaca, semakin banyak kejanggalan yang ditemukan.
+
+Beberapa insiden yang melibatkan superhero ternyata memiliki laporan berbeda antara pihak kepolisian dan HEROES International.
+
+Noah menyandarkan tubuhnya.
+
+"Jangan-jangan selama ini ada sesuatu yang disembunyikan."
+
+Di sebuah apartemen mewah, Solaris berdiri di depan jendela besar. Kota terlihat kecil dari ketinggiannya.
+
+Ia menatap layar televisi yang menampilkan wajahnya.
+
+Berita utama hari itu berbunyi:
+
+**SOLARIS, PAHLAWAN TERHEBAT SEPANJANG SEJARAH.**
+
+Adrian tersenyum tipis.
+
+"Manusia memang membutuhkan seseorang untuk disembah."
+
+Ia mematikan televisi.
+
+"Dan seseorang itu adalah aku."''',
       ),
       NovelChapter(
-        title: 'Pintu Terkunci',
-        content: '''Pintu itu tidak memiliki gagang dari luar. Reno mendengar langkah kaki di baliknya dan melaporkan kejadian kepada kepala jaga, yang menyuruhnya tidak membicarakannya.
+        title: 'Pahlawan di Depan Kamera',
+        content:
+            '''Gedung pusat HEROES International berdiri megah di tengah kota.
 
-Keesokan malam, pasien bernama Nita meminta pulang karena melihat lorong yang sama dalam mimpinya. Ia belum pernah mendengar kisah angka tiga belas.''',
+Bangunan itu lebih menyerupai perusahaan teknologi raksasa daripada markas para pahlawan. Di dalamnya terdapat studio televisi, ruang konferensi, pusat pelatihan, dan kantor para manajer.
+
+Hari itu, sebuah konferensi pers digelar untuk memperkenalkan para superhero peringkat tertinggi.
+
+Solaris duduk di tengah panggung.
+
+Di sebelah kirinya terdapat Vortex, superhero yang dikenal dengan kecepatan dan kekuatan listriknya. Di sebelah kanan duduk Seraphine, pahlawan yang selalu tampil dengan senyum ramah.
+
+"Solaris, apa pesan Anda kepada masyarakat setelah penyelamatan kemarin?" tanya seorang wartawan.
+
+Solaris mendekatkan mikrofon.
+
+"Jangan takut. Selama aku masih berada di sini, dunia akan baik-baik saja."
+
+Para wartawan bertepuk tangan.
+
+Vortex meliriknya.
+
+"Jawaban yang sama seperti biasanya," bisiknya.
+
+Solaris mendengarnya, tetapi tidak bereaksi.
+
+Setelah konferensi selesai, mereka kembali ke ruang khusus para Apex.
+
+Vortex melemparkan botol minuman ke meja.
+
+"Seluruh berita selalu tentangmu."
+
+Solaris membuka sarung tangannya.
+
+"Karena aku memang pantas mendapatkannya."
+
+"Kau pikir aku tidak pantas?"
+
+Solaris menoleh.
+
+"Damian, popularitas bukan sesuatu yang bisa diminta. Itu sesuatu yang harus kau miliki."
+
+Vortex mengepalkan tangannya. Percikan listrik kecil muncul di sekitar jarinya.
+
+Seraphine hanya memperhatikan mereka.
+
+"Jangan bertengkar. Kita semua berada di pihak yang sama."
+
+Solaris tertawa kecil.
+
+"Benarkah?"
+
+Ia berjalan melewati Vortex.
+
+"Kalau begitu, buktikan bahwa kau berguna."
+
+Di lantai bawah, Noah datang ke kantor HEROES untuk meminta wawancara mengenai laporan penyelamatan.
+
+Namun, permintaannya ditolak.
+
+"Maaf, semua informasi sudah disampaikan melalui konferensi pers," kata seorang staf.
+
+"Saya hanya ingin melihat laporan kejadian secara lengkap."
+
+"Dokumen tersebut bersifat internal."
+
+Noah mengeluarkan kartu persnya.
+
+"Saya punya hak untuk meminta klarifikasi."
+
+Staf itu tersenyum kaku.
+
+"Silakan ajukan permohonan resmi."
+
+Noah meninggalkan gedung dengan perasaan tidak nyaman.
+
+Di seberang jalan, seorang pria berjaket gelap memperhatikannya.
+
+Pria itu bernama William Kane.
+
+Ia mengenali logo media yang tertera pada kartu pers Noah.
+
+William mengeluarkan ponsel lamanya dan mengetik sebuah pesan.
+
+**Ada jurnalis yang mulai menggali laporan lama.**
+
+Pesan itu dikirim kepada seseorang dengan nama kontak: Ghost.
+
+Beberapa detik kemudian, balasan muncul.
+
+**Aku akan mencari tahu siapa dia.**
+
+William memasukkan ponselnya ke saku.
+
+"Sepertinya permainan ini mulai menarik."''',
       ),
       NovelChapter(
-        title: 'Denah Lama',
-        content: '''Reno mencari denah asli di ruang arsip. Gedung rumah sakit dibangun di atas klinik lama yang pernah mengalami kebakaran, dan satu sayapnya tidak pernah dibuka kembali.
+        title: 'Manusia Tidak Berarti',
+        content: '''Sebuah insiden terjadi di pusat kota.
 
-Di pinggir denah ada tanda lorong sempit tanpa nomor. Nama arsiteknya dicoret, diganti tulisan tangan: jangan bangun pintu kedua.''',
+Seorang Apex yang kehilangan kendali atas kekuatannya menyebabkan kerusakan di sebuah kawasan perdagangan.
+
+HEROES International segera mengirim Titan untuk menangani kejadian tersebut.
+
+Titan turun dari kendaraan khusus dan langsung menghadapi Apex yang mengamuk.
+
+"Berhenti membuat masalah!"
+
+Ia menghantam tanah hingga lawannya terjatuh.
+
+Namun, serangan itu juga menyebabkan beberapa kendaraan di sekitar lokasi rusak.
+
+Seorang pria tua berteriak.
+
+"Mobil saya! Itu satu-satunya kendaraan yang saya punya!"
+
+Titan menoleh.
+
+"Kalau tidak mau rusak, jangan berada di sini."
+
+Pria tua itu terdiam.
+
+Seorang petugas HEROES segera mendekati Titan.
+
+"Pak, ada warga yang terluka karena dampak benturan tadi."
+
+Titan menghela napas.
+
+"Selalu saja manusia biasa menjadi masalah."
+
+Kejadian tersebut disiarkan secara langsung.
+
+Namun, rekaman yang ditampilkan televisi hanya memperlihatkan Titan berhasil menghentikan Apex yang mengamuk. Bagian kerusakan di sekitar lokasi tidak ditayangkan.
+
+Noah melihat siaran itu.
+
+Ia kemudian membuka sebuah rekaman dari warga yang dikirimkan kepadanya.
+
+Dalam video tersebut, terlihat Titan mengabaikan beberapa warga yang meminta bantuan.
+
+Noah segera menghubungi sumbernya.
+
+"Apakah kamu bersedia memberikan kesaksian?"
+
+"Jangan sebut nama saya," jawab orang itu. "Saya tidak ingin berurusan dengan HEROES."
+
+Noah mulai memahami bahwa masyarakat takut berbicara.
+
+Sementara itu, di markas HEROES, Solaris sedang berbincang dengan direktur organisasi.
+
+"Bagaimana reaksi publik?" tanyanya.
+
+"Sangat baik. Popularitas Titan sedikit meningkat."
+
+"Bagaimana dengan kerusakan di lokasi?"
+
+"Sudah ditangani bagian hubungan masyarakat."
+
+Solaris mengangguk.
+
+"Bagus. Jangan biarkan hal kecil merusak citra kita."
+
+Direktur tersenyum.
+
+"Anda memang selalu memahami situasi, Adrian."
+
+Solaris menatapnya.
+
+"Tentu saja. Aku memahami manusia lebih baik daripada mereka memahami dirinya sendiri."
+
+Malam harinya, Noah menerima sebuah pesan anonim.
+
+Pesan itu hanya berisi satu kalimat:
+
+**Jika ingin mengetahui kebenaran tentang HEROES, berhentilah mencari di tempat yang terlihat.**
+
+Di bawahnya terdapat sebuah alamat.
+
+Noah membaca pesan itu berkali-kali.
+
+Ia tidak tahu siapa pengirimnya.
+
+Namun, ia memutuskan untuk datang.''',
       ),
       NovelChapter(
-        title: 'Perawat Pensiun',
-        content: '''Perawat pensiun bernama Bu Ratih mengaku pernah bekerja saat kebakaran. Ia berkata tidak ada lorong ketiga belas, hanya ruang penyimpanan yang menjadi jalan evakuasi.
+        title: 'Anjing yang Mengintai',
+        content: '''Bangunan tua itu terletak di kawasan industri yang sudah lama ditinggalkan.
 
-Namun setiap malam, suara pengeras menyebut nama pasien yang sudah dipindahkan. Bu Ratih meminta Reno mencari daftar lama sebelum mengundang siapa pun masuk.''',
+Noah memasuki ruangan gelap dengan langkah hati-hati.
+
+"Permisi?"
+
+Tidak ada jawaban.
+
+Tiba-tiba, suara seseorang terdengar dari belakang.
+
+"Kau terlambat."
+
+Noah berbalik.
+
+Seorang pria berjaket hitam berdiri di dekat pintu. Wajahnya terlihat lelah, dengan bekas luka kecil di dekat alis.
+
+"Siapa Anda?"
+
+"William Kane."
+
+"Apakah Anda yang mengirim pesan?"
+
+William tidak langsung menjawab.
+
+Ia berjalan menuju meja dan meletakkan sebuah map.
+
+"Aku tahu apa yang sedang kau cari."
+
+Noah melihat isi map tersebut.
+
+Di dalamnya terdapat beberapa salinan laporan kejadian, dokumen internal, dan potongan berita lama.
+
+"Ini..."
+
+"Laporan yang tidak pernah ditampilkan kepada masyarakat."
+
+Noah membolak-balik dokumen tersebut.
+
+"Apa maksud semua ini?"
+
+William menarik kursi.
+
+"Dulu aku bekerja untuk HEROES. Tugasku menyelidiki insiden yang melibatkan para Apex."
+
+"Jadi Anda mantan pegawai mereka?"
+
+"Mantan penyelidik."
+
+William duduk.
+
+"Awalnya aku percaya bahwa mereka benar-benar pahlawan. Aku pikir mereka hanya membutuhkan pengawasan agar tidak menyalahgunakan kekuatan."
+
+Ia berhenti sejenak.
+
+"Ternyata aku salah."
+
+Noah menatapnya.
+
+"Apa yang terjadi?"
+
+"Ada laporan yang diubah. Ada korban yang tidak dimasukkan dalam catatan resmi. Ada kejadian yang sengaja ditutup-tutupi karena melibatkan superhero populer."
+
+William mengeluarkan satu foto.
+
+Foto itu memperlihatkan Solaris sedang berdiri di depan gedung yang rusak.
+
+"Orang ini?"
+
+"Solaris."
+
+"Apa hubungannya dengan semua ini?"
+
+William menatap foto tersebut.
+
+"Dia bukan sekadar pahlawan yang sombong. Dia adalah pusat dari masalah yang jauh lebih besar."
+
+Noah mengerutkan kening.
+
+"Kenapa Anda tidak melaporkannya?"
+
+"Aku pernah mencoba."
+
+William tertawa hambar.
+
+"Setelah itu, pekerjaanku hilang. Namaku dicap sebagai orang yang tidak stabil. Semua bukti yang kukumpulkan menghilang."
+
+Noah terdiam.
+
+"Jadi, apa yang Anda inginkan dari saya?"
+
+William mencondongkan tubuh.
+
+"Aku ingin dunia melihat apa yang sebenarnya terjadi."
+
+Ia menggeser sebuah kartu kecil ke arah Noah.
+
+Di kartu itu tertulis:
+
+**BLACK VEIL.**
+
+"Apa itu?"
+
+"Orang-orang yang tidak lagi percaya pada para pahlawan."
+
+William berdiri.
+
+"Kami bukan pahlawan, Noah. Kami hanya manusia yang menolak berlutut."''',
       ),
       NovelChapter(
-        title: 'Nama di Papan',
-        content: '''Papan pengumuman menampilkan daftar pasien baru, tetapi satu nama muncul tanpa nomor kamar. Reno mencari orang itu dan menemukan ranjang kosong dengan selimut basah.
+        title: 'Pemujaan',
+        content: '''Popularitas Solaris terus meningkat.
 
-Nita berkata ia mendengar seseorang menangis di lorong dalam mimpinya. Reno mencatat nama tersebut dan melihat tintanya luntur sendiri.''',
+Di seluruh dunia, wajahnya terpampang di layar besar. Produk dengan namanya terjual dalam jumlah besar. Anak-anak mengenakan kostum yang menyerupai pakaian putih keemasannya.
+
+Bahkan, beberapa kelompok masyarakat mulai mengadakan pertemuan untuk memuji Solaris.
+
+Mereka menyebutnya sebagai pelindung umat manusia.
+
+Adrian menikmati semua itu.
+
+Di ruang pribadinya, ia menonton rekaman masyarakat yang meneriakkan namanya.
+
+"Solaris! Solaris! Solaris!"
+
+Ia tersenyum puas.
+
+Seorang staf masuk membawa laporan.
+
+"Tuan Voss, ada kelompok masyarakat yang mengajukan pembangunan patung Anda di pusat kota."
+
+"Setujui."
+
+"Namun, pemerintah kota belum memberikan izin."
+
+Solaris menoleh.
+
+"Kalau begitu, buat mereka memahami pentingnya hal tersebut."
+
+Staf itu mengangguk dan pergi.
+
+Di tempat lain, Noah bertemu dengan William dan dua anggota BLACK VEIL.
+
+Evelyn Cross, yang menggunakan nama Ghost, sedang bekerja di depan beberapa layar komputer.
+
+"Jadi, ini jurnalis yang kau ceritakan?" tanya Evelyn.
+
+"Namaku Noah," jawab Noah.
+
+"Aku tahu."
+
+Evelyn menunjukkan sebuah rangkaian laporan.
+
+"Ini beberapa laporan yang pernah diubah oleh HEROES. Aku menemukan pola yang sama di berbagai kejadian."
+
+Noah memperhatikan layar.
+
+"Semua laporan memiliki format perubahan yang serupa."
+
+"Benar. Ada orang di dalam organisasi yang mengatur informasi sebelum dipublikasikan."
+
+Marcus Reed, anggota lain yang dijuluki Bear, berdiri di dekat pintu.
+
+"Jadi sekarang kita punya satu orang lagi yang harus dijaga?"
+
+William mengangguk.
+
+"Dia akan membantu kita."
+
+Marcus menghela napas.
+
+"Semoga saja dia tidak membuat masalah."
+
+Noah menatap mereka.
+
+"Kalau kalian punya semua bukti ini, kenapa tidak langsung menyebarkannya?"
+
+William menjawab singkat.
+
+"Karena bukti tidak berarti apa-apa jika dunia tidak percaya."
+
+Evelyn menambahkan, "Mereka sudah membangun citra Solaris selama bertahun-tahun. Satu berita tidak akan cukup untuk menghancurkannya."
+
+William mengambil foto Solaris dari meja.
+
+"Karena itu, kita tidak akan menyerang popularitasnya terlebih dahulu."
+
+Noah bertanya, "Lalu apa?"
+
+William menatapnya.
+
+"Kita akan mencari tahu apa yang sebenarnya dia inginkan."''',
       ),
       NovelChapter(
-        title: 'Bangsal yang Berpindah',
-        content: '''Reno masuk ke lorong saat alarm kebakaran palsu berbunyi. Pintu terbuka ke bangsal kosong yang perabotnya berasal dari puluhan tahun lalu.
+        title: 'Pahlawan yang Dibuang',
+        content:
+            '''Tidak semua Apex mendapatkan kehidupan mewah seperti Solaris.
 
-Di ujung ruangan, sebuah telepon berdering. Suara di seberang menyebut nomor kamar tempat kebakaran dulu bermula.''',
+Di sebuah fasilitas pelatihan HEROES, seorang superhero peringkat rendah bernama Aegis sedang menjalani evaluasi.
+
+Kekuatannya adalah menciptakan perisai energi dalam waktu terbatas.
+
+Selama bertahun-tahun, ia membantu menyelamatkan warga dalam berbagai kejadian kecil.
+
+Namun, popularitasnya tidak pernah meningkat.
+
+Suatu hari, ia dipanggil oleh manajemen.
+
+"Kami memutuskan untuk mengakhiri kontrak Anda."
+
+Aegis terkejut.
+
+"Apa? Kenapa?"
+
+"Popularitas Anda tidak memenuhi target organisasi."
+
+"Tapi saya masih bisa membantu masyarakat."
+
+"Ini bukan hanya tentang kemampuan. Kami juga harus mempertimbangkan nilai komersial."
+
+Aegis terdiam.
+
+Setelah keluar dari gedung, ia melihat poster besar Solaris.
+
+Di bawah foto tersebut tertulis:
+
+**PAHLAWAN YANG SELALU ADA UNTUK KITA.**
+
+Aegis tertawa kecil.
+
+"Jadi, menjadi pahlawan sekarang harus terkenal?"
+
+Di sisi lain kota, William menerima kabar tentang pemecatan Aegis.
+
+Ia segera meminta Evelyn mencari kontak mantan superhero tersebut.
+
+"Aku ingin bertemu dengannya," kata William.
+
+Evelyn mengangkat alis.
+
+"Untuk apa?"
+
+"Dia mungkin tahu bagaimana sistem HEROES bekerja dari dalam."
+
+Beberapa hari kemudian, William menemui Aegis di sebuah kedai kecil.
+
+"Aku mendengar kau baru saja meninggalkan HEROES."
+
+Aegis menatapnya.
+
+"Kalau kau datang untuk menawarkan pekerjaan, aku tidak tertarik."
+
+William menggeleng.
+
+"Aku datang karena ingin mendengar ceritamu."
+
+Aegis tertawa.
+
+"Cerita tentang apa? Tentang bagaimana organisasi yang katanya melindungi manusia justru membuang orang yang tidak lagi menguntungkan mereka?"
+
+William tidak menjawab.
+
+Aegis kemudian menceritakan berbagai hal yang pernah ia lihat selama bekerja di sana.
+
+Ia mengungkapkan bahwa beberapa keputusan penyelamatan tidak hanya mempertimbangkan keselamatan warga, tetapi juga kepentingan media dan sponsor.
+
+Noah yang ikut hadir mencatat setiap perkataan.
+
+"Apakah kau bersedia memberikan kesaksian?" tanya Noah.
+
+Aegis berpikir sejenak.
+
+"Aku tidak ingin menjadi pahlawan lagi."
+
+William menjawab, "Kami tidak meminta itu."
+
+Aegis menatap mereka.
+
+"Kalian hanya ingin seseorang mengatakan kebenaran?"
+
+William mengangguk.
+
+Aegis akhirnya setuju.
+
+Untuk pertama kalinya, seseorang dari dalam HEROES bersedia berbicara.''',
       ),
       NovelChapter(
-        title: 'Catatan Kebakaran',
-        content: '''Arsip menyebut seorang pasien anak hilang saat kebakaran, tetapi tidak mencatat namanya. Bu Ratih mengingat anak itu bernama Sari dan keluarganya menunggu di luar.
+        title: 'Kebenaran di Balik HEROES',
+        content: '''Evelyn berhasil menemukan sebuah dokumen internal yang menunjukkan adanya sistem pengelolaan citra superhero.
 
-Rumah sakit mengumumkan evakuasi selesai sebelum memastikan semua pasien keluar. Reno menyadari ada orang yang sengaja menutup laporan.''',
+Dokumen itu berisi laporan mengenai popularitas, kerja sama sponsor, dan strategi komunikasi HEROES.
+
+Namun, ada satu bagian yang menarik perhatian mereka.
+
+Sebuah program bernama **PROJECT ASCENSION**.
+
+"Apa ini?" tanya Noah.
+
+Evelyn memperbesar dokumen tersebut.
+
+"Sepertinya program khusus untuk para Apex peringkat tertinggi."
+
+William membaca beberapa halaman.
+
+"Tujuannya?"
+
+"Memperkuat pengaruh HEROES terhadap masyarakat melalui figur superhero."
+
+Noah mengerutkan kening.
+
+"Maksudnya?"
+
+Evelyn menghela napas.
+
+"Mereka ingin masyarakat bergantung pada para Apex. Semakin banyak orang yang percaya bahwa hanya superhero yang mampu menjaga dunia, semakin besar kekuasaan HEROES."
+
+Marcus menyilangkan tangan.
+
+"Jadi, mereka ingin menguasai dunia?"
+
+"Belum tentu secara langsung," jawab William. "Tapi mereka sedang membangun kondisi agar masyarakat tidak bisa hidup tanpa mereka."
+
+Noah memperhatikan nama-nama dalam dokumen.
+
+Solaris tercatat sebagai pusat dari program tersebut.
+
+"Adrian Voss tahu tentang ini?"
+
+William mengangguk pelan.
+
+"Kurasa bukan hanya tahu."
+
+Di markas HEROES, Solaris sedang berbicara dengan direktur.
+
+"Apakah perkembangan program berjalan sesuai rencana?"
+
+Direktur menjawab, "Cukup baik. Kepercayaan masyarakat terhadap Apex terus meningkat."
+
+"Bagaimana dengan mereka yang menentang?"
+
+"Kami sedang memantau beberapa kelompok."
+
+Solaris menatap layar yang menampilkan foto William Kane.
+
+"Siapa dia?"
+
+Direktur tampak terkejut.
+
+"Mantan penyelidik kami. Dia sudah lama tidak menjadi masalah."
+
+Solaris memperhatikan foto itu lebih lama.
+
+"Kalau begitu, kenapa namanya muncul dalam laporan?"
+
+Direktur tidak menjawab.
+
+Solaris tersenyum tipis.
+
+"Temukan dia."
+
+Malam itu, William menerima pesan dari Evelyn.
+
+**Kita ketahuan. Seseorang dari HEROES mulai mencari anggota BLACK VEIL.**
+
+William membaca pesan tersebut.
+
+Ia menatap Noah.
+
+"Sepertinya mereka sudah menyadari bahwa kita masih ada."
+
+Noah bertanya, "Apa yang akan kita lakukan?"
+
+William mengambil mantel hitamnya.
+
+"Kita lanjutkan."''',
       ),
       NovelChapter(
-        title: 'Malam Nita',
-        content: '''Nita demam dan mulai menyebut nama Sari dalam tidur. Dokter menjelaskan ia pernah kehilangan adik, tetapi mengira kejadian itu tidak berkaitan dengan rumah sakit.
+        title: 'Dewa Tidak Menerima Kritik',
+        content: '''Sebuah artikel diterbitkan oleh Noah.
 
-Reno meminta Bu Ratih datang. Saat ia tiba, lorong ketiga belas muncul di luar kamar Nita.''',
+Judulnya cukup sederhana:
+
+**APAKAH HEROES SELALU MENGATAKAN KEBENARAN?**
+
+Artikel tersebut berisi kesaksian Aegis, perbedaan laporan kejadian, serta dokumen yang menunjukkan manipulasi informasi.
+
+Dalam beberapa jam, artikel itu menyebar luas.
+
+Sebagian masyarakat mulai mempertanyakan HEROES.
+
+Namun, sebagian lainnya menganggap Noah hanya mencari perhatian.
+
+Televisi nasional kemudian menyiarkan konferensi pers mendadak.
+
+Solaris berdiri di depan puluhan wartawan.
+
+"Aku sudah membaca artikel yang beredar."
+
+Ia tersenyum tenang.
+
+"Aku tidak keberatan dikritik. Namun, menyebarkan informasi yang tidak benar dapat membahayakan kepercayaan masyarakat."
+
+Seorang wartawan mengangkat tangan.
+
+"Apakah Anda membantah adanya manipulasi laporan?"
+
+Solaris menatapnya.
+
+"Organisasi kami bekerja setiap hari untuk melindungi manusia. Apakah kalian pikir kami punya waktu untuk membuat kebohongan?"
+
+Wartawan lain bertanya, "Bagaimana dengan kesaksian mantan anggota HEROES?"
+
+Solaris tersenyum.
+
+"Orang yang kecewa sering kali menciptakan cerita untuk membenarkan dirinya sendiri."
+
+Konferensi pers berakhir.
+
+Di belakang panggung, senyum Solaris langsung menghilang.
+
+"Siapa jurnalis itu?"
+
+Direktur menjawab, "Noah Bennett."
+
+Solaris mengangguk.
+
+"Temukan semua informasi tentangnya."
+
+Sementara itu, Noah mulai menerima banyak pesan ancaman dan tuduhan.
+
+Ia duduk di ruang BLACK VEIL sambil membaca komentar di internet.
+
+"Sebagian besar orang tidak percaya."
+
+Evelyn menjawab, "Kebenaran tidak selalu langsung dipercaya."
+
+William berdiri di dekat jendela.
+
+"Solaris sedang melindungi sesuatu. Kalau dia sampai turun tangan sendiri, berarti kita sudah cukup dekat."
+
+Noah menatap William.
+
+"Apakah dia benar-benar seberbahaya itu?"
+
+William terdiam beberapa saat.
+
+"Adrian Voss bukan orang yang bisa menerima bahwa dirinya salah."
+
+Ia berbalik.
+
+"Orang seperti itu tidak mencari kebenaran. Mereka mencari alasan agar selalu dianggap benar."''',
       ),
       NovelChapter(
-        title: 'Jalan Masuk',
-        content: '''Bu Ratih mengaku pintu lorong muncul ketika seseorang mengingat pasien yang dilupakan. Ia tidak tahu apakah itu kenangan atau sesuatu yang lebih menakutkan.
+        title: 'Perburuan Sang Dewa',
+        content: '''HEROES International akhirnya mengambil tindakan.
 
-Mereka masuk bersama untuk mencari daftar asli. Di dinding, nama-nama tertulis dengan kapur dan satu demi satu menghilang saat dibaca.''',
+Mereka mengumumkan bahwa sebuah kelompok rahasia bernama BLACK VEIL sedang menyebarkan informasi palsu dan mengganggu keamanan publik.
+
+Berita tersebut menjadi perbincangan besar.
+
+Foto William, Evelyn, Marcus, dan Noah mulai muncul di berbagai media.
+
+Mereka disebut sebagai kelompok ekstremis yang berbahaya.
+
+Noah menatap layar televisi dengan wajah tegang.
+
+"Mereka membalikkan semuanya."
+
+Evelyn menutup laptopnya.
+
+"Itulah yang mereka lakukan selama ini. Mereka tidak perlu membuktikan kita salah jika mereka bisa membuat orang-orang takut kepada kita."
+
+Marcus berdiri.
+
+"Kita harus pindah."
+
+William mengangguk.
+
+"Siapkan tempat lain."
+
+Sementara itu, Vortex mendatangi Solaris.
+
+"Aku melihat berita tentang BLACK VEIL."
+
+Solaris tidak mengalihkan pandangan dari jendela.
+
+"Dan?"
+
+"Menurutmu mereka benar-benar ancaman?"
+
+Solaris tersenyum.
+
+"Ancaman bukan ditentukan oleh seberapa kuat seseorang."
+
+Ia menoleh.
+
+"Ancaman ditentukan oleh seberapa jauh seseorang bisa memengaruhi pikiran manusia."
+
+Vortex mengerti maksudnya.
+
+"Jadi, kau takut mereka akan membuat masyarakat berhenti percaya kepadamu?"
+
+Solaris mendekat.
+
+"Hati-hati dengan ucapanmu, Damian."
+
+Vortex tidak menjawab.
+
+Di tempat persembunyian baru, William menerima sebuah pesan dari nomor tidak dikenal.
+
+**Kau pikir bisa bersembunyi selamanya?**
+
+William membaca pesan itu tanpa ekspresi.
+
+Kemudian sebuah panggilan masuk.
+
+Ia mengangkatnya.
+
+Suara pria terdengar dari seberang.
+
+"Sudah lama, William."
+
+William langsung mengenali suara itu.
+
+Adrian Voss.
+
+"Aku tahu kau masih hidup," lanjut Solaris.
+
+William terdiam.
+
+Solaris tertawa kecil.
+
+"Kau seharusnya tetap diam setelah aku membiarkanmu pergi."
+
+William menjawab pelan.
+
+"Aku tidak pernah meminta izin darimu untuk hidup."
+
+Suasana hening beberapa detik.
+
+Lalu Solaris berkata:
+
+"Kalau begitu, bersiaplah melihat dunia yang selama ini kau kenal berubah."
+
+Panggilan terputus.
+
+William memasukkan ponsel ke sakunya.
+
+Noah memperhatikannya.
+
+"Siapa tadi?"
+
+William menatap layar televisi yang menampilkan wajah Solaris.
+
+"Orang yang selama ini kita cari."''',
       ),
       NovelChapter(
-        title: 'Ruang Penyimpanan',
-        content: '''Mereka menemukan ruang penyimpanan yang dijelaskan denah. Kotak-kotak lama berisi barang pasien, termasuk gelang dengan nama Sari.
+        title: 'Sang Dewa Tidak Pernah Salah',
+        content: '''Dunia mulai terpecah.
 
-Saat Reno mengambilnya, lorong mulai memanjang. Bu Ratih mengenali suara alarm yang pernah terdengar pada malam kebakaran.''',
-      ),
-      NovelChapter(
-        title: 'Alarm Lama',
-        content: '''Alarm mengulang urutan bunyi dari puluhan tahun lalu. Bu Ratih mengingat pintu evakuasi yang dikunci agar api tidak menyebar, tanpa mengetahui seorang pasien tertinggal.
+Sebagian masyarakat masih memuja Solaris. Sebagian lainnya mulai mempertanyakan HEROES. Namun, kebanyakan orang tidak tahu siapa yang harus dipercaya.
 
-Ia mengakui pernah melihat Sari di dekat pintu dan tidak berani melawan perintah. Pengakuan itu membuat tulisan di dinding berhenti bergerak.''',
-      ),
-      NovelChapter(
-        title: 'Pasien Ketiga Belas',
-        content: '''Sari muncul di ujung lorong sebagai anak kecil yang meminta dipanggil keluarganya. Reno menjelaskan bahwa ia telah dewasa bila masih hidup, tetapi bayangan itu hanya menggeleng.
+HEROES mengadakan acara besar di pusat kota untuk memperingati sepuluh tahun berdirinya organisasi tersebut.
 
-Nita tiba-tiba berdiri di belakang mereka. Ia mengingat nama adiknya yang hilang, dan menyadari Sari adalah saudara yang selama ini ia cari.''',
-      ),
-      NovelChapter(
-        title: 'Pintu Keluar',
-        content: '''Nita memegang gelang dan menyebut nama lengkap Sari. Lorong berhenti berubah, tetapi pintu keluar tertutup oleh dinding yang penuh catatan.
+Ribuan orang hadir.
 
-Reno menemukan tombol alarm asli di balik panel. Bu Ratih meminta mereka menyalakannya, meski itu akan membangunkan seluruh rumah sakit.''',
-      ),
-      NovelChapter(
-        title: 'Suara untuk Semua',
-        content: '''Reno menyalakan alarm dan pengeras suara. Seluruh staf berkumpul, mendengar nama Sari serta pasien lain yang tidak pernah masuk laporan.
+Layar raksasa menampilkan perjalanan Solaris sejak pertama kali muncul sebagai superhero.
 
-Kepala jaga memerintahkan mereka berhenti, tetapi seorang dokter meminta semua orang mendengarkan. Untuk pertama kalinya, rumah sakit mengakui ada yang hilang.''',
-      ),
-      NovelChapter(
-        title: 'Api Tanpa Panas',
-        content: '''Cahaya merah memenuhi lorong tanpa membakar apa pun. Bayangan malam kebakaran terulang, memperlihatkan pintu yang dikunci dan seorang anak yang menunggu.
+Ia berdiri di atas panggung dengan pakaian putih keemasannya.
 
-Bu Ratih meminta maaf. Sari menatapnya, lalu berbalik ke arah suara Nita yang memanggil nama saudara mereka.''',
-      ),
-      NovelChapter(
-        title: 'Nama di Arsip',
-        content: '''Reno menemukan buku pasien tersembunyi di belakang panel alarm. Nama Sari tercatat, bersama catatan bahwa ia dipindahkan sebelum evakuasi selesai, tetapi tujuan pemindahannya kosong.
+"Sepuluh tahun lalu, dunia membutuhkan harapan."
 
-Keluarga Nita mendapat bukti bahwa pencarian mereka bukan kesalahan ingatan. Rumah sakit berjanji membuka penyelidikan independen.''',
-      ),
-      NovelChapter(
-        title: 'Lorong yang Menyempit',
-        content: '''Saat nama-nama dicatat ulang, lorong semakin pendek. Setiap pasien yang diakui menghilangkan satu pintu, sampai hanya tinggal pintu keluar.
+Orang-orang bertepuk tangan.
 
-Nita mengucapkan selamat tinggal kepada bayangan Sari. Ia tidak tahu apa yang terjadi pada adiknya, tetapi ia tidak lagi mencari melalui mimpi.''',
-      ),
-      NovelChapter(
-        title: 'Kesaksian Bu Ratih',
-        content: '''Bu Ratih memberikan kesaksian resmi tentang kebakaran. Ia tidak membenarkan keputusannya dan menerima pemeriksaan atas tindakan yang dahulu ia sembunyikan.
+"Aku datang bukan untuk mendapatkan pujian. Aku datang karena manusia membutuhkan perlindungan."
 
-Reno menemani Nita membaca laporan, memastikan semua nama tercatat. Rumah sakit memasang plakat untuk pasien yang pernah hilang dalam catatan.''',
-      ),
-      NovelChapter(
-        title: 'Pintu Nomor Dua Belas',
-        content: '''Pintu angka tiga belas lenyap dan muncul kembali pintu biasa menuju tangga. Petugas memeriksa bangunan, menemukan celah dinding lama, tetapi tak ada lorong di baliknya.
+Sorakan semakin keras.
 
-Nita pulang membawa salinan gelang Sari. Reno kembali bertugas, kini memastikan setiap pasien masuk dan keluar tercatat jelas.''',
-      ),
-      NovelChapter(
-        title: 'Jaga Malam',
-        content: '''Beberapa bulan berlalu tanpa panggilan aneh. Rumah sakit memperbarui prosedur evakuasi dan membuka arsip lama bagi keluarga pasien.
+Di antara kerumunan, Noah berdiri bersama Evelyn dan Marcus.
 
-Pada pukul satu lewat tiga belas, pengeras suara hanya mengumumkan jadwal pemeriksaan. Reno tetap mendengarkan dengan saksama, bukan karena takut, tetapi agar tak ada nama yang terlupakan lagi.''',
+Mereka berhasil memperoleh salinan dokumen yang lebih lengkap mengenai PROJECT ASCENSION.
+
+Evelyn membuka perangkat kecilnya.
+
+"Dokumen sudah siap."
+
+Noah melihat panggung.
+
+"Kita harus melakukannya sekarang?"
+
+William menjawab melalui alat komunikasi.
+
+"Tunggu sampai dia selesai berbicara."
+
+Di atas panggung, Solaris mengangkat kedua tangannya.
+
+"Selama aku masih hidup, tidak akan ada yang bisa mengambil masa depan manusia!"
+
+Tiba-tiba, layar besar di belakangnya berubah.
+
+Bukan lagi rekaman penyelamatan.
+
+Melainkan dokumen internal HEROES.
+
+Nama PROJECT ASCENSION muncul di seluruh layar.
+
+Orang-orang mulai berbisik.
+
+Solaris menoleh.
+
+Wajahnya berubah.
+
+"Siapa yang melakukan ini?"
+
+Rekaman dokumen mulai ditampilkan, memperlihatkan bagaimana HEROES mengelola citra superhero dan mengarahkan informasi kepada masyarakat.
+
+Suasana acara berubah kacau.
+
+Para wartawan langsung merekam layar.
+
+Solaris menatap ke arah kerumunan.
+
+Kemudian sebuah suara terdengar melalui pengeras suara.
+
+"Selama bertahun-tahun, kalian percaya bahwa para pahlawan selalu mengatakan kebenaran."
+
+William muncul di salah satu layar.
+
+"Namun, siapa yang mengawasi mereka?"
+
+Solaris mengepalkan tangan.
+
+"Matikan layar itu!"
+
+Petugas HEROES berusaha mengambil alih sistem, tetapi dokumen sudah tersebar ke berbagai media.
+
+William melanjutkan.
+
+"Kalian memberikan kekuatan kepada mereka. Kalian memberikan kepercayaan kepada mereka. Tetapi siapa yang memastikan bahwa kekuatan itu tidak digunakan untuk menguasai kalian?"
+
+Kerumunan semakin gaduh.
+
+Solaris terbang meninggalkan panggung dan menghilang dari pandangan kamera.
+
+Di sebuah gedung yang jauh dari lokasi acara, William menatap siaran langsung.
+
+Noah berdiri di sampingnya.
+
+"Kita berhasil?"
+
+William tidak langsung menjawab.
+
+"Belum."
+
+Noah mengerutkan kening.
+
+"Kenapa?"
+
+William menunjuk layar.
+
+Berita terbaru muncul.
+
+**SOLARIS MENYATAKAN DOKUMEN YANG BEREDAR ADALAH HASIL REKAYASA. HEROES AKAN MELAKUKAN PENYELIDIKAN INTERNAL.**
+
+Noah menghela napas.
+
+"Mereka masih bisa menyangkalnya."
+
+William tersenyum tipis.
+
+"Karena itulah kita membutuhkan lebih banyak bukti."
+
+Tiba-tiba, Evelyn menerima sebuah pesan.
+
+Wajahnya berubah serius.
+
+"William..."
+
+"Ada apa?"
+
+Evelyn memperlihatkan layar.
+
+Sebuah foto gedung HEROES muncul. Di bawahnya terdapat pesan singkat.
+
+**Kalian berhasil menarik perhatianku. Sekarang giliranku. — S**
+
+William menatap pesan tersebut.
+
+Di tempat lain, Solaris berdiri di depan jendela apartemennya.
+
+Wajahnya tidak lagi menunjukkan senyum ramah yang biasa dilihat masyarakat.
+
+Ia memandang kota yang dipenuhi layar besar dengan wajahnya sendiri.
+
+"Manusia benar-benar tidak tahu diri."
+
+Solaris mengepalkan tangannya.
+
+"Aku menyelamatkan mereka. Aku memberikan harapan kepada mereka."
+
+Ia menatap bayangannya sendiri di kaca.
+
+"Dan sekarang mereka berani mempertanyakan diriku?"
+
+Di layar televisi, wajah William muncul dalam sebuah laporan berita.
+
+Solaris tersenyum dingin.
+
+"Baiklah, William Kane."
+
+Ia berjalan menjauh dari jendela.
+
+"Kalau manusia tidak lagi ingin memiliki dewa..."
+
+Cahaya keemasan mulai muncul di sekitar tubuhnya.
+
+"...maka aku akan menunjukkan kepada mereka mengapa mereka membutuhkannya."
+
+**Season 1 berakhir.**''',
       ),
     ],
   ),
   NovelStory(
-    title: 'Detektif Kucing Kampung',
-    author: 'Siska Paramita',
-    genre: 'Misteri • Komedi',
-    synopsis: 'Kucing kampung bernama Moka selalu pulang membawa benda dari kasus-kasus kecil di lingkungan. Pemiliknya, seorang anak yang gemar mengamati, belajar menyatukan petunjuk dan mendamaikan tetangga.',
+    title: 'Pemuda Biasa dari Lunaris',
+    assetSlugOverride: 'pemuda_biasa_dari_lunaris',
+    coverAssetSlugOverride: 'pemuda_biasa_dari_lunaris',
+    author: 'Penulis KisahKu',
+    genre: 'Fantasy • Magic • Martial Arts • Adventure • Action',
+    synopsis: 'Aren Valther menyembunyikan bakat sihir dan bela dirinya demi hidup bebas. Setelah diusir keluarganya, ia tinggal di Lunaris sebagai pemuda biasa, tetapi kekuatannya perlahan menarik perhatian dunia.',
     isVip: false,
     chapters: [
       NovelChapter(
-        title: 'Kunci di Kalung Moka',
-        content: '''Moka pulang membawa kunci kecil yang terikat pita merah di kalungnya. Naya mengenali pita itu milik Bu Sari, pemilik warung yang kehilangan kotak uang.
+        title: 'Anak yang Dianggap Tidak Berguna',
+        content: '''Kerajaan Astoria dikenal sebagai salah satu kerajaan dengan perkembangan sihir dan ilmu bela diri terbaik di dunia.
 
-Naya tidak langsung menuduh kucingnya mencuri. Ia mengajak Moka kembali ke gang dan memperhatikan ke mana kunci itu menuntunnya.''',
+Di kerajaan tersebut, terdapat lima keluarga bangsawan besar yang memiliki pengaruh kuat. Salah satunya adalah keluarga Valther.
+
+Keluarga Valther terkenal karena melahirkan para pendekar dan penyihir hebat selama beberapa generasi. Banyak anggota keluarga mereka menjadi ksatria kerajaan, komandan pasukan, bahkan penyihir istana.
+
+Namun, tidak semua anak yang lahir dari keluarga tersebut memiliki kemampuan luar biasa.
+
+Hari itu, sebuah pengumuman penting diadakan di kediaman utama keluarga Valther. Seluruh anggota keluarga berkumpul di aula besar.
+
+Di tengah ruangan, seorang anak laki-laki berambut hitam berdiri dengan ekspresi tenang.
+
+Namanya Aren Valther.
+
+Usianya baru menginjak lima belas tahun.
+
+Di hadapannya berdiri seorang pria paruh baya dengan rambut pirang dan tatapan tajam. Pria itu adalah Duke Alaric Valther, kepala keluarga sekaligus ayah Aren.
+
+"Letakkan tanganmu di atas kristal pengukur mana," perintah Alaric.
+
+Aren mengangguk. Ia meletakkan telapak tangannya pada kristal berwarna biru.
+
+Beberapa detik berlalu.
+
+Tidak terjadi apa-apa.
+
+Kristal itu hanya mengeluarkan cahaya redup.
+
+Salah satu tetua keluarga menggelengkan kepala.
+
+"Lagi-lagi hasilnya sama."
+
+"Jumlah mana miliknya bahkan tidak cukup untuk menggunakan sihir tingkat dasar."
+
+Bisikan mulai terdengar dari berbagai arah.
+
+Aren hanya diam.
+
+Padahal, ia tahu betul bahwa kristal tersebut tidak menunjukkan kekuatan sebenarnya.
+
+Ia sengaja menekan seluruh energi sihir di dalam tubuhnya.
+
+Jika ia menginginkannya, kristal itu mungkin tidak akan mampu menahan energi yang dimilikinya.
+
+Namun, ia tidak berniat memperlihatkannya.
+
+"Selanjutnya, lakukan pengujian martial art," kata Alaric.
+
+Aren dibawa menuju halaman latihan.
+
+Di sana, seorang instruktur sudah menunggu dengan tongkat latihan.
+
+"Serang saya," perintah instruktur.
+
+Aren mengambil tongkat kayu.
+
+Ia mengayunkannya dengan gerakan yang sangat sederhana.
+
+Instruktur itu dengan mudah menghindar.
+
+"Gerakanmu terlalu lambat!"
+
+Aren kembali menyerang.
+
+Kali ini, instruktur tersebut menahan serangannya dan membuat tongkat kayu Aren terlepas.
+
+"Sudah cukup."
+
+Para tetua kembali berbisik.
+
+"Benar-benar tidak memiliki bakat."
+
+"Bagaimana mungkin anak Duke Valther seperti itu?"
+
+"Dia bahkan lebih buruk daripada anak keluarga biasa."
+
+Aren mengambil tongkatnya dan menundukkan kepala.
+
+"Maaf."
+
+Di antara kerumunan, seorang gadis berambut pirang memperhatikan dirinya.
+
+Namanya Serena Valther.
+
+Kakak kandung Aren.
+
+Serena menghela napas.
+
+"Aren, kenapa kau tidak pernah berusaha lebih keras?"
+
+Aren menoleh.
+
+"Aku sudah berusaha."
+
+"Kalau begitu, hasilnya seharusnya tidak seperti ini."
+
+Aren tidak menjawab.
+
+Ia hanya tersenyum kecil.
+
+Malam harinya, Aren dipanggil ke ruang keluarga.
+
+Ayahnya duduk di kursi besar. Beberapa tetua juga hadir.
+
+"Aren."
+
+"Ya, Ayah?"
+
+Alaric meletakkan sebuah dokumen di atas meja.
+
+"Mulai besok, kau tidak lagi menjadi bagian dari keluarga Valther."
+
+Aren terdiam.
+
+"Apakah maksud Ayah...?"
+
+"Kau akan meninggalkan kediaman ini."
+
+Ruangan menjadi sunyi.
+
+Salah satu tetua menambahkan, "Keluarga Valther tidak bisa mempertahankan seseorang yang tidak memiliki kemampuan."
+
+Alaric melanjutkan.
+
+"Nama Valther dibangun oleh kekuatan dan kehormatan. Kami tidak membutuhkan pewaris yang tidak mampu menggunakan sihir maupun martial art."
+
+Aren memandang ayahnya.
+
+"Jadi, aku diusir?"
+
+"Anggap saja begitu."
+
+Aren menundukkan kepala.
+
+"Baiklah."
+
+Tidak ada tangisan.
+
+Tidak ada kemarahan.
+
+Tidak ada permohonan agar dirinya dipertahankan.
+
+Sikap tenangnya justru membuat Alaric sedikit heran.
+
+"Kau tidak ingin membela diri?"
+
+Aren tersenyum.
+
+"Untuk apa?"
+
+Alaric mengerutkan kening.
+
+Aren melanjutkan.
+
+"Jika Ayah sudah memutuskan, aku tidak punya alasan untuk mengubahnya."
+
+Ia berbalik dan meninggalkan ruangan.
+
+Malam itu, Aren hanya membawa sebuah tas kecil berisi pakaian dan beberapa koin.
+
+Sebelum pergi, ia berhenti di depan gerbang keluarga Valther.
+
+Ia menatap lambang keluarga yang terukir di atasnya.
+
+"Sepertinya akhirnya aku bebas."
+
+Kemudian ia berjalan meninggalkan kediaman tersebut.
+
+Aren tiba di sebuah bukit yang cukup jauh dari kediaman keluarga Valther.
+
+Ia duduk di bawah pohon besar dan membuka tasnya.
+
+"Baiklah."
+
+Ia mengangkat tangan kanannya.
+
+Sebuah lingkaran sihir berwarna biru muncul di telapak tangannya.
+
+"Sudah cukup lama aku berpura-pura."
+
+Aren menggerakkan jarinya.
+
+Seketika, sebuah batu besar di hadapannya terangkat ke udara tanpa suara.
+
+Ia lalu mengepalkan tangan.
+
+Batu tersebut hancur menjadi butiran kecil.
+
+Aren menghela napas.
+
+"Seandainya mereka tahu bahwa aku sudah menguasai sihir tingkat lanjut sejak usia tujuh tahun..."
+
+Kemudian berdiri dan mengambil sebuah pedang kayu dari dalam tas.
+
+Ia mengayunkannya satu kali.
+
+Angin di sekitar bukit berputar.
+
+Daun-daun berjatuhan dari pepohonan.
+
+Gerakannya begitu sederhana, tetapi mengandung pengendalian energi yang sangat sempurna.
+
+Aren memandangi pedang tersebut.
+
+"Aku juga sudah bosan dengan latihan keluarga."
+
+Ia menyimpan kembali pedangnya.
+
+Mulai sekarang, ia tidak ingin menjadi pewaris keluarga besar.
+
+Ia tidak ingin menjadi ksatria kerajaan.
+
+Ia juga tidak ingin dikenal sebagai jenius.
+
+Ia hanya ingin menjalani kehidupan biasa.
+
+Beberapa hari kemudian, Aren tiba di kota Lunaris.
+
+Kota itu tidak sebesar ibu kota kerajaan, tetapi cukup ramai. Banyak pedagang, petualang, penyihir, dan pendekar tinggal di sana.
+
+Aren berhenti di depan sebuah toko kecil.
+
+Papan kayu di atas pintunya bertuliskan:
+
+**TOKO PERLENGKAPAN PETUALANG — MILIK MIRA.**
+
+Aren masuk.
+
+Sebuah lonceng kecil berbunyi.
+
+"Tunggu sebentar!"
+
+Seorang wanita berambut cokelat muncul dari bagian belakang toko.
+
+Wanita itu bernama Mira.
+
+"Selamat datang. Ada yang bisa kubantu?"
+
+Aren tersenyum.
+
+"Saya sedang mencari pekerjaan."
+
+Mira memperhatikannya dari atas sampai bawah.
+
+"Kau masih muda."
+
+"Saya berusia lima belas tahun."
+
+"Apakah kau punya pengalaman?"
+
+"Tidak banyak."
+
+Mira menghela napas.
+
+"Pekerjaan di sini tidak terlalu sulit. Kau hanya perlu merapikan barang, membantu pelanggan, dan mengangkat beberapa kotak."
+
+Aren mengangguk.
+
+"Itu tidak masalah."
+
+Mira tersenyum.
+
+"Baiklah. Kau bisa mulai besok."
+
+Aren sedikit terkejut.
+
+"Semudah itu?"
+
+"Memangnya kau ingin mengikuti ujian masuk?"
+
+Aren tertawa kecil.
+
+"Tidak. Terima kasih."
+
+Untuk pertama kalinya, seseorang menerimanya tanpa memedulikan nama keluarga atau bakatnya.
+
+Dan Aren menyukai perasaan itu.
+
+Ia belum tahu bahwa beberapa hari kemudian, sebuah kejadian di kota Lunaris akan membuat kehidupan barunya berubah.
+
+Sebab, jauh di dalam hutan sebelah utara, sesuatu yang seharusnya tidak pernah muncul mulai bergerak.
+
+Sebuah monster yang bahkan para petualang tingkat tinggi takut untuk menghadapinya.
+
+Dan tanpa sengaja, monster itu sedang menuju Lunaris.
+
+**Bersambung...**''',
       ),
       NovelChapter(
-        title: 'Warung yang Terkunci',
-        content: '''Bu Sari berkata kotak uang hilang saat warung ramai. Pintu belakang terkunci, tetapi jendela kecil terbuka karena angin.
+        title: 'Kehidupan Baru di Kota Lunaris',
+        content: '''Pagi pertama Aren di kota Lunaris dimulai dengan suara lonceng gereja.
 
-Moka menyelinap ke rak tepung dan mengais sebuah lubang. Di sana Naya menemukan uang yang jatuh, bukan kotak yang dicuri.''',
+Ia membuka mata di sebuah kamar kecil yang disewanya di penginapan murah. Kamarnya tidak terlalu luas. Hanya ada tempat tidur, meja kayu, lemari kecil, dan jendela yang menghadap jalan utama.
+
+Aren duduk di tepi tempat tidur.
+
+"Jadi, ini kehidupan baruku."
+
+Ia memandang kedua tangannya.
+
+Tidak ada lambang keluarga Valther. Tidak ada pelayan yang menunggunya. Tidak ada jadwal latihan yang melelahkan.
+
+Hanya dirinya sendiri.
+
+Aren tersenyum.
+
+"Rasanya menyenangkan."
+
+Setelah bersiap, ia pergi menuju toko milik Mira.
+
+Ketika tiba, Mira sedang mengangkat sebuah kotak besar.
+
+"Aren! Kebetulan sekali. Bantu aku sebentar!"
+
+"Baik!"
+
+Aren mendekat dan mengangkat kotak itu.
+
+Mira memperhatikannya.
+
+"Wah, ternyata kau cukup kuat."
+
+Aren tersenyum canggung.
+
+"Sedikit latihan."
+
+Padahal, kotak yang sedang ia angkat berisi perlengkapan logam yang biasanya membutuhkan dua orang dewasa untuk memindahkannya.
+
+Mira tidak terlalu memikirkannya.
+
+"Letakkan di gudang belakang."
+
+"Baik."
+
+Setelah menyelesaikan pekerjaan, Aren mulai mempelajari barang-barang yang dijual di toko.
+
+Ada pedang, tongkat sihir, kristal mana, ramuan penyembuh, dan berbagai perlengkapan petualang.
+
+Ia mengambil sebuah kristal kecil.
+
+"Kristal mana kualitas rendah?"
+
+Mira mengangguk.
+
+"Benar. Banyak petualang pemula membelinya."
+
+Aren memperhatikan kristal tersebut.
+
+"Kalau susunan mananya diperbaiki, kristal ini bisa menyimpan energi lebih banyak."
+
+Mira menatapnya.
+
+"Kau tahu tentang itu?"
+
+Aren langsung meletakkan kristal tersebut.
+
+"Ah, aku hanya menebak."
+
+Mira tertawa.
+
+"Kalau memang tahu, suatu hari kau bisa menjadi penyihir hebat."
+
+Aren hanya tersenyum.
+
+Ia tidak ingin menjelaskan bahwa memperbaiki kristal seperti itu merupakan pekerjaan yang sangat mudah baginya.
+
+Menjelang siang, seorang petualang datang ke toko.
+
+Ia mengenakan pakaian kulit dan membawa pedang di pinggangnya.
+
+"Mira! Aku mau membeli ramuan penyembuh."
+
+"Berapa botol?"
+
+"Tiga. Aku akan pergi ke hutan utara besok."
+
+Mira mengambil ramuan dari rak.
+
+"Hati-hati. Akhir-akhir ini banyak laporan monster muncul di sana."
+
+Petualang itu tertawa.
+
+"Tenang saja. Aku bukan pemula."
+
+Aren yang sedang merapikan barang tiba-tiba mengangkat kepala.
+
+"Hutan utara?"
+
+Petualang itu menoleh.
+
+"Kenapa?"
+
+"Apa ada sesuatu yang aneh di sana?"
+
+Petualang tersebut berpikir sebentar.
+
+"Beberapa orang bilang mereka mendengar suara aneh pada malam hari. Tapi mungkin hanya monster biasa."
+
+Aren terdiam.
+
+Ia bisa merasakan sesuatu yang samar dari arah hutan.
+
+Sebuah energi yang tidak biasa.
+
+Namun, ia tidak ingin ikut campur.
+
+Setidaknya untuk sekarang.
+
+Sore hari, Aren selesai bekerja dan berjalan menuju penginapan.
+
+Di sebuah persimpangan, ia melihat beberapa anak sedang bermain.
+
+Salah satu anak menjatuhkan bola kayunya ke tengah jalan.
+
+Sebuah kereta kuda melaju dari kejauhan.
+
+"Bolaku!"
+
+Anak itu berlari mengejarnya.
+
+Aren menghela napas.
+
+"Astaga..."
+
+Dalam satu gerakan, Aren melangkah ke jalan dan mengambil bola tersebut.
+
+Kereta kuda berhenti mendadak.
+
+Kusirnya terkejut.
+
+"Anak muda! Kau tidak apa-apa?"
+
+Aren menyerahkan bola kepada anak kecil itu.
+
+"Jangan bermain di jalan."
+
+Anak itu mengangguk ketakutan.
+
+Kusir memperhatikan Aren.
+
+"Gerakanmu tadi cukup cepat."
+
+Aren tertawa kecil.
+
+"Beruntung saja."
+
+Ia segera pergi sebelum orang tersebut bertanya lebih jauh.
+
+Di atas sebuah bangunan, seseorang memperhatikan kejadian itu.
+
+Seorang gadis berambut perak berdiri sambil membawa buku sihir.
+
+Matanya mengikuti Aren sampai menghilang di antara kerumunan.
+
+"Menarik..."
+
+Gadis itu membuka sebuah buku kecil.
+
+"Dia bukan orang biasa."
+
+Namanya Liora Edevane.
+
+Dan tanpa Aren sadari, pertemuan mereka sudah semakin dekat.''',
       ),
       NovelChapter(
-        title: 'Jejak Tepung',
-        content: '''Jejak tepung membentuk garis dari jendela ke rak. Anak kucing tetangga, Putih, masuk saat hujan dan menjatuhkan kotak ketika mengejar tikus.
+        title: 'Pemuda di Toko Perlengkapan Petualang',
+        content:
+            '''Sudah satu minggu sejak Aren mulai bekerja di toko milik Mira.
 
-Bu Sari lega, tetapi malu sempat mencurigai pelanggan. Naya mengembalikan uang dan meminta semua orang lebih berhati-hati sebelum menuduh.''',
+Kehidupannya berjalan cukup tenang.
+
+Setiap pagi ia membuka toko, membersihkan rak, membantu pelanggan, kemudian menghabiskan waktu membaca buku-buku yang tersedia.
+
+Namun, ada satu hal yang mulai membuat Mira penasaran.
+
+Aren selalu mampu menjawab pertanyaan pelanggan mengenai perlengkapan sihir.
+
+"Apakah tongkat ini cocok untuk penyihir elemen api?"
+
+Aren mengambil tongkat tersebut.
+
+"Cocok, tetapi sebaiknya menggunakan kristal api yang lebih stabil."
+
+"Bagaimana kau tahu?"
+
+"Kurasa bentuk tongkatnya memang dirancang untuk itu."
+
+Pelanggan mengangguk puas.
+
+Mira yang mendengar percakapan tersebut hanya menggeleng.
+
+"Anak ini sebenarnya punya banyak pengetahuan."
+
+Pada siang hari, seorang pria besar masuk ke toko.
+
+Namanya Garren, seorang petualang yang cukup terkenal di Lunaris.
+
+"Mira! Aku ingin menjual beberapa barang."
+
+Garren meletakkan sebuah pedang berkarat di atas meja.
+
+"Ini pedang yang kutemukan di reruntuhan."
+
+Mira memeriksanya.
+
+"Pedang ini sudah rusak."
+
+"Memang, tapi aku yakin masih ada nilainya."
+
+Aren yang sedang membersihkan meja melirik pedang tersebut.
+
+Ia memperhatikan bagian gagangnya.
+
+"Pedang itu bukan pedang biasa."
+
+Garren menoleh.
+
+"Apa?"
+
+Aren mendekat.
+
+"Di dalamnya ada pola sihir yang tersembunyi. Mungkin pedang ini dulunya digunakan oleh seorang pendekar sihir."
+
+Mira mengerutkan kening.
+
+"Kau yakin?"
+
+Aren mengangguk.
+
+Garren langsung tertarik.
+
+"Kalau begitu, bisa diperbaiki?"
+
+Aren mengangkat bahu.
+
+"Mungkin."
+
+Garren tertawa.
+
+"Kalau kau bisa memperbaikinya, aku akan memberikan sebagian hasil penjualannya."
+
+Aren memandang Mira.
+
+Mira mengangguk kecil.
+
+Akhirnya Aren membawa pedang tersebut ke ruang belakang.
+
+Ia meletakkannya di atas meja.
+
+Kemudian mengalirkan sedikit mana melalui ujung jarinya.
+
+Sebuah pola biru muncul di permukaan pedang.
+
+Dalam sekejap, pola sihir yang tersembunyi mulai terlihat.
+
+Aren tersenyum.
+
+"Seperti yang kuduga."
+
+Ia memperbaiki susunan mana yang rusak, lalu menghentikan alirannya.
+
+Pedang tersebut kembali berkilau.
+
+Namun, Aren sengaja tidak mengembalikan seluruh kemampuan aslinya.
+
+"Seharusnya cukup."
+
+Ketika Garren melihat hasilnya, ia hampir menjatuhkan rahangnya.
+
+"Ini... kau benar-benar memperbaikinya?"
+
+Aren mengangguk.
+
+Garren memeriksa pedang itu.
+
+"Mana di dalamnya stabil! Bagaimana kau melakukannya?"
+
+Aren menjawab santai.
+
+"Aku membaca beberapa buku."
+
+Mira menatap Aren dengan curiga.
+
+Namun, ia tidak bertanya lebih jauh.
+
+Sementara itu, Garren memberikan beberapa koin emas sebagai imbalan.
+
+Aren menerima uang tersebut.
+
+"Terima kasih."
+
+Setelah Garren pergi, Mira menghampirinya.
+
+"Aren."
+
+"Ya?"
+
+"Sepertinya kau bukan anak biasa."
+
+Aren tersenyum.
+
+"Aku hanya pemuda yang sedang mencari pekerjaan."
+
+Mira tertawa.
+
+"Baiklah. Kalau itu jawabanmu."
+
+Namun, di dalam hati, Mira mulai bertanya-tanya tentang masa lalu pemuda tersebut.''',
       ),
       NovelChapter(
-        title: 'Sepeda Biru',
-        content: '''Moka membawa bel sepeda biru ke halaman Naya. Sepeda Pak Danu hilang dari teras, dan warga mulai mencurigai anak-anak yang bermain sore.
+        title: 'Gadis dari Akademi Sihir',
+        content: '''Hari itu, Lunaris sedang mengadakan pasar mingguan.
 
-Naya mengikuti Moka ke kebun kosong. Sepeda itu tersandar di sana dengan rantai terlepas dan roda depan tertutup daun.''',
+Aren sedang membantu Mira mengatur barang dagangan di depan toko ketika seorang gadis berambut perak datang.
+
+Gadis itu mengenakan pakaian akademi berwarna biru tua.
+
+"Selamat siang."
+
+Mira tersenyum.
+
+"Selamat siang, Liora. Mencari sesuatu?"
+
+"Aku ingin membeli kristal mana tingkat menengah."
+
+Mira mengambil beberapa kristal.
+
+"Untuk latihan akademi?"
+
+Liora mengangguk.
+
+Aren yang sedang mengatur barang memperhatikan kristal tersebut.
+
+"Ada masalah dengan kristal yang sebelumnya?"
+
+Liora menoleh.
+
+"Memangnya kenapa?"
+
+Aren menunjuk salah satu kristal.
+
+"Kristal itu memiliki aliran mana yang tidak stabil. Jika digunakan terlalu lama, hasil sihirnya bisa terganggu."
+
+Liora mengambil kristal tersebut.
+
+Ia mengamati permukaannya.
+
+"Bagaimana kau tahu?"
+
+"Kelihatannya saja."
+
+Liora tersenyum.
+
+"Kalau begitu, bisakah kau menjelaskan bagian mana yang tidak stabil?"
+
+Aren terdiam.
+
+Ia tidak menyangka gadis itu akan bertanya lebih jauh.
+
+"Bagian tengahnya."
+
+Liora memperhatikan kristal itu menggunakan sihir pendeteksi.
+
+Matanya membesar.
+
+"Benar..."
+
+Mira tertawa.
+
+"Sepertinya Aren lebih tahu daripada yang terlihat."
+
+Liora memandang pemuda itu.
+
+"Namamu Aren?"
+
+"Benar."
+
+"Aku Liora Edevane. Murid Akademi Sihir Lunaris."
+
+Aren mengangguk.
+
+"Aku bekerja di sini."
+
+Liora kemudian membeli beberapa kristal dan pergi.
+
+Namun, sebelum meninggalkan toko, ia menoleh sekali lagi.
+
+"Aren, apakah kau pernah belajar sihir?"
+
+Aren menjawab singkat.
+
+"Sedikit."
+
+Liora tersenyum.
+
+"Kalau begitu, mungkin kita akan bertemu lagi."
+
+Setelah gadis itu pergi, Mira memandang Aren.
+
+"Dia salah satu murid terbaik akademi."
+
+"Begitu?"
+
+"Ya. Dia bahkan sering mengikuti kompetisi sihir kerajaan."
+
+Aren mengangguk.
+
+Dalam pikirannya, ia hanya berharap gadis itu tidak terlalu penasaran.
+
+Sayangnya, harapan tersebut tidak akan mudah terwujud.
+
+Di akademi, Liora sedang berbicara dengan gurunya.
+
+"Guru, saya menemukan seseorang yang memiliki pemahaman mana cukup tinggi."
+
+"Siapa?"
+
+"Seorang pemuda yang bekerja di toko perlengkapan petualang."
+
+Gurunya tertawa.
+
+"Jangan mudah menilai seseorang hanya dari satu percakapan."
+
+"Tapi dia bisa mengetahui ketidakstabilan kristal tanpa menggunakan sihir pendeteksi."
+
+Guru tersebut berhenti menulis.
+
+"Benarkah?"
+
+Liora mengangguk.
+
+Guru itu kemudian tersenyum.
+
+"Kalau begitu, aku ingin bertemu dengannya."''',
       ),
       NovelChapter(
-        title: 'Rantai yang Longgar',
-        content: '''Pak Danu mengingat sepeda diparkir di jalan miring. Rantai lepas saat sepeda bergerak sendiri, lalu anak-anak mendorongnya ke kebun agar tidak menghalangi jalan.
+        title: 'Petualang Peringkat Rendah',
+        content:
+            '''Aren mulai merasa bahwa kehidupan di Lunaris cukup menyenangkan.
 
-Mereka memperbaiki rantai bersama. Pak Danu meminta maaf karena menuduh anak-anak tanpa bertanya.''',
+Namun, ia menyadari bahwa uang yang dimilikinya semakin berkurang.
+
+Bekerja di toko memang menghasilkan uang, tetapi tidak cukup untuk memenuhi semua kebutuhannya.
+
+Karena itu, ia memutuskan untuk mendaftar sebagai petualang.
+
+Guild petualang terletak di pusat kota.
+
+Bangunannya cukup besar dan ramai oleh orang-orang dari berbagai daerah.
+
+Aren masuk dan mendekati meja pendaftaran.
+
+Seorang resepsionis menyambutnya.
+
+"Selamat datang di Guild Petualang Lunaris. Ada yang bisa dibantu?"
+
+"Saya ingin mendaftar."
+
+"Baik. Silakan letakkan tangan Anda di kristal pengukur."
+
+Aren meletakkan tangan di atas kristal.
+
+Ia kembali menekan mana miliknya.
+
+Kristal tersebut hanya menunjukkan jumlah energi yang sangat rendah.
+
+Resepsionis mencatat hasilnya.
+
+"Baik. Anda mendapatkan peringkat F."
+
+Aren mengangguk.
+
+"Terima kasih."
+
+Sebuah kartu petualang diberikan kepadanya.
+
+**Nama: Aren**
+
+**Peringkat: F**
+
+**Kelas: Belum ditentukan**
+
+Aren memandangi kartu itu.
+
+"Sepertinya cocok."
+
+Resepsionis tertawa kecil.
+
+"Jangan khawatir. Semua petualang memulai dari bawah."
+
+Aren mengambil beberapa misi sederhana.
+
+Mengumpulkan tanaman obat, mengantarkan barang, dan membersihkan area sekitar kota.
+
+Ia menerima misi pertama berupa pengumpulan tanaman obat di hutan kecil dekat Lunaris.
+
+Ketika tiba di sana, ia mulai mencari tanaman yang dibutuhkan.
+
+Namun, tidak lama kemudian ia mendengar suara seseorang.
+
+"Tolong!"
+
+Aren menoleh.
+
+Di antara pepohonan, seorang petualang muda sedang dikejar oleh monster serigala bertanduk.
+
+Petualang itu tampak kesulitan.
+
+Aren menghela napas.
+
+"Aku baru saja datang."
+
+Ia berjalan mendekat.
+
+Monster itu melompat ke arah petualang tersebut.
+
+Namun, sebelum mencapai sasarannya, tubuh monster itu berhenti di udara.
+
+Aren mengangkat satu jari.
+
+Sebuah lingkaran sihir kecil muncul.
+
+Monster itu langsung tertahan oleh tekanan mana.
+
+Aren kemudian menggerakkan tangannya.
+
+Monster tersebut terlempar jauh ke semak-semak dan melarikan diri.
+
+Petualang muda itu terkejut.
+
+"Ka-kau siapa?"
+
+Aren tersenyum.
+
+"Hanya petualang yang sedang mengumpulkan tanaman."
+
+Ia mengambil keranjang dan pergi.
+
+Petualang tersebut hanya bisa menatap punggungnya.
+
+"Barusan... apa yang sebenarnya terjadi?"
+
+Di kejauhan, sebuah bayangan memperhatikan Aren.
+
+Seseorang telah melihat kemampuan yang berusaha disembunyikannya.''',
       ),
       NovelChapter(
-        title: 'Kue yang Hilang',
-        content: '''Kotak kue untuk acara RT menghilang dari meja balai warga. Moka muncul dengan remah di kumis dan sebuah kartu nomor pesanan.
+        title: 'Kekuatan yang Tidak Sengaja Terlihat',
+        content: '''Kabar mengenai seorang petualang muda yang berhasil mengusir monster dengan mudah mulai tersebar di Guild Lunaris.
 
-Naya memeriksa daftar pengantar dan menemukan nama yang tertukar. Kue itu ternyata dibawa ke rumah tetangga yang sedang sakit.''',
+Beberapa orang menganggap cerita tersebut berlebihan.
+
+Namun, petualang yang diselamatkan Aren terus bersikeras bahwa ia melihat sesuatu yang tidak biasa.
+
+"Aku tidak bercanda! Dia bahkan tidak menggunakan tongkat sihir!"
+
+Seorang petualang tertawa.
+
+"Mungkin monster itu memang lemah."
+
+"Dia menghentikannya hanya dengan satu jari!"
+
+Di sudut ruangan, Aren sedang duduk sambil membaca papan misi.
+
+Ia mendengar semua percakapan itu.
+
+"Sepertinya aku harus lebih berhati-hati."
+
+Tiba-tiba seseorang duduk di hadapannya.
+
+Itu Liora.
+
+"Kita bertemu lagi."
+
+Aren menutup bukunya.
+
+"Ah, kau."
+
+Liora tersenyum.
+
+"Kau juga seorang petualang?"
+
+"Baru mendaftar."
+
+"Berapa peringkatmu?"
+
+Aren menunjukkan kartunya.
+
+Liora membaca tulisan di sana.
+
+"Peringkat F?"
+
+"Benar."
+
+Liora tampak sedikit terkejut.
+
+"Kau serius?"
+
+Aren mengangguk.
+
+Liora kemudian memperhatikan dirinya.
+
+"Aku mendengar cerita tentang seorang pemuda yang menghentikan monster tanpa tongkat sihir."
+
+Aren terdiam.
+
+"Sepertinya banyak cerita aneh beredar di kota ini."
+
+Liora tertawa.
+
+"Kurasa aku tahu siapa orang itu."
+
+Aren menghela napas.
+
+Sebelum mereka melanjutkan percakapan, seorang petugas guild datang.
+
+"Permisi. Apakah Anda Aren?"
+
+Aren mengangguk.
+
+"Kami ingin meminta Anda mengikuti pemeriksaan ulang."
+
+"Untuk apa?"
+
+"Kristal pengukur sebelumnya menunjukkan hasil yang cukup aneh."
+
+Aren tersenyum kaku.
+
+"Apakah harus sekarang?"
+
+"Jika Anda bersedia."
+
+Aren berpikir sebentar.
+
+Kemudian ia menjawab.
+
+"Maaf, saya sedang ada urusan."
+
+Ia berdiri dan meninggalkan guild.
+
+Liora memperhatikan kepergiannya.
+
+"Guru benar. Pemuda itu memang menyembunyikan sesuatu."''',
       ),
       NovelChapter(
-        title: 'Peta Gang',
-        content: '''Naya menggambar peta gang agar Moka tidak tersesat. Ia menandai warung, kebun, dan rumah-rumah yang sering didatangi kucing.
+        title: 'Monster di Hutan Terlarang',
+        content: '''Beberapa hari kemudian, Lunaris digemparkan oleh laporan munculnya monster dari hutan utara.
 
-Di peta, Moka selalu berhenti di rumah kosong. Dari jendela, Naya melihat surat-surat menumpuk dan merasa ada yang perlu diperiksa.''',
+Para petualang mulai berkumpul di Guild.
+
+Seorang petugas mengumumkan bahwa beberapa warga yang sedang mencari kayu belum kembali.
+
+Guild memutuskan untuk mengirim kelompok penyelidik.
+
+Aren sebenarnya tidak ingin terlibat.
+
+Namun, ia mendengar bahwa salah satu warga yang hilang adalah seorang anak kecil.
+
+Ia akhirnya memutuskan untuk ikut.
+
+"Apakah kau yakin ingin ikut?" tanya Mira.
+
+Aren mengangguk.
+
+"Aku hanya akan membantu mencari mereka."
+
+Mira menyerahkan sebuah kantong kecil.
+
+"Bawalah ini. Ramuan penyembuh."
+
+"Terima kasih."
+
+Aren bergabung dengan kelompok petualang.
+
+Liora juga ikut bersama beberapa murid akademi.
+
+Ketika mereka memasuki hutan, suasana terasa berbeda.
+
+Pepohonan sangat rapat.
+
+Udara dipenuhi mana yang tidak stabil.
+
+Salah seorang petualang berhenti.
+
+"Ada sesuatu di sekitar kita."
+
+Tiba-tiba tanah bergetar.
+
+Dari balik pepohonan muncul monster besar dengan tubuh menyerupai serigala dan tanduk hitam.
+
+Para petualang langsung bersiap.
+
+"Monster tingkat B!"
+
+Liora mengangkat tongkatnya.
+
+"Semua orang mundur!"
+
+Ia menciptakan perisai sihir untuk melindungi kelompok.
+
+Namun, monster tersebut memiliki energi yang jauh lebih besar dari perkiraan.
+
+Serangannya membuat beberapa petualang terlempar.
+
+Aren mengamati monster itu.
+
+"Mana di dalam tubuhnya tidak stabil. Sepertinya ia dipengaruhi sesuatu."
+
+Liora menoleh.
+
+"Kau tahu penyebabnya?"
+
+"Belum pasti."
+
+Monster itu kembali menyerang.
+
+Liora mencoba mengeluarkan sihir pengikat, tetapi kekuatannya tidak cukup.
+
+Aren akhirnya melangkah maju.
+
+"Sepertinya aku harus sedikit membantu."
+
+Ia mengangkat tangan.
+
+Lingkaran sihir biru muncul di bawah kaki monster.
+
+Dalam sekejap, monster itu berhenti bergerak.
+
+Seluruh anggota kelompok terdiam.
+
+Liora menatap lingkaran tersebut.
+
+"Itu..."
+
+Aren kemudian mengangkat tangan lainnya.
+
+Sebuah pola sihir kedua muncul.
+
+Monster tersebut langsung tertidur dalam kurungan energi.
+
+Tidak ada ledakan.
+
+Tidak ada suara besar.
+
+Hanya satu gerakan sederhana.
+
+Aren menurunkan tangannya.
+
+"Sudah selesai."
+
+Seorang petualang menatapnya dengan wajah tidak percaya.
+
+"Bagaimana... bagaimana kau bisa menggunakan dua lingkaran sihir sekaligus?"
+
+Aren tersenyum.
+
+"Latihan."
+
+Liora justru semakin curiga.
+
+Ia tahu bahwa sihir seperti itu tidak bisa dilakukan oleh penyihir biasa.
+
+Dan Aren melakukannya dengan sangat mudah.''',
       ),
       NovelChapter(
-        title: 'Rumah Pak Hasan',
-        content: '''Pak Hasan tidak keluar rumah selama beberapa hari. Warga mengira ia pergi, tetapi Moka terus duduk di depan pintunya.
+        title: 'Identitas yang Mulai Terungkap',
+        content: '''Setelah kejadian di hutan, nama Aren mulai dikenal di Guild Lunaris.
 
-Naya meminta ibunya mengetuk. Pak Hasan sedang demam dan teleponnya mati; tetangga segera membawakan makanan serta meminta bantuan medis.''',
+Beberapa petualang ingin mengetahui siapa dirinya.
+
+Bahkan, ketua guild memanggil Aren untuk melakukan pemeriksaan kemampuan.
+
+Aren tentu saja menolak.
+
+Namun, ia tidak bisa terus menghindar.
+
+Akhirnya ia datang ke ruang pemeriksaan.
+
+Ketua guild, seorang pria tua bernama Orlan, duduk di hadapannya.
+
+"Jadi, kaulah pemuda yang menghentikan monster tingkat B."
+
+Aren mengangguk.
+
+"Kurang lebih."
+
+Orlan tersenyum.
+
+"Bisakah kau memperlihatkan sedikit kemampuanmu?"
+
+Aren menatap kristal pengukur.
+
+"Apakah wajib?"
+
+"Tidak. Tapi aku penasaran."
+
+Aren meletakkan tangan pada kristal.
+
+Ia sengaja mengeluarkan sedikit mana.
+
+Kristal itu menyala terang.
+
+Orlan memperhatikan hasilnya.
+
+"Jumlah manamu cukup besar."
+
+Aren menarik tangannya.
+
+"Terima kasih."
+
+Orlan tertawa.
+
+"Kau tidak perlu merendah."
+
+Sementara itu, Liora sedang berbicara dengan seorang guru akademi.
+
+Ia menunjukkan catatan tentang Aren.
+
+"Guru, saya yakin dia memiliki kemampuan yang jauh lebih tinggi."
+
+Guru tersebut membaca catatan itu.
+
+"Namanya Aren Valther?"
+
+Liora menggeleng.
+
+"Dia hanya memperkenalkan dirinya sebagai Aren."
+
+Guru itu tiba-tiba terdiam.
+
+"Valther..."
+
+Ia mengingat sesuatu.
+
+Beberapa tahun lalu, keluarga Valther mengumumkan bahwa salah satu anak mereka diusir karena dianggap tidak memiliki bakat.
+
+Namun, guru tersebut tidak mengetahui apakah pemuda di Lunaris adalah anak yang sama.
+
+Di tempat lain, Aren sedang berjalan melewati pasar.
+
+Ia melihat sebuah poster pengumuman.
+
+**KELUARGA VALTHER AKAN MENGHADIRI TURNAMEN KERAJAAN TAHUN INI.**
+
+Aren berhenti sebentar.
+
+"Sudah lama juga."
+
+Ia melanjutkan perjalanan tanpa ekspresi.
+
+Namun, takdir ternyata sedang membawanya kembali kepada keluarga yang pernah membuangnya.''',
       ),
       NovelChapter(
-        title: 'Buku Catatan Lama',
-        content: '''Setelah pulih, Pak Hasan memperlihatkan buku catatan tentang sejarah gang. Ia kehilangan beberapa halaman yang berisi nama pendiri taman kecil.
+        title: 'Nama Valther Kembali Terdengar',
+        content: '''Beberapa minggu berlalu.
 
-Moka membawa selembar kertas ke halaman Naya. Tulisan di sana cocok dengan catatan Pak Hasan, terselip di bawah pot bunga.''',
+Aren mulai terbiasa dengan kehidupan barunya.
+
+Ia bekerja di toko Mira, mengambil misi sederhana, dan sesekali bertemu Liora di guild.
+
+Namun, suatu pagi, kota Lunaris kedatangan rombongan bangsawan.
+
+Mereka mengenakan pakaian resmi keluarga Valther.
+
+Kedatangan mereka bertujuan mengunjungi akademi sihir setempat untuk membahas kerja sama kerajaan.
+
+Di antara rombongan itu terdapat Serena Valther.
+
+Kakak Aren.
+
+Serena berjalan melewati jalan utama bersama beberapa pengawal.
+
+Tiba-tiba, ia melihat sebuah toko perlengkapan petualang.
+
+Ia masuk untuk membeli beberapa barang.
+
+"Selamat datang," sapa Mira.
+
+Serena melihat sekeliling.
+
+"Aku membutuhkan beberapa kristal mana."
+
+Mira segera mengambil barang yang diminta.
+
+Aren sedang berada di belakang toko.
+
+Ketika mendengar suara Serena, ia berhenti bergerak.
+
+"Suara itu..."
+
+Ia mengintip dari pintu gudang.
+
+Benar saja.
+
+Serena berdiri di depan meja.
+
+Aren segera menundukkan kepala dan menyembunyikan wajahnya.
+
+Namun, Serena tiba-tiba menoleh.
+
+"Siapa yang berada di sana?"
+
+Aren keluar dengan ekspresi biasa.
+
+"Maaf, ada yang bisa saya bantu?"
+
+Serena memperhatikan wajahnya.
+
+Ada sesuatu yang terasa familiar.
+
+"Siapa namamu?"
+
+"Aren."
+
+Serena terdiam.
+
+"Nama belakang?"
+
+Aren menjawab santai.
+
+"Tidak punya."
+
+Serena memperhatikannya beberapa saat.
+
+Kemudian ia menggeleng.
+
+"Maaf. Aku hanya merasa pernah melihatmu."
+
+Aren tersenyum.
+
+"Mungkin Anda salah orang."
+
+Serena membayar barangnya dan pergi.
+
+Setelah toko sepi, Mira menghampiri Aren.
+
+"Kenapa wajahmu terlihat berbeda?"
+
+Aren menggeleng.
+
+"Tidak apa-apa."
+
+Namun, ia tahu bahwa masa lalunya mulai mendekat.
+
+Malam harinya, Serena kembali ke penginapan rombongan.
+
+Ia duduk di dekat jendela dan mengingat pemuda yang ditemuinya.
+
+"Nama Aren..."
+
+Ia membuka sebuah dokumen lama.
+
+Di sana terdapat catatan tentang adiknya yang diusir dari keluarga.
+
+**Aren Valther — status: dikeluarkan dari keluarga.**
+
+Serena memandangi foto kecil yang terlampir.
+
+Wajahnya berubah.
+
+"Jangan-jangan..."''',
       ),
       NovelChapter(
-        title: 'Taman yang Terlupakan',
-        content: '''Warga membersihkan taman yang tertutup semak. Mereka menemukan papan nama lama dan foto anak-anak yang pernah menanam pohon.
+        title: 'Sang Jenius yang Tidak Dikenali',
+        content: '''Hari terakhir turnamen sihir kerajaan akhirnya tiba.
 
-Naya mengenali neneknya dalam foto. Bu Sari teringat bahwa nenek Naya mengumpulkan uang untuk membeli bibit, tetapi bukti sumbangannya hilang.''',
-      ),
-      NovelChapter(
-        title: 'Uang di Kaleng',
-        content: '''Moka menggali tanah di dekat bangku dan menemukan kaleng berkarat berisi kuitansi. Naya meminta orang dewasa membukanya agar tidak ada yang terluka.
+Akademi Lunaris mengadakan demonstrasi kemampuan untuk para bangsawan dan tamu kerajaan.
 
-Kuitansi menunjukkan seluruh sumbangan digunakan membeli bibit dan cat. Warga akhirnya memahami mengapa taman itu dibangun, bukan mengira ada uang yang diselewengkan.''',
-      ),
-      NovelChapter(
-        title: 'Kamera Pak Pos',
-        content: '''Kamera tua Pak Pos tertinggal di balai warga. Moka membawa tali kameranya ke rumah Naya dan duduk menghadap rak.
+Aren sebenarnya tidak berniat datang.
 
-Foto-foto di kartu memori memperlihatkan seseorang memindahkan papan taman agar tidak rusak saat renovasi. Warga yang melakukannya adalah Pak Danu, tetapi ia lupa memberi tahu siapa pun.''',
-      ),
-      NovelChapter(
-        title: 'Kabar yang Terlambat',
-        content: '''Pak Danu mengaku menyimpan papan itu di gudang karena khawatir akan dibuang. Ia malu mengaku setelah semua orang mulai saling menuduh.
+Namun, Mira memintanya mengantarkan beberapa perlengkapan ke akademi.
 
-Naya mengajak warga memeriksa gudang bersama. Papan ditemukan utuh, dan kesalahpahaman selesai tanpa ada yang dipermalukan.''',
-      ),
-      NovelChapter(
-        title: 'Moka Menghilang',
-        content: '''Moka tidak pulang saat malam tiba. Naya mengikuti jejak bulu di dekat taman dan menemukan kalungnya tersangkut di pagar.
+Karena itu, ia terpaksa berada di sana.
 
-Warga membagi pencarian, membawa senter dan makanan kesukaan Moka. Bu Sari menemukan suara kecil dari saluran air yang tertutup daun.''',
-      ),
-      NovelChapter(
-        title: 'Saluran Air',
-        content: '''Moka terjebak di balik daun dan ranting, tetapi tidak terluka. Orang dewasa membersihkan saluran agar hujan berikutnya tidak membuat air meluap.
+Di tengah acara, salah satu penguji mengumumkan demonstrasi pengendalian mana.
 
-Naya sadar kucing itu sering menemukan masalah karena menjelajahi tempat yang orang lain abaikan.''',
-      ),
-      NovelChapter(
-        title: 'Pesta Taman',
-        content: '''Warga mengadakan pesta kecil setelah taman dibersihkan. Pak Hasan membacakan catatannya, sementara anak-anak menanam bibit baru.
+Para murid terbaik mulai menunjukkan kemampuan mereka.
 
-Naya memasang peta gang di papan informasi, lengkap dengan nomor darurat dan jadwal kerja bakti. Moka duduk di tengah meja seolah menjadi ketua penyelidikan.''',
-      ),
-      NovelChapter(
-        title: 'Surat untuk Nenek',
-        content: '''Di antara halaman buku Pak Hasan, Naya menemukan surat neneknya yang berterima kasih kepada semua tetangga. Ia membacanya di depan warga.
+Liora maju ke depan.
 
-Bu Sari menangis kecil dan mengingat persahabatan lama mereka. Pesta berubah menjadi malam berbagi cerita, tanpa ada yang terburu-buru pulang.''',
-      ),
-      NovelChapter(
-        title: 'Kasus Terakhir',
-        content: '''Keesokan harinya, seekor anak kucing ditemukan di teras sekolah tanpa pemilik. Naya memeriksa kalung dan bertanya kepada warga sebelum membuat kesimpulan.
+Ia mengangkat tongkatnya dan menciptakan beberapa lingkaran sihir.
 
-Anak itu milik penjaga sekolah yang sedang mencari dari rumah ke rumah. Moka mengawasinya sampai mereka kembali bersama.''',
-      ),
-      NovelChapter(
-        title: 'Klub Pengamat Gang',
-        content: '''Naya membentuk klub kecil untuk mengamati lingkungan dan membantu tetangga. Mereka belajar mencatat fakta, memeriksa sumber, dan meminta izin sebelum masuk ke halaman orang.
+Penonton bertepuk tangan.
 
-Moka menjadi maskot klub. Setiap petunjuk baru diperiksa bersama, agar rasa penasaran tidak berubah menjadi tuduhan.''',
-      ),
-      NovelChapter(
-        title: 'Detektif Tetangga',
-        content: '''Gang kembali tenang, tetapi warga kini lebih cepat bertanya dan saling menolong. Peta Naya dipenuhi catatan baru tentang taman, saluran air, dan tempat Moka beristirahat.
+"Bagus sekali!"
 
-Moka membawa sehelai pita lain ke rumah. Naya tertawa dan berkata kasus berikutnya harus menunggu setelah sarapan.''',
+"Dia memang murid terbaik akademi!"
+
+Aren memperhatikan dari belakang.
+
+"Hebat juga."
+
+Tiba-tiba, sebuah gangguan terjadi.
+
+Kristal besar yang digunakan sebagai pusat demonstrasi mulai retak.
+
+Mana di dalamnya tidak stabil.
+
+Liora menyadarinya.
+
+"Semua orang menjauh!"
+
+Namun, terlambat.
+
+Energi dari kristal mulai menyebar ke seluruh arena.
+
+Para penonton panik.
+
+Beberapa penyihir mencoba menstabilkan kristal, tetapi tidak berhasil.
+
+Aren melihat keadaan itu.
+
+Ia menghela napas.
+
+"Kenapa selalu seperti ini..."
+
+Ia mengangkat tangan tanpa menarik perhatian.
+
+Sebuah lingkaran sihir kecil muncul di bawah kristal.
+
+Kemudian lingkaran kedua terbentuk di bagian atasnya.
+
+Energi yang tidak stabil perlahan kembali tenang.
+
+Kristal berhenti retak.
+
+Semua orang terdiam.
+
+Liora melihat ke arah tempat Aren berdiri.
+
+Ia melihat pemuda itu menurunkan tangannya.
+
+"Jadi benar..."
+
+Aren segera berjalan menjauh.
+
+Namun, seorang pria tua yang duduk di kursi kehormatan memperhatikannya.
+
+Pria itu adalah penyihir kerajaan bernama Archmage Eldric.
+
+Ia berdiri dari kursinya.
+
+"Tunggu."
+
+Aren berhenti.
+
+Eldric mendekat.
+
+"Anak muda, siapa namamu?"
+
+Aren tersenyum.
+
+"Aren."
+
+"Siapa gurumu?"
+
+"Tidak ada."
+
+Eldric terdiam.
+
+"Tidak ada?"
+
+Aren mengangguk.
+
+Eldric memperhatikan pola mana yang masih tersisa di sekitar kristal.
+
+Ia mengenali teknik pengendalian yang sangat langka.
+
+Teknik yang hanya pernah ia lihat pada catatan kuno tentang para penyihir legendaris.
+
+"Mustahil..."
+
+Sementara itu, Serena yang berada di antara penonton juga melihat Aren.
+
+Kali ini ia benar-benar mengenali wajah adiknya.
+
+"Aren..."
+
+Aren menyadari keberadaan Serena.
+
+Tatapan mereka bertemu.
+
+Untuk beberapa detik, keduanya tidak berbicara.
+
+Serena akhirnya melangkah maju.
+
+"Kau benar-benar Aren?"
+
+Aren menghela napas kecil.
+
+"Sudah lama, Kak."
+
+Serena tidak mampu berkata apa-apa.
+
+Ia melihat adiknya yang dulu dianggap tidak berbakat kini berdiri di hadapan seorang Archmage kerajaan.
+
+Eldric menoleh kepada Serena.
+
+"Apakah kau mengenalnya?"
+
+Serena menjawab perlahan.
+
+"Dia... adikku."
+
+Suasana di sekitar mereka berubah.
+
+Aren hanya tersenyum.
+
+"Sepertinya penyamaranku sudah tidak terlalu berhasil."
+
+Eldric menatapnya dengan penuh rasa ingin tahu.
+
+"Anak muda, aku ingin mengajukan satu pertanyaan."
+
+"Silakan."
+
+"Apakah kau bersedia datang ke akademi kerajaan?"
+
+Aren langsung menggeleng.
+
+"Maaf. Saya masih punya pekerjaan di toko."
+
+Eldric terdiam.
+
+Serena juga terkejut.
+
+Seorang penyihir kerajaan baru saja menawarkan kesempatan besar, tetapi Aren menolaknya hanya karena pekerjaan di toko kecil.
+
+Aren kemudian mengambil barang-barang yang harus diantarkan.
+
+"Kalau begitu, saya permisi."
+
+Ia berjalan meninggalkan arena.
+
+Liora memperhatikan punggungnya sambil tersenyum.
+
+"Pemuda itu benar-benar aneh."
+
+Di sisi lain, Serena masih berdiri terpaku.
+
+Ia mulai menyadari bahwa keluarganya mungkin telah membuat kesalahan yang sangat besar.
+
+Malam harinya, Aren kembali ke toko Mira.
+
+Mira sedang menutup pintu.
+
+"Kau terlambat."
+
+"Maaf."
+
+Mira menatapnya.
+
+"Bagaimana acara akademi tadi?"
+
+Aren menjawab santai.
+
+"Sedikit merepotkan."
+
+Mira tertawa.
+
+"Setidaknya tidak ada masalah besar."
+
+Aren membantu menutup toko.
+
+Kemudian ia berjalan menuju kamarnya.
+
+Di kejauhan, sebuah surat kerajaan sedang disiapkan.
+
+Surat itu ditujukan kepada keluarga Valther.
+
+Isinya hanya satu kalimat penting:
+
+**Kami menemukan seorang pemuda dengan bakat sihir yang luar biasa di kota Lunaris. Namanya adalah Aren.**
+
+Di kediaman keluarga Valther, Duke Alaric membaca surat tersebut.
+
+Wajahnya berubah serius.
+
+"Mustahil..."
+
+Ia menatap dokumen itu lama sekali.
+
+"Anak itu?"
+
+Sementara itu, Aren sudah tertidur di kamarnya.
+
+Ia tidak tahu bahwa keluarga yang pernah mengusirnya mulai mencari tahu tentang dirinya.
+
+Dan kehidupan sederhana yang selama ini ia inginkan mungkin tidak akan bertahan lama.
+
+**TAMAT — SEASON **''',
       ),
     ],
   ),
   NovelStory(
-    title: 'Arsiparis Bintang',
-    author: 'Galih Pradana',
-    genre: 'Fiksi Ilmiah • Petualangan',
-    synopsis: 'Arsiparis kapal antariksa menemukan bintang yang hilang dari seluruh peta. Bersama kru kecil, ia menyelidiki siapa yang menghapus sebuah peradaban dari catatan galaksi.',
+    title: 'THE LAST VERDICT: Penghakiman Terakhir',
+    assetSlugOverride: 'the_last_verdict_penghakiman_terakhir',
+    coverAssetSlugOverride: 'the_last_verdict_penghakiman_terakhir',
+    author: 'Penulis KisahKu',
+    genre: 'Psychological Thriller • Crime • Mystery • Drama',
+    synopsis: 'Adrian Blackwood, analis forensik kepolisian Vermillion, diam-diam adalah pembunuh misterius yang dijuluki The Judge. Ia memburu penjahat yang lolos dari hukum, tetapi sebuah petunjuk baru mengarah kepada rahasianya sendiri.',
     isVip: false,
     chapters: [
       NovelChapter(
-        title: 'Bintang Kosong',
-        content: '''Pada giliran malam, arsiparis Sena menemukan ruang kosong di peta bintang. Sistem menyatakan wilayah itu tidak pernah dihuni, meski log lama mencatat kapal pernah singgah.
+        title: 'Analis yang Tidak Pernah Salah',
+        content: '''**Vermillion City, pukul 07.30 pagi.**
 
-Ia mengirim koordinat kepada kapten. Jawaban sistem berubah menjadi peringatan: data tersebut tidak boleh dibuka.''',
-      ),
-      NovelChapter(
-        title: 'Log yang Hilang',
-        content: '''Sena mencari salinan log pada penyimpanan luar jaringan. Semua catatan perjalanan ke wilayah itu telah dihapus, tetapi daftar kru mencantumkan satu nama yang tidak dikenali.
+Hujan turun sejak dini hari.
 
-Nama itu muncul pada foto awak kapal tua. Seorang teknisi bernama Ivo mengaku pernah mendengar lagu dari sistem navigasi saat melintas di sana.''',
-      ),
-      NovelChapter(
-        title: 'Kapal Berangkat',
-        content: '''Kapten Rumi mengubah rute dengan alasan pemeriksaan mesin. Kru menuju koordinat kosong tanpa memberi tahu pusat kendali.
+Kota Vermillion selalu terlihat sibuk, bahkan ketika langit sedang gelap. Kendaraan memenuhi jalan raya, suara kereta terdengar dari kejauhan, dan gedung-gedung pencakar langit berdiri seperti dinding raksasa yang mengelilingi kota.
 
-Semakin dekat mereka, jam kapal kehilangan beberapa detik. Sena menyimpan salinan semua data secara manual agar catatan tidak lenyap lagi.''',
-      ),
-      NovelChapter(
-        title: 'Sinyal Musik',
-        content: '''Sinyal lemah terdengar seperti melodi tiga nada. Ivo mengenali pola itu sebagai salam navigasi dari peradaban yang sudah lama dianggap punah.
+Namun, di balik kehidupan modern tersebut, terdapat sisi lain yang tidak pernah ditampilkan dalam iklan pariwisata.
 
-Mereka membalas dengan nada yang sama. Sebuah titik cahaya menyala di layar, menunjukkan planet yang tak tercatat.''',
-      ),
-      NovelChapter(
-        title: 'Planet Tanpa Nama',
-        content: '''Kapal mendarat di dataran luas dengan kota-kota kosong yang masih memiliki lampu. Tidak ada tanda perang, hanya meja makan yang ditinggalkan di tengah kegiatan.
+Pembunuhan.
 
-Sena menemukan arsip batu berisi nama penduduk. Saat ia membacanya, suara-suara samar memenuhi helmnya.''',
-      ),
-      NovelChapter(
-        title: 'Penerjemah Tua',
-        content: '''Sistem kapal tak mampu menerjemahkan tulisan, tetapi lencana lama milik kru memancarkan pola yang sama. Sena menghubungkan lencana itu ke arsip batu.
+Korupsi.
 
-Rekaman seorang penjaga muncul, menjelaskan bahwa kota dikosongkan untuk menghindari penguasa galaksi yang ingin menguasai sumber energi mereka.''',
-      ),
-      NovelChapter(
-        title: 'Catatan Rumi',
-        content: '''Kapten Rumi mengungkap bahwa keluarganya pernah bekerja untuk badan pemetaan galaksi. Ia tahu ada wilayah yang sengaja dihapus, tetapi tidak mengetahui seluruh alasan.
+Orang-orang hilang.
 
-Sena menuduhnya menutupi kebenaran. Rumi menyerahkan kunci arsip pribadinya dan meminta Sena memutuskan apa yang pantas dicatat.''',
-      ),
-      NovelChapter(
-        title: 'Perpustakaan Bawah Tanah',
-        content: '''Mereka menemukan perpustakaan di bawah alun-alun. Buku-bukunya memuat peta jalur pengungsian dan pesan untuk generasi yang datang setelahnya.
+Dan kasus-kasus yang tidak pernah mendapatkan jawaban.
 
-Salah satu pesan menyebut nama anak yang ada pada foto awak kapal. Ia adalah leluhur Ivo, yang membantu warga pergi dengan selamat.''',
-      ),
-      NovelChapter(
-        title: 'Kru yang Terlupakan',
-        content: '''Ivo membaca catatan bahwa leluhurnya mengantar warga ke planet lain, lalu menghapus jalurnya agar penjajah tak mengikuti. Ia mengira keluarganya hanya teknisi biasa.
+Di sebuah gedung kepolisian, seorang pria sedang berjalan menyusuri lorong.
 
-Ia memilih membantu mengembalikan nama-nama kru di arsip kapal. Sena berkata cerita itu harus dicatat bersama alasan penghapusan, bukan hanya sebagai pahlawan.''',
-      ),
-      NovelChapter(
-        title: 'Panggilan dari Pusat',
-        content: '''Pusat kendali memerintahkan mereka meninggalkan planet dan menghapus semua data. Rumi menunda jawaban, sementara Sena mencari bukti bahwa peradaban tersebut masih hidup di tempat lain.
+Namanya Adrian Blackwood.
 
-Di arsip ditemukan sinyal berulang dari sistem bulan. Mereka memutuskan memeriksanya sebelum melaporkan keberadaan planet.''',
-      ),
-      NovelChapter(
-        title: 'Bulan yang Menjawab',
-        content: '''Di bulan, mereka menemukan pemukiman bawah tanah dengan penerangan hemat. Penduduknya mengetahui kota asal mereka telah hilang dari peta, tetapi sengaja menjaga jarak.
+Ia mengenakan kemeja putih dengan lengan yang sedikit digulung. Rambut hitamnya tersisir rapi, sementara wajahnya terlihat tenang seperti biasanya.
 
-Pemimpin mereka, Ema, meminta kru membuktikan bahwa mereka bukan bagian dari badan pemetaan. Sena menunjukkan catatan yang belum diubah dan menawarkan kendali atas arsip mereka.''',
-      ),
-      NovelChapter(
-        title: 'Perjanjian Arsip',
-        content: '''Ema mengizinkan Sena menyalin sejarah dengan syarat warga dapat mengoreksi dan menghapus bagian yang membahayakan mereka. Sena setuju menambahkan hak itu ke sistem.
+"Selamat pagi, Adrian."
 
-Ivo menemukan daftar keluarga yang selamat. Ia tidak memaksa mereka menghubungi kerabatnya; ia hanya menyampaikan pesan bahwa kisah para pendahulu telah ditemukan.''',
-      ),
-      NovelChapter(
-        title: 'Pengejar',
-        content: '''Sebuah kapal dari pusat tiba di orbit dan mengunci komunikasi. Kaptennya menuduh Rumi mencuri data rahasia.
+Seorang petugas menyapanya.
 
-Rumi meminta Ema menyembunyikan pemukiman, sementara Sena menyiarkan bukti penghapusan peta ke saluran umum. Kru harus bertahan cukup lama agar pesan diterima.''',
-      ),
-      NovelChapter(
-        title: 'Arsip Terbuka',
-        content: '''Sena mengunggah salinan catatan ke jaringan lintas kapal. Banyak arsiparis lain mengonfirmasi pernah melihat ruang kosong yang sama.
+"Pagi."
 
-Kapal pengejar berhenti setelah perintah pusat dibatalkan. Kebenaran kini tersimpan pada banyak salinan, tidak lagi bergantung pada satu lembaga.''',
-      ),
-      NovelChapter(
-        title: 'Nama-Nama Kembali',
-        content: '''Warga bulan mengirim daftar nama yang boleh dipublikasikan. Sena menambahkan kota dan kru ke peta dengan keterangan bahwa sebagian informasi tetap dirahasiakan.
+"Kau datang lebih awal lagi."
 
-Ema memilih nama baru bagi planet itu: Avara, rumah yang menunggu untuk diingat. Ivo menuliskannya pada lencana keluarganya.''',
-      ),
-      NovelChapter(
-        title: 'Pulang ke Kapal',
-        content: '''Kru kembali ke kapal dengan arsip yang telah mendapat izin. Rumi meminta maaf karena menyembunyikan masa lalu keluarganya, dan Sena menerima tanpa menghapus rasa kecewa.
+Adrian melihat jam tangannya.
 
-Mereka menyusun aturan baru: setiap peta menyimpan riwayat perubahan serta pihak yang menyetujuinya.''',
-      ),
-      NovelChapter(
-        title: 'Sidang Pemetaan',
-        content: '''Badan pemetaan mengadakan sidang terbuka setelah banyak kru mengirim keberatan. Sena menjelaskan bagaimana satu wilayah dapat dihapus tanpa jejak dan siapa yang terdampak.
+"Masih ada beberapa laporan yang harus kuselesaikan."
 
-Tidak semua pejabat mengakui kesalahan. Namun, mereka menyetujui audit independen terhadap catatan perjalanan lama.''',
-      ),
-      NovelChapter(
-        title: 'Jalur Bintang',
-        content: '''Audit menemukan jalur menuju banyak komunitas yang selama ini sengaja tidak dipetakan. Sena memastikan tiap wilayah dimintai izin sebelum ditambahkan.
+Petugas itu tertawa.
 
-Ivo dan Rumi mengawal kapal bantuan pertama. Peta galaksi bertambah, bukan karena wilayah baru ditemukan, tetapi karena orang-orangnya akhirnya memilih untuk terlihat.''',
-      ),
-      NovelChapter(
-        title: 'Arsip Bersama',
-        content: '''Sena membuat arsip yang dapat dikelola oleh setiap komunitas. Data penting dilindungi, sementara sejarah publik dapat dibaca dan diperbaiki bersama.
+"Kau benar-benar tidak pernah berhenti bekerja."
 
-Ema mengirim rekaman suara warga Avara. Suara itu menggantikan titik kosong di peta dengan lagu tiga nada.''',
-      ),
-      NovelChapter(
-        title: 'Peta yang Jujur',
-        content: '''Kapal Sena melanjutkan perjalanan, mencatat bukan hanya planet tetapi juga batas pengetahuan mereka. Setiap ruang kosong diberi tanda bahwa mungkin ada cerita yang belum mendapat izin untuk dibagikan.
+Adrian hanya tersenyum kecil.
 
-Di layar, Avara bersinar sebagai satu titik kecil di antara bintang. Sena memahami tugas arsiparis bukan menguasai ingatan, melainkan menjaganya agar tidak dihapus lagi.''',
-      ),
-    ],
-  ),
-  NovelStory(
-    title: 'Kontrak Tiga Musim',
-    author: 'Citra Anggraini',
-    genre: 'Romansa • Kerajaan',
-    synopsis: 'Putri kerajaan dan kapten penjaga menyepakati pernikahan politik selama tiga musim. Ketika perjanjian itu mulai menyelamatkan rakyat, keduanya harus menentukan hubungan setelah kontrak berakhir.',
-    isVip: false,
-    chapters: [
-      NovelChapter(
-        title: 'Perjanjian di Musim Semi',
-        content: '''Putri Amara menyetujui kontrak pernikahan tiga musim dengan Kapten Jendra demi menghentikan perang perbatasan. Mereka sepakat menjaga jarak dan membatalkan ikatan setelah panen.
+Ia kemudian memasuki laboratorium forensik.
 
-Jendra meminta satu syarat: rakyat di wilayahnya tidak boleh dijadikan alat tawar. Amara menyetujuinya, meski para penasihat menganggapnya terlalu lunak.''',
-      ),
-      NovelChapter(
-        title: 'Rumah Dua Lambang',
-        content: '''Istana menyiapkan rumah dengan lambang kedua keluarga. Amara dan Jendra menempati kamar terpisah serta membuat jadwal agar kewajiban politik tidak menghapus ruang pribadi.
+Di dalam ruangan, seorang wanita sedang duduk di depan komputer sambil membaca laporan.
 
-Para pelayan mulai bertaruh kapan mereka akan bertengkar. Keduanya justru menemukan kesepakatan mudah dalam mengelola dapur dan jadwal audiensi.''',
-      ),
-      NovelChapter(
-        title: 'Surat Perbatasan',
-        content: '''Laporan menyebut desa perbatasan kekurangan gandum. Jendra meminta pengiriman dibuka, sementara dewan ingin menunggu bukti kesetiaan.
+"Selamat pagi, Maya."
 
-Amara membaca daftar keluarga dan menyadari anak-anak akan kehabisan persediaan lebih dulu. Ia mengirim bantuan sebagai kebutuhan kemanusiaan, bukan hadiah politik.''',
-      ),
-      NovelChapter(
-        title: 'Perjalanan Pertama',
-        content: '''Mereka mengunjungi desa dengan pengawalan kecil. Warga menyambut Jendra, tetapi curiga pada Amara yang berasal dari ibu kota.
+Maya Sterling mengangkat kepala.
 
-Seorang petani menunjukkan lumbung yang disita oleh pejabat lokal. Amara memerintahkan pemeriksaan dan meminta Jendra ikut menjadi saksi.''',
-      ),
-      NovelChapter(
-        title: 'Tuduhan Istana',
-        content: '''Dewan menuduh Jendra memanfaatkan pernikahan untuk memperluas pengaruh. Amara menyadari laporan dari desa sengaja ditahan sebelum sampai kepadanya.
+"Oh, akhirnya kau datang."
 
-Ia meminta bukti sebelum menuduh pejabat. Jendra menghargai kehati-hatiannya, meski ia tahu sikap itu membuat Amara berhadapan dengan keluarganya sendiri.''',
-      ),
-      NovelChapter(
-        title: 'Musim Panen',
-        content: '''Panen pertama gagal akibat saluran air rusak. Amara mengirim ahli irigasi dan meminta warga memilih prioritas perbaikan.
+"Ada apa?"
 
-Jendra bekerja di ladang bersama mereka. Foto kapten berlumpur tersebar di ibu kota dan mengubah pandangan rakyat terhadap pernikahan mereka.''',
-      ),
-      NovelChapter(
-        title: 'Kamar Peta',
-        content: '''Amara menemukan peta rahasia yang menunjukkan jalur gandum dialihkan ke gudang pribadi. Jendra mengenali tanda tangan pejabat perbatasan, sahabat lamanya.
+"Kasus baru. Detektif Cole meminta kita memeriksa hasil pemeriksaan dari tempat kejadian."
 
-Ia meminta Amara tidak melindunginya bila bukti mengarah padanya. Mereka berjanji menyelidiki tanpa mengandalkan perasaan maupun prasangka.''',
-      ),
-      NovelChapter(
-        title: 'Sahabat Lama',
-        content: '''Pejabat itu, Varen, mengaku mengambil sebagian gandum untuk membayar penjaga yang mencegah serangan. Ia tidak mengantongi hasilnya, tetapi tidak memiliki izin.
+Adrian meletakkan tasnya.
 
-Amara menawarkan audit terbuka dan pengembalian persediaan. Varen menerima, namun memberi tahu mereka bahwa ada pihak istana yang membiayai serangan.''',
-      ),
-      NovelChapter(
-        title: 'Musim Panas',
-        content: '''Musim kedua dimulai dengan keadaan lebih tenang. Amara dan Jendra harus menghadiri pesta kerajaan sebagai pasangan, meski kontrak mereka masih mengatur batas.
+"Kasus apa?"
 
-Saat tarian usai, Jendra bertanya apakah Amara pernah membayangkan memilih tanpa kewajiban. Ia menjawab bahwa pertanyaan itu belum punya tempat dalam kontrak.''',
-      ),
-      NovelChapter(
-        title: 'Perjanjian Rahasia',
-        content: '''Varen menemukan pembayaran untuk para penyerang berasal dari kas istana. Dewan mengancam akan membatalkan bantuan jika mereka mengungkapkannya.
+"Seorang pria ditemukan meninggal di apartemennya. Polisi menduga ini bukan kejadian pertama yang melibatkan orang tersebut."
 
-Amara meminta catatan resmi dan mengundang perwakilan desa menyaksikan sidang. Jendra bersiap melindunginya tanpa mengambil alih keputusan.''',
-      ),
-      NovelChapter(
-        title: 'Hari Sidang',
-        content: '''Dalam sidang, Amara menunjukkan bukti pengalihan dana. Beberapa anggota dewan menyangkal, tetapi laporan warga cocok dengan tanggal pembayaran.
+Adrian membuka laporan.
 
-Raja menunda keputusan dan memerintahkan penyelidikan. Jendra berdiri di samping Amara, bukan sebagai pemilik suaranya, melainkan sebagai saksi.''',
-      ),
-      NovelChapter(
-        title: 'Batas Kontrak',
-        content: '''Jendra meminta agar mereka menambahkan klausul bahwa keduanya bebas pergi tanpa tuntutan setelah tiga musim. Amara setuju dan menandatangani perubahan itu.
+Nama korban: **Victor Harlan**.
 
-Ia menyadari kebebasan membuat kedekatan mereka terasa lebih jujur, sekaligus lebih menakutkan. Mereka sepakat tidak membicarakan akhir sebelum waktunya.''',
-      ),
-      NovelChapter(
-        title: 'Serangan di Jembatan',
-        content: '''Rombongan bantuan diserang di jembatan. Jendra terluka saat melindungi warga, sementara Amara mengatur evakuasi dan meminta penjaga tidak mengejar penyerang.
+Usia: 46 tahun.
 
-Seorang penyerang tertangkap dan mengaku dibayar orang yang ingin perang berlanjut. Amara membawa kesaksiannya ke ibu kota meski perjalanan berisiko.''',
-      ),
-      NovelChapter(
-        title: 'Nama di Segel',
-        content: '''Segel pembayaran cocok dengan milik penasihat kerajaan. Raja meminta bukti tambahan sebelum bertindak, sebab tuduhan terhadap keluarga dekat dapat memecah istana.
+Pekerjaan: Pengusaha.
 
-Amara dan Jendra menemukan salinan perintah pada arsip perbatasan. Mereka sepakat menyerahkannya bersama, meski kontrak mereka hampir berakhir.''',
-      ),
-      NovelChapter(
-        title: 'Musim Gugur',
-        content: '''Penasihat ditahan untuk pemeriksaan dan jalur bantuan dibuka kembali. Warga mengirim hasil panen ke ibu kota sebagai tanda bahwa perbatasan ingin berdamai.
+Catatan: Pernah diperiksa dalam kasus hilangnya beberapa orang, tetapi tidak pernah didakwa.
 
-Amara dan Jendra mengadakan pertemuan terbuka untuk menentukan aturan perdagangan baru. Mereka tidak menggunakan pernikahan sebagai satu-satunya jaminan.''',
-      ),
-      NovelChapter(
-        title: 'Tiga Musim',
-        content: '''Musim ketiga hampir selesai. Amara membaca kontrak awal dan menyadari mereka telah memenuhi semua kewajiban, bahkan memperbaiki hal yang tidak pernah tertulis.
+Adrian membaca dokumen itu dengan tenang.
 
-Jendra bertanya apakah ia ingin memperpanjang perjanjian. Amara meminta waktu agar jawabannya bukan sekadar ucapan terima kasih.''',
-      ),
-      NovelChapter(
-        title: 'Pilihan Amara',
-        content: '''Amara berbicara dengan rakyat dan keluarganya, memastikan ia dapat memerintah tanpa bergantung pada pernikahan. Ia memilih mempertahankan aliansi dengan perjanjian yang setara.
+Kemudian ia berhenti pada satu halaman.
 
-Jendra mendukungnya, tetapi tetap mempersiapkan diri pulang ke perbatasan. Mereka tidak menganggap cinta sebagai pengganti tanggung jawab.''',
-      ),
-      NovelChapter(
-        title: 'Pilihan Jendra',
-        content: '''Jendra menerima jabatan penghubung antara desa dan istana, bukan kembali menjadi kapten yang tinggal jauh. Ia meminta Amara menerima pilihannya tanpa merasa berutang.
+"Ada yang aneh," katanya.
 
-Amara mengaku ingin mengenalnya di luar kontrak. Jendra setuju memulai lagi dengan janji kecil yang dapat mereka tepati.''',
-      ),
-      NovelChapter(
-        title: 'Kontrak Berakhir',
-        content: '''Pada hari terakhir musim, mereka membatalkan kontrak di hadapan saksi. Tidak ada hukuman atau paksaan; hanya dua tanda tangan yang menutup perjanjian lama.
+Maya menoleh.
 
-Setelah sidang, Jendra mengajak Amara berjalan ke kebun. Ia menawarkan hubungan tanpa gelar, dan Amara menerima dengan syarat mereka tetap jujur.''',
-      ),
-      NovelChapter(
-        title: 'Musim yang Dipilih',
-        content: '''Setahun kemudian, perbatasan berdagang secara terbuka dan warga memilih wakil untuk dewan. Amara dan Jendra bekerja bersama tanpa kontrak yang mengatur perasaan mereka.
+"Apa?"
 
-Mereka merayakan panen di desa, lalu berjalan pulang saat musim berganti. Kali ini, kebersamaan bukan kesepakatan politik, melainkan pilihan yang diperbarui setiap hari.''',
-      ),
-    ],
-  ),
-  NovelStory(
-    title: 'Penjelajah Laut Kaca',
-    author: 'Reno Mahardika',
-    genre: 'Petualangan • Fantasi',
-    synopsis: 'Navigator muda berlayar di lautan bening yang memantulkan masa lalu. Ia mencari pulau tempat badai bermula dan belajar bahwa peta terbaik dibuat bersama para penghuni laut.',
-    isVip: false,
-    chapters: [
-      NovelChapter(
-        title: 'Laut yang Membeku',
-        content: '''Laut Kaca tampak seperti cermin, tetapi ombaknya bergerak di bawah permukaan. Navigator muda Lio menerima tugas mencari pulau yang muncul hanya saat senja.
+"Orang ini pernah menjadi saksi dalam kasus pembunuhan tiga tahun lalu."
 
-Kapalnya membawa kru kecil dan peta kosong. Setiap kali Lio menatap air, ia melihat kenangan yang bukan miliknya.''',
-      ),
-      NovelChapter(
-        title: 'Kru Kapal Seroja',
-        content: '''Kapten Mara memperkenalkan kru: ahli mesin Banu dan penyelam Inez. Mereka memperingatkan Lio agar tidak mengikuti bayangan di bawah kapal.
+"Benar. Tapi kasusnya dihentikan."
 
-Saat malam turun, bayangan itu membentuk garis pantai. Peta kosong Lio mulai terisi dengan tinta biru.''',
-      ),
-      NovelChapter(
-        title: 'Pulau Pertama',
-        content: '''Pulau pertama hanya muncul beberapa menit sebelum senja. Mereka mendarat dan menemukan rumah-rumah yang ditinggalkan, tetapi makanan di meja masih hangat.
+Adrian menatap foto korban.
+
+"Menarik."
+
+Maya memperhatikan ekspresinya.
+
+"Kau mengenalnya?"
+
+"Tidak."
+
+Adrian menutup dokumen.
+
+"Aku hanya pernah membaca beritanya."
+
+**Pukul 10.15 — Ruang Investigasi**
+
+Detektif Ethan Cole berdiri di depan papan besar yang dipenuhi foto dan dokumen.
+
+Ia sedang berbicara dengan dua orang penyidik.
+
+"Korban tidak memiliki banyak musuh yang diketahui. Namun, riwayatnya cukup rumit."
+
+Seorang penyidik bertanya, "Apakah ini pembunuhan biasa?"
+
+Ethan menggeleng.
+
+"Kita belum bisa menyimpulkan apa pun."
+
+Pintu terbuka.
+
+Adrian masuk bersama Maya.
+
+"Selamat pagi, Detektif."
+
+Ethan menoleh.
+
+"Ah, Adrian. Aku membutuhkan pendapatmu."
+
+Adrian menerima berkas yang diberikan kepadanya.
+
+Ia membaca hasil pemeriksaan awal.
+
+"Apakah ada bukti tambahan?"
+
+"Masih menunggu pemeriksaan laboratorium."
+
+Adrian mengangguk.
+
+"Baik. Aku akan memeriksanya."
+
+Ethan memperhatikan Adrian beberapa detik.
+
+"Kau terlihat santai."
+
+Adrian tersenyum.
+
+"Apakah aku harus terlihat tegang?"
+
+Ethan tertawa kecil.
+
+"Kurasa tidak."
+
+Maya menyela.
+
+"Kalau kalian sudah selesai bercanda, kita punya pekerjaan."
+
+Mereka mulai membahas hasil pemeriksaan.
+
+Bagi Adrian, kasus ini terasa berbeda.
+
+Nama Victor Harlan bukan nama asing baginya.
+
+Tiga tahun lalu, Victor pernah menjadi salah satu orang yang diperiksa dalam kasus kematian seorang saksi penting.
+
+Namun, perkara itu mendadak dihentikan.
+
+Bukti menghilang.
+
+Kesaksian berubah.
+
+Dan seseorang yang seharusnya bertanggung jawab kembali menjalani hidup seperti biasa.
+
+Adrian menatap foto tersebut.
+
+Wajahnya tetap tenang.
+
+Namun, pikirannya kembali pada sebuah kalimat yang pernah ia tulis di buku kecil miliknya.
+
+**"Tidak semua orang yang terlihat bersih benar-benar tidak bersalah."**
+
+**Pukul 19.40 — Apartemen Adrian**
+
+Adrian tinggal sendirian di sebuah apartemen sederhana.
+
+Tidak ada barang mewah. Tidak ada dekorasi berlebihan. Hanya beberapa buku, meja kerja, komputer, dan sebuah rak kecil berisi dokumen.
+
+Ia meletakkan kunci di atas meja.
+
+Kemudian membuka lemari.
+
+Di bagian paling bawah terdapat sebuah kotak hitam.
+
+Adrian duduk di depan kotak itu selama beberapa saat.
+
+Ia membukanya.
+
+Di dalamnya terdapat beberapa lembar koran lama.
+
+Salah satunya memiliki judul besar:
+
+**TERSANGKA PEMBUNUHAN DIBEBASKAN KARENA KURANGNYA BUKTI.**
+
+Adrian membaca artikel tersebut.
+
+Nama yang tercantum di dalamnya adalah Victor Harlan.
+
+Ia menatap foto pria itu cukup lama.
+
+"Sudah lama sekali."
+
+Adrian mengambil sebuah buku kecil.
+
+Pada halaman pertama tertulis:
+
+**THE CODE.**
+
+Ia membuka halaman berikutnya.
+
+Di sana terdapat beberapa nama.
+
+Nama-nama orang yang pernah lolos dari proses hukum meskipun diduga terlibat dalam kejahatan berat.
+
+Victor Harlan adalah salah satunya.
+
+Adrian menutup buku tersebut.
+
+Ia kemudian memandang pantulan wajahnya di jendela.
+
+"Besok akan menjadi hari yang menarik."
+
+**Pukul 23.15 — Kantor Kepolisian Vermillion**
+
+Ethan masih berada di ruang investigasi.
+
+Ia memeriksa kembali dokumen kasus Victor.
+
+Ada sesuatu yang mengganggunya.
+
+Bukan mengenai kondisi korban.
+
+Bukan pula mengenai bukti yang ditemukan.
+
+Melainkan sebuah laporan lama yang baru saja ia terima.
+
+Laporan tersebut menunjukkan bahwa Victor pernah berhubungan dengan beberapa orang yang juga terlibat dalam kasus kematian misterius.
+
+Ethan menyandarkan tubuhnya.
+
+"Kenapa semua orang ini saling berhubungan?"
+
+Ia membuka komputer dan mencari nama-nama lain.
+
+Salah satunya adalah nama yang pernah muncul dalam sebuah laporan investigasi lama.
+
+**THE JUDGE.**
+
+Nama itu pertama kali muncul beberapa bulan lalu.
+
+Seorang pelaku kejahatan berat ditemukan meninggal dalam keadaan yang membuat polisi kesulitan memahami hubungan antara kasus tersebut dan korban-korban sebelumnya.
+
+Tidak ada motif yang jelas.
+
+Namun, semua korban memiliki satu kesamaan.
+
+Mereka pernah lolos dari kasus kejahatan serius.
+
+Ethan menatap layar.
+
+"Apakah ini orang yang sama?"
+
+Ia mengambil ponsel dan menghubungi seseorang.
+
+"Besok pagi, kumpulkan semua laporan mengenai The Judge. Aku ingin melihat seluruh kasusnya."
+
+Setelah panggilan berakhir, Ethan mematikan komputer.
+
+Ia tidak menyadari bahwa di gedung yang sama, seorang analis forensik sedang membaca laporan yang sama.
+
+**Pukul 00.02 — Apartemen Adrian**
+
+Adrian berdiri di dekat jendela.
+
+Ponselnya menyala.
+
+Sebuah pemberitahuan berita muncul.
+
+**POLISI MENYELIDIKI KEMATIAN PENGUSAHA VICTOR HARLAN.**
+
+Adrian membaca berita itu.
+
+Kemudian ia meletakkan ponselnya.
+
+Ia tidak terlihat bahagia.
+
+Tidak pula terlihat menyesal.
+
+Hanya ada ekspresi kosong di wajahnya.
 
-Inez menemukan jejak kaki menuju gua. Di dindingnya tertulis peringatan agar kapal tidak berlayar ke utara saat bulan merah.''',
+"Pada akhirnya..."
+
+Ia menatap kota yang dipenuhi cahaya gedung.
+
+"...semua orang akan mendapatkan giliran untuk diadili."
+
+Di meja belakangnya, buku kecil bertuliskan THE CODE masih terbuka.
+
+Pada halaman terakhir terdapat sebuah kalimat yang ditulis dengan tinta hitam:
+
+**"Jika aku mulai menikmati apa yang kulakukan, berarti aku sudah menjadi orang yang sama dengan mereka."**
+
+Adrian mematikan lampu.
+
+Dan malam kembali sunyi.
+
+**Bersambung...**
+
+## **Arah cerita selanjutnya**
+Agar ceritanya tidak sekadar tentang pembunuh yang membunuh pembunuh, konflik akan berkembang dalam tiga sisi:
+
+- **Adrian vs Ethan:** seorang analis forensik yang menyembunyikan identitasnya berhadapan dengan detektif yang semakin dekat dengan kebenaran.
+- **Adrian vs dirinya sendiri:** ia mulai mempertanyakan apakah kode etik yang dibuatnya masih bisa membedakan keadilan dan balas dendam.
+- **The Judge vs masyarakat:** publik mulai terpecah. Sebagian menganggap The Judge sebagai monster, sebagian lain diam-diam mendukungnya.
+**Twist utama Season 1:** tidak semua target The Judge benar-benar bersalah. Seseorang mulai memanfaatkan reputasi The Judge untuk menghilangkan orang-orang yang tidak mereka sukai. Ini akan menjadi ujian terbesar bagi prinsip Adrian.
+
+bikin sampai 10 chapter
+
+# **THE LAST VERDICT: PENGHAKIMAN TERAKHIR**
+*Genre: Psychological Thriller, Crime, Mystery, Drama*
+
+Berikut lanjutan cerita dari **Chapter 2 sampai Chapter 10**, melanjutkan kisah Adrian Blackwood, seorang analis forensik yang diam-diam dikenal sebagai The Judge.''',
       ),
       NovelChapter(
-        title: 'Penyelam dari Karang',
-        content: '''Seorang penyelam bernama Sava menghadang mereka dan menuduh kapal merusak karang. Ia menunjukkan jaring yang tertinggal dari kapal penangkap ikan.
+        title: 'PEMBUNUH DI BALIK LENCANA',
+        content: '''Pagi itu, suasana kantor kepolisian Vermillion City terasa lebih sibuk daripada biasanya.
+
+Di ruang rapat, Detective Ethan Cole berdiri di depan layar besar. Foto Victor Harlan terpampang bersama beberapa dokumen kasus lama.
+
+"Ini bukan pembunuhan biasa," ujar Ethan.
+
+Beberapa petugas memperhatikan layar.
+
+"Victor Harlan pernah diperiksa dalam kasus hilangnya tiga orang. Namun, kasus itu dihentikan karena kurangnya bukti."
+
+"Jadi menurutmu pembunuhnya sedang membalas dendam?" tanya seorang petugas.
+
+Ethan menggeleng.
+
+"Aku belum tahu. Tapi ada sesuatu yang menghubungkan Victor dengan kasus-kasus sebelumnya."
+
+Di sudut ruangan, Adrian duduk sambil membaca laporan.
+
+Wajahnya tetap tenang.
+
+"Adrian, bagaimana pendapatmu?" tanya Ethan.
 
-Mara mengizinkan Sava memeriksa lambung kapal. Mereka menemukan jaring tersangkut, meski bukan milik kru mereka.''',
+Adrian mengangkat kepala.
+
+"Belum cukup informasi untuk menyimpulkan apa pun."
+
+"Menurutmu, pembunuhnya mengenal korban?"
+
+"Mungkin. Atau dia mengenal masa lalu korban."
+
+Ethan memperhatikan Adrian beberapa detik.
+
+"Kau selalu punya jawaban yang menarik."
+
+Adrian tersenyum tipis.
+
+"Hanya mencoba membaca laporan dengan benar."
+
+Setelah rapat selesai, Maya menghampirinya.
+
+"Kau terlihat kurang tidur."
+
+"Sedikit pekerjaan yang harus diselesaikan."
+
+"Jangan terlalu memaksakan diri."
+
+Adrian mengangguk.
+
+Namun, ketika Maya pergi, senyumnya menghilang.
+
+Di dalam pikirannya, nama Victor Harlan kembali muncul.
+
+Satu nama yang sudah lama ia anggap selesai.
+
+Malamnya, Adrian membuka sebuah kotak hitam di rumahnya. Di dalamnya terdapat potongan berita dan catatan tentang orang-orang yang pernah lolos dari proses hukum.
+
+Ia membuka halaman baru dalam buku catatannya.
+
+**THE CODE.**
+
+Di bawahnya, terdapat satu kalimat:
+
+*Tidak semua orang yang bersalah mendapatkan hukuman. Namun, bukan berarti aku berhak menentukan semuanya.*
+
+Adrian menutup buku itu.
+
+Untuk pertama kalinya, ia mulai bertanya-tanya apakah dirinya masih mampu membedakan keadilan dan dendam.''',
       ),
       NovelChapter(
-        title: 'Peta Bawah Air',
-        content: '''Sava membawa Lio ke karang yang memancarkan cahaya. Bentuknya menyusun jalur menuju pulau utara, tetapi sebagian terumbu telah mati.
+        title: 'THE JUDGE',
+        content: '''Berita tentang Victor Harlan menyebar ke seluruh kota.
+
+Media mulai memberikan julukan kepada sosok misterius yang diduga berada di balik kematiannya.
 
-Lio menyalin peta setelah meminta izin. Sava bersedia ikut bila mereka membantu mencari kapal nelayan yang hilang.''',
+**THE JUDGE.**
+
+Julukan itu muncul setelah sebuah pesan singkat ditemukan dalam dokumen yang berkaitan dengan kasus tersebut.
+
+"Siapa pun yang melakukan ini ingin masyarakat tahu bahwa dia sedang memberikan penghakiman," ujar Clara Voss dalam siaran berita.
+
+Clara adalah jurnalis investigasi yang sudah bertahun-tahun mengikuti kasus-kasus besar di Vermillion City.
+
+Menurutnya, kematian Victor bukan kejadian yang berdiri sendiri.
+
+Ada pola yang belum dipahami siapa pun.
+
+Di kantor kepolisian, Ethan menonton rekaman wawancara Clara.
+
+"Dia tahu sesuatu," gumamnya.
+
+Adrian yang sedang memeriksa dokumen menoleh.
+
+"Jurnalis itu?"
+
+"Clara Voss. Dia sudah menyelidiki kasus ini bahkan sebelum kita."
+
+"Mungkin dia hanya mencari berita besar."
+
+Ethan mematikan layar.
+
+"Atau mungkin dia menemukan sesuatu yang kita lewatkan."
+
+Sementara itu, Clara sedang berada di sebuah kafe kecil. Di hadapannya terdapat tumpukan dokumen dari beberapa kasus lama.
+
+Ia menemukan satu kesamaan.
+
+Semua orang yang menjadi korban The Judge pernah terlibat dalam kasus serius yang tidak pernah mendapatkan penyelesaian memuaskan.
+
+Clara menulis satu kalimat di buku catatannya:
+
+*The Judge tidak memilih korbannya secara acak.*
+
+Di tempat lain, Adrian berdiri di depan jendela apartemennya.
+
+Ia melihat berita yang menampilkan julukan tersebut.
+
+THE JUDGE.
+
+Nama yang diberikan orang lain kepadanya.
+
+Adrian tidak merasa bangga.
+
+Ia justru merasa takut.
+
+Sebab semakin banyak orang membicarakan The Judge, semakin besar kemungkinan seseorang akan mencari tahu siapa dirinya.''',
       ),
       NovelChapter(
-        title: 'Badai Kecil',
-        content: '''Angin berubah ketika kapal memasuki jalur karang. Banu memperbaiki layar darurat sementara Mara menghindari gelombang yang tidak terlihat di permukaan.
+        title: 'ORANG-ORANG YANG LOLOS DARI HUKUM',
+        content: '''Ethan mulai memeriksa kembali kasus-kasus lama yang berkaitan dengan Victor Harlan.
+
+Ia menemukan nama lain: **Richard Moore**, mantan pemilik perusahaan keamanan yang pernah terlibat dalam skandal penyalahgunaan kekuasaan.
+
+Richard tidak pernah mendapatkan hukuman yang setimpal.
+
+Namun, ia juga menemukan sesuatu yang lebih menarik.
+
+Ada beberapa orang yang pernah diperiksa dalam kasus-kasus tersebut, tetapi kemudian dinyatakan tidak bersalah.
+
+"Kenapa nama-nama ini dimasukkan ke dalam daftar yang sama?" gumam Ethan.
+
+Ia mulai menyadari bahwa daftar yang beredar di internet mungkin tidak sepenuhnya akurat.
+
+Sementara itu, Adrian sedang berbicara dengan Maya di laboratorium.
+
+"Kau tahu tentang Richard Moore?" tanya Maya.
+
+Adrian menoleh.
+
+"Orang yang pernah menjadi berita beberapa tahun lalu?"
 
-Lio membaca pantulan masa lalu dan melihat kapal nelayan berlindung di teluk. Mereka mengikuti bayangan itu tanpa merusak karang.''',
+"Iya. Aku membaca artikelnya semalam. Ada beberapa orang yang menganggap dia bersalah, padahal kasusnya tidak pernah benar-benar terbukti."
+
+Adrian terdiam.
+
+"Orang sering membuat kesimpulan berdasarkan apa yang ingin mereka percayai."
+
+Maya mengangguk.
+
+"Itulah yang menakutkan. Kalau seseorang bisa menentukan siapa yang bersalah hanya berdasarkan pendapatnya sendiri, apa bedanya dia dengan penjahat?"
+
+Pertanyaan itu membuat Adrian tidak langsung menjawab.
+
+Malamnya, ia membuka kembali buku The Code.
+
+Di halaman pertama tertulis:
+
+1. Jangan menyakiti orang yang tidak bersalah.
+2. Jangan menganggap dirimu pahlawan.
+3. Jangan menjadikan dendam sebagai alasan.
+4. Jika mulai menikmati penghakiman, berhentilah.
+Adrian membaca setiap kalimat dengan perlahan.
+
+Ia mulai menyadari bahwa aturan tersebut semakin sulit dipertahankan.''',
       ),
       NovelChapter(
-        title: 'Nelayan yang Kembali',
-        content: '''Kapal nelayan ditemukan terjebak di teluk sempit. Awak mereka selamat dan mengaku mengejar ikan bercahaya hingga tersesat.
+        title: 'DETEKTIF YANG TERLALU CERDAS',
+        content: '''Ethan bukanlah seorang detektif yang mudah menyerah.
+
+Selama bertahun-tahun bekerja di kepolisian, ia sudah melihat banyak kasus yang terlihat sederhana tetapi ternyata menyimpan rahasia besar.
+
+Kasus The Judge membuatnya semakin penasaran.
+
+Ia mengumpulkan seluruh informasi yang tersedia dan menyadari bahwa pelaku kemungkinan memiliki pengetahuan tentang sistem kepolisian.
 
-Sava meminta mereka berhenti menangkap ikan itu. Nelayan setuju setelah Mara menawarkan jalur aman untuk pulang.''',
+Hal tersebut membuatnya memeriksa orang-orang yang bekerja di lingkungan kepolisian.
+
+Termasuk departemen forensik.
+
+"Menurutmu pelakunya orang dalam?" tanya Maya.
+
+Ethan berdiri di dekat meja kerjanya.
+
+"Aku tidak ingin menuduh siapa pun. Tapi kemungkinan itu tidak bisa diabaikan."
+
+Adrian yang sedang membaca laporan tetap diam.
+
+Ethan kemudian mendekatinya.
+
+"Adrian, boleh aku bertanya?"
+
+"Tentu."
+
+"Menurutmu, apakah seseorang yang bekerja di kepolisian bisa menjadi penjahat?"
+
+Adrian meletakkan dokumennya.
+
+"Tentu saja. Pekerjaan tidak menentukan karakter seseorang."
+
+"Jawaban yang bagus."
+
+Ethan menatapnya.
+
+"Tapi bagaimana kalau orang itu sangat memahami cara kerja kepolisian?"
+
+Adrian membalas tatapannya.
+
+"Kalau begitu, dia justru seharusnya tahu betapa buruknya akibat dari tindakannya."
+
+Ethan tersenyum tipis.
+
+"Aku setuju."
+
+Percakapan berakhir tanpa kecurigaan yang terlihat.
+
+Namun, setelah meninggalkan ruangan, Ethan mencatat nama Adrian dalam daftar orang yang ingin ia ajak bicara lebih lanjut.
+
+Bukan karena ia sudah memiliki bukti.
+
+Melainkan karena ada sesuatu dari Adrian yang terasa sulit dijelaskan.''',
       ),
       NovelChapter(
-        title: 'Bulan Merah',
-        content: '''Bulan berubah merah dan laut memperlihatkan kilasan kapal-kapal lama yang karam. Lio melihat kapalnya sendiri ikut tenggelam dalam bayangan.
+        title: 'KORBAN YANG SALAH',
+        content: '''Berita mengejutkan muncul pada suatu pagi.
+
+Seorang pengusaha bernama Daniel Reeves ditemukan meninggal dunia.
 
-Mara memerintahkan semua orang fokus pada suara satu sama lain. Mereka berlayar perlahan mengikuti kompas, bukan pantulan.''',
+Namanya langsung menjadi pembicaraan karena beberapa akun anonim mengklaim bahwa Daniel adalah target The Judge berikutnya.
+
+Masalahnya, Daniel bukanlah orang yang memiliki catatan kriminal.
+
+Ia pernah dituduh melakukan penipuan, tetapi penyelidikan sebelumnya tidak menemukan bukti yang cukup untuk menyatakan dirinya bersalah.
+
+Clara segera menghubungi Ethan.
+
+"Detective, aku rasa ada seseorang yang menggunakan nama The Judge."
+
+"Apa maksudmu?"
+
+"Aku menemukan unggahan anonim yang menyebut Daniel sebagai target berikutnya. Unggahan itu muncul sebelum kematiannya."
+
+Ethan terdiam.
+
+"Menurutmu seseorang sedang meniru pelaku?"
+
+"Lebih buruk dari itu. Seseorang mungkin sengaja mengarahkan perhatian publik kepada orang yang tidak bersalah."
+
+Di laboratorium, Adrian membaca berita yang sama.
+
+Ia merasa ada sesuatu yang berbeda.
+
+Daniel bukan bagian dari daftar yang pernah ia pelajari.
+
+Adrian membuka buku The Code.
+
+Kalimat pertama terlihat jelas.
+
+*Jangan menyakiti orang yang tidak bersalah.*
+
+Tangannya mengepal.
+
+Untuk pertama kalinya, ia merasa nama The Judge sudah tidak sepenuhnya berada dalam kendalinya.
+
+Seseorang sedang menggunakan reputasinya untuk tujuan lain.
+
+Malam itu, Adrian duduk sendirian di ruang tamu.
+
+Ia memandang foto Daniel yang terpampang di layar televisi.
+
+"Aku tidak melakukan ini," gumamnya.
+
+Namun, masyarakat tidak tahu siapa yang sebenarnya bertanggung jawab.
+
+Bagi mereka, The Judge adalah satu-satunya nama yang mereka kenal.''',
       ),
       NovelChapter(
-        title: 'Kota di Dasar',
-        content: '''Di bawah laut, sebuah kota tampak utuh dengan lampu menyala. Inez menyelam dan menemukan penduduknya menggunakan gelembung udara yang ditahan karang.
+        title: 'RAHASIA DI RUANG FORENSIK',
+        content: '''Setelah kematian Daniel Reeves, Ethan semakin serius menyelidiki kemungkinan adanya peniru.
+
+Ia meminta akses terhadap sejumlah laporan lama.
 
-Pemimpin kota, Nara, menjelaskan bahwa badai bermula dari mesin tua yang terus aktif. Mereka tidak dapat mematikannya tanpa bantuan dari permukaan.''',
+Salah satunya adalah laporan yang berkaitan dengan Victor Harlan.
+
+Ketika memeriksa dokumen tersebut, Ethan menemukan beberapa catatan yang tidak sesuai dengan kesimpulan awal penyelidikan.
+
+Ia kemudian menemui Adrian.
+
+"Aku ingin meminta bantuanmu."
+
+"Tentang kasus Daniel?"
+
+"Bukan hanya Daniel. Aku sedang membandingkan beberapa kasus yang berkaitan dengan The Judge."
+
+Adrian menerima dokumen tersebut.
+
+"Apa yang kau cari?"
+
+"Sesuatu yang bisa menghubungkan semua kejadian ini."
+
+Adrian membaca dokumen itu dengan saksama.
+
+Ia tahu Ethan semakin dekat dengan rahasia yang selama ini ia sembunyikan.
+
+Sementara itu, Maya menemukan sesuatu yang tidak sengaja menarik perhatiannya.
+
+Ia melihat bahwa Adrian belakangan sering menerima pertanyaan dari Ethan mengenai kasus-kasus lama.
+
+"Kalian sedang menyelidiki sesuatu?" tanyanya.
+
+"Kasus The Judge."
+
+Maya menghela napas.
+
+"Kasus itu membuat semua orang di kantor jadi tegang."
+
+Adrian tersenyum kecil.
+
+"Memang seharusnya begitu."
+
+Namun, Maya tidak ikut tersenyum.
+
+"Adrian, aku ingin bertanya sesuatu."
+
+"Apa?"
+
+"Kalau suatu hari kita mengetahui bahwa seseorang yang kita percaya ternyata melakukan hal buruk, apa yang harus kita lakukan?"
+
+Adrian menatap Maya cukup lama.
+
+"Kita harus menerima kenyataan, meskipun itu menyakitkan."
+
+Maya mengangguk.
+
+"Aku harap kau benar."
+
+Setelah Maya pergi, Adrian kembali menatap layar komputernya.
+
+Ia mulai merasa bahwa rahasianya tidak hanya membahayakan dirinya sendiri.
+
+Orang-orang yang berada di sekitarnya juga bisa ikut terseret.''',
       ),
       NovelChapter(
-        title: 'Ruang Mesin',
-        content: '''Lio dan Banu memasuki kota dengan pakaian selam. Mesin tua mengulang pola yang sama, menarik arus dari seluruh wilayah.
+        title: 'SESEORANG MENGENAL WAJAHNYA',
+        content: '''Clara Voss akhirnya mendapatkan informasi dari seorang sumber anonim.
+
+Informasi tersebut berisi daftar nama orang-orang yang diduga pernah mengetahui identitas The Judge.
+
+Clara tidak langsung mempercayainya.
+
+Namun, salah satu nama membuatnya terkejut.
+
+**Adrian Blackwood.**
+
+Seorang analis forensik yang bekerja di kepolisian.
+
+Clara mulai mencari informasi tentang Adrian.
+
+Ia menemukan beberapa wawancara lama, riwayat pekerjaannya, dan sejumlah catatan publik.
+
+Tidak ada sesuatu yang mencurigakan.
+
+Justru itulah yang membuat Clara semakin penasaran.
+
+Seseorang yang terlalu biasa terkadang menjadi sosok yang paling sulit dipahami.
+
+Di kantor, Ethan menerima pesan dari Clara.
+
+Mereka bertemu di sebuah restoran.
+
+"Aku mendapatkan nama," ujar Clara.
+
+Ethan membaca catatan yang diberikan.
+
+"Adrian Blackwood?"
+
+"Aku belum punya bukti. Tapi namanya muncul dalam informasi yang kudapatkan."
+
+Ethan terlihat tidak nyaman.
+
+"Dia bekerja bersama kami."
 
-Mereka menemukan tuas pengaman terkunci oleh mekanisme yang rusak. Nara memberikan skema asli, meminta mereka tidak menghentikan aliran sekaligus.''',
-      ),
-      NovelChapter(
-        title: 'Kesepakatan Dua Kru',
-        content: '''Mara dan Nara merancang cara menurunkan tenaga mesin bertahap. Nelayan di permukaan diminta mengubah jalur, sementara penyelam mengatur katup bawah laut.
+"Aku tahu."
 
-Lio menghubungkan peta dua dunia menjadi satu. Untuk pertama kalinya, laut tidak hanya menunjukkan kenangan, tetapi juga jalan yang disepakati bersama.''',
-      ),
-      NovelChapter(
-        title: 'Arus Terbalik',
-        content: '''Katup pertama terbuka dan arus berubah arah. Kapal Seroja terseret menjauh, sementara kota bawah laut mengalami gempa kecil.
+"Dia bukan orang sembarangan."
 
-Banu menahan mekanisme dengan alat darurat. Inez memimpin warga keluar dari ruang mesin sebelum lorong tertutup.''',
-      ),
-      NovelChapter(
-        title: 'Pilihan Lio',
-        content: '''Lio melihat pantulan bahwa mesin dapat dihentikan dengan merusak inti. Namun tindakan itu akan menghilangkan gelembung udara yang melindungi kota.
+Clara menatap Ethan.
 
-Ia menolak jalan cepat dan mencari saluran energi lain. Nara mempercayainya, meski waktu mereka semakin sedikit.''',
-      ),
-      NovelChapter(
-        title: 'Karang Penyangga',
-        content: '''Sava mengungkap karang bercahaya dapat menyerap energi mesin, tetapi hanya jika tidak dipotong atau dipindahkan. Warga permukaan harus menjaga terumbu tetap utuh.
+"Kau mempercayainya?"
 
-Mara mengirim pesan kepada nelayan dan meminta mereka menahan diri. Mereka menyetujui setelah memahami kota di bawah laut benar-benar ada.''',
-      ),
-      NovelChapter(
-        title: 'Laut Mengingat',
-        content: '''Lio mengikuti pantulan menuju batu karang utama. Ia melihat kenangan mesin dibuat untuk menjaga kota, bukan mengendalikan laut.
+Ethan tidak langsung menjawab.
 
-Dengan bantuan Nara, ia menyelaraskan alat pengukur. Energi mengalir ke karang dan lampu kota menyala lebih lembut.''',
-      ),
-      NovelChapter(
-        title: 'Badai Besar',
-        content: '''Badai terakhir muncul saat mesin hampir stabil. Gelombang tinggi mendorong kapal ke karang, sementara kota bawah laut mulai kehilangan tekanan.
+"Aku percaya pada bukti."
 
-Kru bekerja serentak: Banu menjaga kapal, Inez membantu penyelam, dan Mara memandu arus. Lio menahan peta agar jalur tidak hilang.''',
-      ),
-      NovelChapter(
-        title: 'Pulau Senja',
-        content: '''Pulau yang dicari muncul di tengah badai. Di puncaknya terdapat menara yang mengirimkan pulsa ke mesin, dan Lio mematikan pemancar dengan bantuan Nara.
+Sementara itu, Adrian mulai menyadari bahwa ada seseorang yang mengamatinya.
 
-Badai mereda tanpa memecahkan permukaan laut. Bayangan kapal-kapal lama lenyap, meninggalkan pantulan langit yang tenang.''',
-      ),
-      NovelChapter(
-        title: 'Peta Bersama',
-        content: '''Nara dan Sava meminta peta mencantumkan jalur kota bawah laut dengan tanda akses terbatas. Lio menyetujuinya dan membiarkan warga memegang salinan utama.
+Ia tidak tahu siapa sumber informasi tersebut.
 
-Nelayan menyepakati kawasan lindung di sekitar karang. Kapal Seroja memperbaiki jaring dan membantu mengantar persediaan.''',
-      ),
-      NovelChapter(
-        title: 'Kepulangan',
-        content: '''Kru kembali ke pelabuhan membawa catatan tentang kota dan badai. Mereka tidak mengungkap koordinat kota tanpa persetujuan Nara.
+Namun, ia memahami satu hal.
 
-Lio menyimpan peta kosong yang kini penuh jalur, nama, dan batas. Laut Kaca tidak lagi menjadi teka-teki pribadi, melainkan tempat yang dijaga bersama.''',
-      ),
-      NovelChapter(
-        title: 'Navigator Baru',
-        content: '''Lio kembali berlayar sebagai navigator yang mengajak penduduk lokal menggambar peta bersama. Sava mengawasi karang, sementara Nara mengirim kabar dari kota bawah laut.
+Rahasia yang selama ini ia simpan mulai mendekati permukaan.
 
-Setiap senja, permukaan laut memantulkan masa lalu. Lio tetap melihatnya, tetapi kini ia memilih masa depan yang akan mereka bangun dari peta itu.''',
-      ),
-    ],
-  ),
-  NovelStory(
-    title: 'Mahkota Pasir',
-    author: 'Salma Kencana',
-    genre: 'Fantasi • Kerajaan',
-    synopsis: 'Putri dari kerajaan gurun mencari sumber air yang hilang setelah ayahnya wafat. Ia harus menyatukan kota-kota oasis dan membongkar siapa yang menguasai peta sumur.',
-    isVip: false,
-    chapters: [
-      NovelChapter(
-        title: 'Takhta yang Kering',
-        content: '''Putri Saira naik takhta ketika sumur kerajaan mengering. Para bangsawan meminta ia menikah demi aliansi, sementara rakyat menunggu air.
+Di rumah, ia membuka kotak hitamnya untuk terakhir kali.
 
-Saira menemukan peta lama di ruang ayahnya, dengan satu oasis yang sengaja ditutup tinta. Ia memilih memulai perjalanan sebelum mengambil keputusan politik.''',
-      ),
-      NovelChapter(
-        title: 'Penunjuk Arah',
-        content: '''Peta itu tidak menunjukkan utara, melainkan mengikuti bayangan matahari. Pengawal muda Karim mengajarkan cara membaca tanda di pasir.
+Ia mengambil buku The Code dan membaca halaman demi halaman.
 
-Mereka membawa sedikit air dan menyusuri jalur kafilah. Di setiap kota, warga bercerita bahwa sumur mereka menyusut pada waktu yang sama.''',
-      ),
-      NovelChapter(
-        title: 'Kota Garam',
-        content: '''Kota Garam menolak membuka gerbang karena istana pernah mengambil persediaan air mereka. Saira meminta bertemu dewan warga tanpa membawa pengawal bersenjata.
+Kemudian, ia berhenti pada satu kalimat:
 
-Dewan menunjukkan catatan pengiriman lama yang tidak pernah sampai. Saira berjanji mencari tahu siapa yang mengalihkan air, bukan sekadar meminta mereka percaya.''',
-      ),
-      NovelChapter(
-        title: 'Kafilah Hilang',
-        content: '''Jejak kafilah yang hilang berakhir di padang batu. Karim menemukan roda patah dan kendi kosong, tetapi tidak ada tanda penyerangan.
+*Jika aku mulai menikmati penghakiman, berarti aku telah menjadi sama seperti mereka.*
 
-Di bawah pasir, mereka mendengar aliran air. Sebuah saluran tua tertutup batu, membelokkan air menjauhi kota-kota.''',
-      ),
-      NovelChapter(
-        title: 'Peta Bawah Pasir',
-        content: '''Saira dan Karim menggali saluran hingga menemukan ukiran nama pendiri kerajaan. Peta memperlihatkan jaringan air dibuat untuk dibagi antara lima oasis.
+Adrian menutup buku itu.
 
-Salah satu jalur disumbat dengan lambang keluarga penasihat. Mereka menyimpan bukti dan melanjutkan perjalanan ke oasis berikutnya.''',
-      ),
-      NovelChapter(
-        title: 'Oasis Tanpa Bayangan',
-        content: '''Oasis itu dipenuhi pohon kering dan rumah kosong. Seorang anak bernama Nuri bersembunyi di bawah sumur, menjaga kendi terakhir keluarganya.
+"Apakah aku sudah terlambat untuk berhenti?"
 
-Ia mengatakan penjaga air datang setiap bulan dan membawa semua hasil sumur ke istana. Saira mulai meragukan orang-orang yang menasihatinya.''',
+Tidak ada yang menjawab.''',
       ),
       NovelChapter(
-        title: 'Penasihat Kerajaan',
-        content: '''Penasihat Rasyid mengejar rombongan dan mengaku mengalihkan air demi menjaga ibu kota dari kekeringan. Ia percaya kota-kota lain dapat bertahan lebih lama.
+        title: 'KODE YANG MULAI RETAK',
+        content: '''Kasus Daniel Reeves semakin rumit.
 
-Saira meminta ia kembali ke istana untuk menghadapi dewan. Rasyid menolak sampai ia melihat peta yang membuktikan jaringan air sengaja dirusak.''',
-      ),
-      NovelChapter(
-        title: 'Sumur Pertama',
-        content: '''Mereka membuka sumbatan pertama dan air kembali mengalir ke oasis. Warga membagikan air secara bergiliran, menolak mengambil lebih dari kebutuhan.
+Ethan dan Clara menemukan bahwa ada seseorang yang sengaja menyebarkan tuduhan terhadap orang-orang tertentu menggunakan nama The Judge.
 
-Nuri memimpin anak-anak menanam bibit di tepi sumur. Saira melihat bahwa aturan pembagian dapat tumbuh dari warga, bukan hanya dekret.''',
-      ),
-      NovelChapter(
-        title: 'Badai Pasir',
-        content: '''Badai memutus jalur pulang dan mengubur sebagian peta. Karim terluka saat melindungi Nuri dari runtuhan batu.
+Orang tersebut memanfaatkan ketakutan masyarakat.
 
-Saira memimpin rombongan dengan mengingat arah bintang. Mereka menemukan perlindungan di gua yang dindingnya memuat catatan para penjaga air terdahulu.''',
-      ),
-      NovelChapter(
-        title: 'Sumpah Penjaga',
-        content: '''Catatan gua menjelaskan sumpah penjaga: air tidak boleh ditahan untuk membeli kesetiaan. Saira menemukan tanda tangan ayahnya di halaman yang sama.
+Ia ingin membuat publik percaya bahwa setiap orang yang dituduh pantas menerima hukuman.
 
-Ia menyadari ayah pernah berusaha memperbaiki jaringan tetapi tidak selesai. Saira bertekad menyelesaikan tugas itu tanpa menyembunyikan kesalahannya.''',
-      ),
-      NovelChapter(
-        title: 'Kota Lima Oasis',
-        content: '''Perwakilan lima oasis berkumpul di persimpangan saluran. Mereka saling menuduh, masing-masing membawa catatan kehilangan air.
+Nama yang muncul dalam penyelidikan mereka adalah **Silas Crowe**.
 
-Saira membacakan sumpah penjaga dan menyerahkan kewenangan pengaturan kepada dewan bersama. Warga meminta satu hal: semua aliran harus dapat diperiksa.''',
-      ),
-      NovelChapter(
-        title: 'Kunci Bendungan',
-        content: '''Bendungan utama dikunci dengan lima segel yang disimpan di kota berbeda. Saira dan perwakilan mencari segel tanpa memaksa warga menyerahkannya.
+Silas merupakan mantan konsultan hukum yang pernah bekerja untuk beberapa tokoh berpengaruh di Vermillion City.
 
-Kota Garam memberikan segel pertama setelah melihat air kembali. Setiap kota berikutnya menyepakati aturan tertulis sebelum menyerahkan miliknya.''',
-      ),
-      NovelChapter(
-        title: 'Rapat di Istana',
-        content: '''Di ibu kota, para bangsawan menolak rencana pembagian air. Rasyid bersaksi tentang pengalihan saluran, mengakui ia menjalankan perintah yang salah.
+Ia memiliki hubungan dengan sejumlah kasus lama dan mengetahui bagaimana opini publik dapat dipengaruhi.
 
-Saira tidak menghapus tanggung jawabnya, tetapi meminta penyelidikan terbuka. Rakyat memenuhi halaman istana membawa kendi kosong.''',
-      ),
-      NovelChapter(
-        title: 'Mahkota Ditanggalkan',
-        content: '''Untuk membuka bendungan, mahkota kerajaan harus diletakkan pada panel pusat. Saira ragu, sebab mahkota adalah simbol bahwa ia berhak memerintah.
+Namun, belum ada bukti yang cukup untuk menghubungkannya secara langsung dengan kematian Daniel.
 
-Ia meletakkannya di atas batu dan mengundang perwakilan kota memutar segel bersama. Air mulai bergerak ke arah yang telah lama tertutup.''',
-      ),
-      NovelChapter(
-        title: 'Air Kembali',
-        content: '''Saluran terbuka dan air mengalir ke lima oasis. Warga mengawasi pembagian sambil mencatat tinggi air, memastikan tak ada kota yang mengambil lebih dari kesepakatan.
+Di sisi lain, Adrian mulai mengalami konflik batin.
 
-Saira mengambil kembali mahkota, bukan sebagai pemilik air, tetapi sebagai pelindung aturan bersama.''',
-      ),
-      NovelChapter(
-        title: 'Pengkhianatan Rasyid',
-        content: '''Bukti baru menunjukkan Rasyid bukan satu-satunya yang mengalihkan air. Seorang bangsawan membayar penjaga untuk menutup saluran demi menguasai perdagangan.
+Ia membuka daftar nama yang pernah dikumpulkannya.
 
-Rasyid menawarkan diri menjadi saksi. Saira menolak menyelesaikan perkara secara diam-diam dan memanggil sidang terbuka.''',
-      ),
-      NovelChapter(
-        title: 'Sidang di Pasar',
-        content: '''Sidang diadakan di pasar agar rakyat dapat mendengar dan memberi kesaksian. Bangsawan itu membantah, tetapi catatan sumur dan tanda pada saluran membuktikan keterlibatannya.
+Dahulu, daftar itu terlihat seperti kumpulan orang yang tidak pernah mendapatkan hukuman.
 
-Dewan menjatuhkan hukuman berupa pengembalian persediaan dan pencabutan hak mengelola air. Saira memastikan hukuman tidak membuat keluarganya kelaparan.''',
-      ),
-      NovelChapter(
-        title: 'Kebun Baru',
-        content: '''Warga menanam kebun di sepanjang saluran dan mengajarkan cara menghemat air. Nuri menjadi murid penjaga sumur dan mencatat perubahan musim.
+Sekarang, ia melihatnya sebagai sesuatu yang jauh lebih berbahaya.
 
-Karim pulih dan kembali bertugas, tetapi ia meminta jabatan penjaga dipilih oleh warga. Saira menyetujui sistem baru itu.''',
-      ),
-      NovelChapter(
-        title: 'Mahkota Bersama',
-        content: '''Dewan lima oasis mengesahkan perjanjian pembagian air. Saira menandatangani sebagai satu suara di antara banyak, bukan penguasa tunggal.
+Nama-nama itu bukan sekadar catatan.
 
-Ia menyimpan mahkota di ruang sidang agar setiap keputusan mengingatkan mereka bahwa kekuasaan memiliki batas.''',
-      ),
-      NovelChapter(
-        title: 'Musim Hujan',
-        content: '''Hujan pertama turun di gurun setelah bertahun-tahun. Air ditampung bersama dan dialirkan ke waduk yang dibangun warga.
+Di balik setiap nama terdapat kehidupan manusia, keluarga, dan kemungkinan bahwa dirinya pernah salah menilai seseorang.
 
-Saira berdiri di tepi oasis bersama Karim dan Nuri. Mahkota pasir bukan benda yang diwariskan, melainkan janji untuk menjaga sumber kehidupan bagi semua.''',
-      ),
-    ],
-  ),
-  NovelStory(
-    title: 'Desa di Balik Kabut',
-    author: 'Niken Pertiwi',
-    genre: 'Horor • Fantasi',
-    synopsis: 'Jurnalis muda mencari desa yang hanya muncul saat kabut turun. Warganya hidup dalam waktu yang berbeda dan menyimpan alasan mengapa nama desa itu dihapus dari peta.',
-    isVip: false,
-    chapters: [
-      NovelChapter(
-        title: 'Jalan yang Hilang',
-        content: '''Jurnalis Ratri mengikuti kabar tentang desa yang muncul saat kabut tebal. Jalan yang ditunjukkan peta berakhir di hutan, tetapi ia menemukan lampu-lampu di balik pepohonan.
+Adrian merobek beberapa halaman dari catatannya.
 
-Warga desa menyambutnya seolah telah menunggu. Mereka melarang Ratri menyebut nama tempat itu sebelum matahari terbenam.''',
-      ),
-      NovelChapter(
-        title: 'Rumah Tanpa Jam',
-        content: '''Rumah tempat Ratri menginap tidak memiliki jam. Pemiliknya, Mbok Sari, berkata waktu di desa berhenti setiap kabut datang.
+Ia kemudian berhenti.
 
-Ratri mendengar lonceng dari bukit dan melihat bayangan orang berjalan melawan arah. Ketika ia bertanya, Mbok Sari mengunci jendela.''',
-      ),
-      NovelChapter(
-        title: 'Buku Tamu',
-        content: '''Buku tamu rumah itu berisi nama pendatang selama puluhan tahun. Ratri menemukan tulisan ibunya, meski ibunya mengaku tidak pernah pergi ke desa tersebut.
+"Apa yang sebenarnya sedang kulakukan?"
 
-Di samping nama itu tertulis: pulang sebelum kabut ketiga. Ratri menyadari ia telah berada di sana lebih lama daripada yang ia ingat.''',
-      ),
-      NovelChapter(
-        title: 'Anak Penjaga Lonceng',
-        content: '''Ratri bertemu Jalu, anak yang menjaga lonceng tua. Ia mengatakan lonceng berbunyi untuk menandai pergantian kabut, bukan waktu.
+Keesokan harinya, Adrian menemui Ethan.
 
-Jalu melihat foto ibu Ratri dan mengenalinya sebagai orang yang pernah mencari jalan keluar. Ia menawarkan mengantar Ratri ke menara.''',
-      ),
-      NovelChapter(
-        title: 'Menara di Bukit',
-        content: '''Di menara, Ratri menemukan peta desa dengan batas yang berubah-ubah. Setiap garis berakhir pada hutan yang berbeda.
+"Aku ingin mengatakan sesuatu."
 
-Jalu menjelaskan bahwa desa muncul sejak longsor menutup jalan utama puluhan tahun lalu. Sebagian warga memilih tinggal karena takut menghadapi dunia luar.''',
-      ),
-      NovelChapter(
-        title: 'Surat Ibu',
-        content: '''Di laci menara, Ratri menemukan surat ibunya yang belum pernah dikirim. Ibunya pernah tinggal di desa itu bersama seorang sahabat bernama Sari.
+Ethan memperhatikannya.
 
-Surat itu menyebut sebuah perjanjian: siapa pun yang keluar harus membawa nama desa agar tak dilupakan. Ibu Ratri pergi saat kabut pertama menipis.''',
-      ),
-      NovelChapter(
-        title: 'Nama Desa',
-        content: '''Warga menolak menyebut nama desa karena percaya kabut akan mengurung mereka selamanya. Ratri mengingat tulisan di surat: Arunika.
+"Apa?"
 
-Saat nama itu diucapkan, lonceng berbunyi sendiri dan semua orang berhenti bergerak sejenak. Jalu meminta Ratri tidak mengulanginya sebelum tahu sejarah lengkap.''',
-      ),
-      NovelChapter(
-        title: 'Malam Ketiga',
-        content: '''Kabut ketiga turun lebih cepat dari biasanya. Ratri mengikuti Jalu ke batas hutan, tempat cahaya jalan raya tampak samar.
+"Menurutku, kasus The Judge harus diselesaikan melalui penyelidikan yang benar. Jangan biarkan masyarakat menentukan siapa yang bersalah."
 
-Di antara pohon, ia melihat ibunya berdiri muda seperti dalam foto. Sosok itu memanggil Ratri, tetapi Jalu menariknya kembali.''',
-      ),
-      NovelChapter(
-        title: 'Ingatan yang Dipinjam',
-        content: '''Mbok Sari mengaku kabut menampilkan kenangan orang yang datang, bukan arwah. Desa menyimpan ingatan para pendatang agar mereka tidak melupakan tempat itu.
+Ethan mengangguk.
 
-Ibu Ratri pernah berjanji kembali untuk membawa bantuan setelah longsor. Ia tidak sempat menepati janji, dan desa menunggu tanpa mengetahui kabar dunia.''',
-      ),
-      NovelChapter(
-        title: 'Jalur Longsor',
-        content: '''Ratri dan Jalu menemukan jalur lama menuju jalan raya. Tanahnya masih rapuh, dan tanda longsor menunjukkan hujan besar dapat menutupnya kembali.
+"Aku tidak menyangka mendengar itu darimu."
 
-Mereka menghubungi tim penyelamat melalui radio tua. Suara dari luar terdengar, tetapi kabut memutus sambungan sebelum koordinat sempat disampaikan.''',
-      ),
-      NovelChapter(
-        title: 'Peta dari Luar',
-        content: '''Jalu meminta warga membawa benda yang mereka ingat dari dunia luar. Dari tiket, foto, dan label barang, Ratri menyusun peta jalur sebelum desa terisolasi.
+Adrian menatapnya.
 
-Seorang tetua mengingat jembatan kecil yang masih dapat dilalui. Warga mulai percaya bahwa jalan pulang mungkin dibuka tanpa meninggalkan semua orang.''',
-      ),
-      NovelChapter(
-        title: 'Rapat Desa',
-        content: '''Ratri mengundang warga menentukan apakah mereka ingin keluar atau tetap tinggal. Tidak semua setuju; sebagian takut desa kehilangan rumah jika dunia luar menemukannya.
+"Kenapa?"
 
-Jalu memilih tinggal sampai jalan aman. Mbok Sari menawarkan agar desa dicatat sebagai komunitas, bukan sebagai tempat misterius untuk diburu.''',
-      ),
-      NovelChapter(
-        title: 'Lonceng Tanpa Dentang',
-        content: '''Lonceng tidak berbunyi saat kabut turun, pertanda menara retak. Jalu dan Ratri menaiki tangga untuk memperbaikinya sebelum jalur tertutup.
+"Karena kau terdengar seperti seseorang yang sedang mencoba meyakinkan dirinya sendiri."
 
-Di dalam lonceng, mereka menemukan benda kecil bertuliskan nama ibu Ratri. Ia pernah meninggalkannya sebagai tanda bahwa ia akan kembali.''',
-      ),
-      NovelChapter(
-        title: 'Pesan Radio',
-        content: '''Radio kembali menangkap suara tim penyelamat. Ratri mengirim koordinat berdasarkan peta, tetapi meminta mereka tidak memasuki desa tanpa persetujuan warga.
+Adrian tidak menjawab.
 
-Tim menjawab akan menunggu di batas hutan. Untuk pertama kalinya, warga mendengar suara dari luar tanpa kabut menelannya.''',
+Untuk pertama kalinya, ia merasa Ethan mungkin sudah mengetahui lebih banyak daripada yang ia tunjukkan.''',
       ),
       NovelChapter(
-        title: 'Kabut yang Menebal',
-        content: '''Kabut datang bergulung dari bukit dan menutup seluruh jalan. Warga membantu memperkuat jembatan, sementara Jalu membunyikan lonceng dengan irama yang diajarkan keluarganya.
+        title: 'PENGHAKIMAN TERAKHIR',
+        content: '''Vermillion City berada dalam keadaan kacau.
 
-Ratri membagikan lentera kepada semua orang. Mereka berjalan bersama, bukan mengikuti bayangan kenangan masing-masing.''',
-      ),
-      NovelChapter(
-        title: 'Di Batas Hutan',
-        content: '''Di batas hutan, tim penyelamat menunggu sesuai janji. Warga mengirim Mbok Sari dan Jalu untuk bertemu lebih dulu, memastikan tidak ada paksaan.
+Berita mengenai The Judge memenuhi berbagai media.
 
-Mereka sepakat membuka jalur secara bertahap dan membangun tempat singgah. Desa Arunika akan dikenal, tetapi tetap memiliki hak menentukan siapa yang datang.''',
-      ),
-      NovelChapter(
-        title: 'Kepulangan Ibu',
-        content: '''Ibu Ratri datang setelah mendengar siaran berita. Ia meminta maaf karena tidak kembali dan menjelaskan bahwa ia mencari bantuan selama bertahun-tahun.
+Sebagian masyarakat menganggapnya sebagai sosok yang memberikan hukuman kepada orang-orang yang gagal disentuh hukum.
 
-Mbok Sari tidak menyalahkannya, tetapi meminta ia mendengar cerita warga. Mereka bertemu kembali tanpa mencoba menghapus jarak yang pernah terjadi.''',
-      ),
-      NovelChapter(
-        title: 'Nama di Peta',
-        content: '''Ratri menerbitkan laporan tentang desa dengan izin warga. Ia menyebut Arunika sebagai komunitas yang menunggu jalan, bukan lokasi berhantu.
+Namun, sebagian lainnya menganggapnya sebagai ancaman yang harus dihentikan.
 
-Peta resmi diperbarui dan jalur evakuasi dibangun. Warga memilih siapa yang boleh berkunjung dan menjaga arsip cerita mereka sendiri.''',
-      ),
-      NovelChapter(
-        title: 'Pagi Pertama',
-        content: '''Kabut menipis dan matahari terlihat dari alun-alun. Jalu tetap membunyikan lonceng, kali ini untuk menandai pagi yang benar-benar baru.
+Sementara itu, Silas Crowe terus memanfaatkan situasi.
 
-Ratri mengajak ibunya berjalan ke jalan raya. Ia berjanji kembali, bukan karena kutukan, tetapi karena desa itu kini menjadi bagian dari keluarganya.''',
-      ),
-      NovelChapter(
-        title: 'Desa yang Terlihat',
-        content: '''Beberapa bulan kemudian, anak-anak desa belajar menggunakan peta dan radio. Pengunjung datang dengan izin, membawa persediaan dan mendengar kisah warga.
+Ia ingin membuat masyarakat kehilangan kepercayaan terhadap kepolisian dan sistem hukum.
 
-Arunika tidak lagi hilang saat kabut turun. Ratri menyimpan buku tamu lama di balai desa, agar setiap nama menjadi kenangan yang dipilih, bukan perangkap.''',
-      ),
-    ],
-  ),
-  NovelStory(
-    title: 'Museum yang Menutup Pintu',
-    author: 'Rizal Wicaksana',
-    genre: 'Misteri • Petualangan',
-    synopsis: 'Kurator magang terjebak di museum setelah sebuah artefak hilang. Ia mengungkap jejak pengembalian benda bersejarah yang dicuri dan memilih sejarah mana yang layak dipajang.',
-    isVip: false,
-    chapters: [
-      NovelChapter(
-        title: 'Pintu Setelah Tutup',
-        content: '''Kurator magang Fira terlambat keluar saat alarm museum berbunyi. Semua pintu terkunci, sementara satu artefak dari ruang nusantara menghilang.
+Clara berhasil menemukan hubungan antara Silas dan sejumlah informasi palsu yang digunakan untuk menuduh Daniel Reeves.
 
-Kamera keamanan menunjukkan ruangan kosong sepanjang malam. Di kaca lemari, muncul bekas jari yang mengarah ke ruang arsip.''',
-      ),
-      NovelChapter(
-        title: 'Nomor Inventaris',
-        content: '''Fira memeriksa nomor inventaris dan menemukan ada dua catatan untuk artefak yang sama. Satu tercatat sebagai pinjaman, satu lagi sebagai barang yang dibeli tanpa dokumen.
+Ia segera memberikan temuannya kepada Ethan.
 
-Kepala keamanan menyuruhnya menunggu polisi. Namun lemari arsip terbuka sendiri, memperlihatkan daftar barang yang belum dikembalikan.''',
-      ),
-      NovelChapter(
-        title: 'Penjaga Malam',
-        content: '''Pak Darsa, penjaga malam, mengaku mendengar langkah di galeri kosong. Ia tidak melihat pencuri, hanya seseorang yang meninggalkan label baru pada pajangan.
+"Kita akhirnya menemukan orang yang berada di balik semua ini," kata Clara.
 
-Label itu menyebut nama pembuat artefak, bukan nama kolektor. Fira menyadari museum selama ini menampilkan sejarah yang tidak lengkap.''',
-      ),
-      NovelChapter(
-        title: 'Ruang Penyimpanan',
-        content: '''Di ruang penyimpanan, Fira menemukan kain pembungkus dengan debu berbeda. Jejaknya menuju pintu servis yang telah disegel sejak renovasi.
+Ethan membaca dokumen tersebut.
 
-Di balik pintu ada koridor sempit dan peti-peti bertanda negara asal. Beberapa dokumen mencatat benda-benda yang diperoleh saat perang.''',
-      ),
-      NovelChapter(
-        title: 'Daftar Pengembalian',
-        content: '''Fira menemukan surat dari kurator lama yang meminta benda tertentu dikembalikan kepada komunitas asalnya. Permintaan itu ditolak tanpa alasan jelas.
+"Tapi kita masih membutuhkan bukti yang cukup."
 
-Nama kurator lama, Bu Ratna, masih tercatat sebagai relawan. Fira mencari alamatnya sebelum pihak museum mengetahui ia membaca berkas tersebut.''',
-      ),
-      NovelChapter(
-        title: 'Bu Ratna',
-        content: '''Bu Ratna mengaku artefak itu disembunyikan agar tidak dijual secara diam-diam. Ia tidak mengambilnya; ia menyimpan kunci ruang yang berisi bukti asal-usulnya.
+"Kalau kita terlambat, akan ada orang lain yang menjadi korban."
 
-Fira menunjukkan rekaman kamera dan bertanya siapa yang masuk malam itu. Bu Ratna berkata jawabannya mungkin ada di balik label lama.''',
-      ),
-      NovelChapter(
-        title: 'Label Palsu',
-        content: '''Mereka membandingkan label pajangan dengan catatan restorasi. Tinta pada label terbaru berasal dari kantor direktur, bukan dari ruang konservasi.
+Ethan berdiri.
 
-Direktur mengaku mengganti label karena catatan lama dianggap mengundang kontroversi. Ia tidak tahu artefak telah dipindahkan dari lemari.''',
-      ),
-      NovelChapter(
-        title: 'Ruang Peta',
-        content: '''Peta di ruang arsip menunjukkan jalur pemindahan artefak saat museum direnovasi. Satu jalur berakhir pada galeri yang ditutup dan tidak masuk laporan.
+"Kita hentikan ini."
 
-Fira dan Bu Ratna membuka panel tersembunyi. Di dalamnya ada salinan surat transaksi dan foto pemilik asli artefak.''',
-      ),
-      NovelChapter(
-        title: 'Benda yang Hilang',
-        content: '''Artefak ditemukan di lemari pemeriksaan, dibungkus kain dan tidak rusak. Tidak ada tanda pencurian, tetapi nomor segelnya berbeda dari catatan resmi.
+Di tempat lain, Adrian duduk di apartemennya.
 
-Fira menyadari seseorang hendak memindahkannya keluar sebelum audit. Pak Darsa membantu mengamankan benda dan mencatat waktu penemuan.''',
-      ),
-      NovelChapter(
-        title: 'Nama di Foto',
-        content: '''Foto lama menampilkan seorang pengrajin bersama artefak yang sama. Keluarganya masih tinggal di pulau tempat museum memperoleh benda itu.
+Televisi menampilkan berita mengenai Silas Crowe.
 
-Fira menghubungi mereka melalui lembaga budaya. Keluarga meminta museum menampilkan sejarah pengambilannya dan membuka pembicaraan tentang pengembalian.''',
-      ),
-      NovelChapter(
-        title: 'Audit Terbuka',
-        content: '''Fira meminta audit inventaris dilakukan oleh tim independen. Direktur awalnya menolak, lalu menyetujui setelah dewan museum mengetahui surat transaksi disembunyikan.
+Ia mengetahui bahwa Silas telah memanfaatkan nama The Judge untuk menghancurkan orang-orang yang tidak disukainya.
 
-Bu Ratna bersedia menjadi saksi. Mereka mengamankan dokumen agar tidak berubah selama penyelidikan.''',
-      ),
-      NovelChapter(
-        title: 'Galeri yang Kosong',
-        content: '''Museum membuka galeri tersebut untuk pertemuan komunitas. Keluarga pengrajin menceritakan bagaimana benda itu dibawa tanpa persetujuan jelas.
+Adrian menatap buku hitam di atas meja.
 
-Pengunjung mendengarkan tanpa ada pajangan di tengah ruangan. Fira mengusulkan bahwa kekosongan itu juga dapat menyampaikan sejarah.''',
-      ),
-      NovelChapter(
-        title: 'Pilihan Kurator',
-        content: '''Dewan meminta Fira menulis label baru. Ia menolak menyebut artefak sebagai milik museum dan menulis riwayat perpindahan serta nama pembuatnya.
+Ia membuka halaman terakhir.
 
-Direktur meminta bahasa yang lebih netral. Fira menjelaskan bahwa fakta tidak menjadi netral hanya karena bagian sulitnya dihapus.''',
-      ),
-      NovelChapter(
-        title: 'Surat dari Pulau',
-        content: '''Keluarga pengrajin mengundang tim museum datang melihat tempat asal benda. Mereka tidak langsung meminta pengembalian, tetapi ingin proses dan pilihan mereka dihormati.
+Di sana tertulis:
 
-Fira membawa salinan inventaris dan berjanji tidak membuat keputusan sendiri. Museum membiayai perjalanan bersama perwakilan komunitas.''',
-      ),
-      NovelChapter(
-        title: 'Rumah Pengrajin',
-        content: '''Di pulau, mereka menemukan bengkel keluarga yang masih menggunakan pola serupa. Tetua keluarga memperlihatkan catatan bahwa artefak dibuat untuk upacara, bukan untuk dijual.
+*Tidak ada manusia yang pantas menjadi Tuhan bagi manusia lainnya.*
 
-Bu Ratna meminta maaf atas sikap museum di masa lalu. Keluarga menerima permintaan itu, tetapi tetap meminta kendali atas masa depan benda tersebut.''',
-      ),
-      NovelChapter(
-        title: 'Kesepakatan Bersama',
-        content: '''Komunitas mengusulkan artefak dipamerkan bergantian dan seluruh hasil penelitian dibagikan. Museum menyetujui perjanjian kepemilikan bersama serta hak untuk menarik benda kapan pun.
+Adrian mengambil pena dan menambahkan kalimat baru.
 
-Fira memastikan kesepakatan tertulis dalam bahasa yang mudah dipahami. Semua pihak membawa pulang salinan.''',
-      ),
-      NovelChapter(
-        title: 'Sidang Museum',
-        content: '''Dewan museum mengumumkan audit dan membuka dokumen transaksi lama. Beberapa pejabat mengundurkan diri setelah terbukti mengubah catatan.
+*Termasuk aku.*
 
-Fira memberikan kesaksian dan menjelaskan mengapa label tidak boleh memisahkan benda dari pembuatnya. Pak Darsa memastikan keamanan tanpa mengunci ruang diskusi.''',
-      ),
-      NovelChapter(
-        title: 'Pameran Baru',
-        content: '''Galeri dibuka kembali dengan cerita dari keluarga pengrajin dan ruang untuk tanggapan pengunjung. Artefak ditampilkan hanya setelah komunitas menyetujuinya.
+Beberapa jam kemudian, Ethan datang ke apartemennya.
 
-Bu Ratna menjadi pemandu relawan. Ia mengajak pengunjung bertanya siapa yang membuat, membawa, dan berhak menentukan nasib sebuah benda.''',
-      ),
-      NovelChapter(
-        title: 'Kunci Arsip',
-        content: '''Fira menerima kunci ruang arsip sebagai kurator baru. Ia menyusun katalog yang mencatat asal, pemilik, izin, dan semua perubahan pada koleksi.
+Adrian membuka pintu.
 
-Direktur mendukung sistem audit berkala. Museum tidak lagi menyembunyikan benda di balik pintu terkunci.''',
-      ),
-      NovelChapter(
-        title: 'Pintu Terbuka',
-        content: '''Pada malam pameran, alarm museum berbunyi karena pintu servis dibuka untuk pertama kalinya setelah puluhan tahun. Tidak ada artefak hilang; keluarga pengrajin datang membawa catatan tambahan.
+"Kau datang malam-malam?"
 
-Fira berdiri di galeri terbuka dan menyambut mereka. Museum akhirnya menjadi tempat menyimpan cerita bersama, bukan tempat mengunci kebenaran.''',
-      ),
-    ],
-  ),
-  NovelStory(
-    title: 'Penjaga Waktu Peron Sembilan',
-    author: 'Fajar Prasetya',
-    genre: 'Fantasi • Fiksi Ilmiah',
-    synopsis: 'Petugas stasiun menemukan peron rahasia yang membawa penumpang ke masa lalu. Ia berusaha memperbaiki jadwal waktu tanpa mengambil alih pilihan orang yang naik kereta.',
-    isVip: false,
-    chapters: [
-      NovelChapter(
-        title: 'Tiket Tanpa Tanggal',
-        content: '''Petugas stasiun Arman menemukan tiket tanpa tanggal terselip di mesin. Tiket itu mengarah ke Peron Sembilan, padahal stasiun hanya memiliki delapan peron.
+Ethan tidak menjawab pertanyaan itu.
 
-Saat ia menyentuhnya, papan jadwal menampilkan kereta dari dua puluh tahun lalu. Sebuah lokomotif tua berhenti tanpa suara.''',
-      ),
-      NovelChapter(
-        title: 'Penumpang Pertama',
-        content: '''Seorang perempuan naik kereta dan meminta turun sebelum matahari terbit. Arman melihat wajahnya pada foto lama di ruang kepala stasiun.
+"Aku ingin bicara tentang The Judge."
 
-Ia mengejar kereta, tetapi pintu tertutup. Saat kembali, jam stasiun mundur tujuh menit.''',
-      ),
-      NovelChapter(
-        title: 'Buku Jadwal',
-        content: '''Kepala stasiun menunjukkan buku jadwal yang mencatat peron rahasia sejak pembangunan. Setiap kereta membawa penumpang ke satu momen yang mereka ingat, bukan ke tanggal yang mereka pilih.
+Adrian mempersilakannya masuk.
 
-Arman dilarang ikut campur. Ia tetap memeriksa tiket berikutnya karena nama adiknya tercetak di sana.''',
-      ),
-      NovelChapter(
-        title: 'Adik yang Pergi',
-        content: '''Adik Arman, Dini, pernah pergi dari rumah setelah pertengkaran dan tak sempat berpamitan. Tiket itu menawarkan kesempatan untuk mengulang malam tersebut.
+Mereka duduk berhadapan.
 
-Arman hampir naik, tetapi penjaga tua berkata masa lalu tidak dapat diubah tanpa biaya. Ia meminta Arman mencari tahu siapa yang mengatur jadwal.''',
-      ),
-      NovelChapter(
-        title: 'Penjaga Lama',
-        content: '''Penjaga tua bernama Saka mengaku menjaga peron selama puluhan tahun. Ia tidak pernah menghentikan kereta karena percaya setiap penumpang berhak memilih.
+Ethan mengeluarkan sebuah foto dan meletakkannya di atas meja.
 
-Namun jadwal kini muncul semakin sering. Saka khawatir seseorang telah mengubah sakelar utama di ruang bawah tanah.''',
-      ),
-      NovelChapter(
-        title: 'Ruang Jam',
-        content: '''Arman dan Saka turun ke ruang jam yang tersembunyi di balik kantor tiket. Roda gigi bergerak mengikuti suara pengumuman dari peron.
+Foto tersebut memperlihatkan Adrian.
 
-Mereka menemukan satu gigi patah dan daftar penumpang yang kembali tanpa nama. Arman mengenali tulisan tangan adiknya.''',
-      ),
-      NovelChapter(
-        title: 'Dini di Peron',
-        content: '''Dini muncul di peron memakai seragam sekolah lama. Ia belum pergi dari rumah dan berkata ingin meminta maaf kepada Arman.
+"Aku sudah lama memikirkan ini," ujar Ethan.
 
-Arman ingin menjawab, tetapi Saka mengingatkan bahwa penumpang masa lalu tidak mengetahui masa depan. Ia membiarkan Dini memilih kapan turun.''',
-      ),
-      NovelChapter(
-        title: 'Tiket Pulang',
-        content: '''Arman menemukan tiket pulang di saku seragam Dini. Ia dapat mengantarnya keluar, tetapi kereta hanya berhenti jika penumpang mengucapkan tujuan sendiri.
+Adrian menatap foto tersebut tanpa perubahan ekspresi.
 
-Dini berkata ia ingin pulang tanpa menghapus pertengkaran. Pintu terbuka dan ia melangkah turun sebagai kenangan, bukan orang yang kembali hidup.''',
-      ),
-      NovelChapter(
-        title: 'Jadwal Berubah',
-        content: '''Setelah Dini pergi, papan jadwal menampilkan kereta tambahan setiap malam. Penumpang mulai mengantre untuk memperbaiki keputusan lama.
+"Kenapa kau menunjukkan foto itu kepadaku?"
 
-Saka menyadari roda utama macet akibat terlalu banyak kereta. Mereka harus mengurangi jadwal sebelum peron menghubungkan semua waktu sekaligus.''',
-      ),
-      NovelChapter(
-        title: 'Kota yang Bertumpuk',
-        content: '''Arman keluar dari stasiun dan melihat jalan menampilkan bangunan dari masa berbeda. Orang-orang mendengar pengumuman kereta di tengah kota.
+"Karena aku ingin mendengar jawabanmu sebelum semuanya terlambat."
 
-Ia meminta warga tetap berada di tempat aman sementara Saka mematikan pengeras suara. Peron sembilan telah meluas melewati dinding stasiun.''',
-      ),
-      NovelChapter(
-        title: 'Tukang Jam',
-        content: '''Mereka mencari tukang jam pensiunan yang merancang roda utama. Ia menjelaskan bahwa mesin bekerja dengan kenangan yang disimpan penumpang.
+Suasana menjadi hening.
 
-Untuk menstabilkannya, setiap kenangan harus dikembalikan kepada pemiliknya. Arman tidak boleh memilih mana yang layak disimpan.''',
-      ),
-      NovelChapter(
-        title: 'Ruang Kenangan',
-        content: '''Di bawah rel, mereka menemukan laci-laci tiket berisi kenangan yang tertinggal. Arman membaca label dan mengembalikan satu per satu kepada penumpang yang masih menunggu.
+Ethan melanjutkan.
 
-Sebagian memilih membiarkan kenangan tetap di laci. Mesin tidak menuntut mereka mengambilnya.''',
-      ),
-      NovelChapter(
-        title: 'Pilihan Saka',
-        content: '''Saka menemukan tiketnya sendiri, bertanggal malam ia kehilangan sahabatnya. Ia ingin naik kereta untuk meminta maaf, tetapi takut tidak kembali.
+"Apakah kau The Judge?"
 
-Arman menawarkan menunggu di peron. Saka akhirnya memilih naik, membawa satu kalimat yang telah lama ia simpan.''',
-      ),
-      NovelChapter(
-        title: 'Peron Tanpa Penjaga',
-        content: '''Saat Saka pergi, seluruh tanggung jawab jatuh kepada Arman. Kereta terus datang, membawa penumpang yang ingin mengubah kejadian paling menyakitkan.
+Adrian menunduk.
 
-Arman menjelaskan aturan dan memberi mereka waktu untuk memutuskan. Ia tidak menutup peron, tetapi memastikan tak seorang pun naik tanpa memahami akibatnya.''',
-      ),
-      NovelChapter(
-        title: 'Jam yang Berhenti',
-        content: '''Roda utama berhenti ketika semua kenangan dikembalikan. Waktu di kota membeku, namun kereta terakhir menuju ruang kendali.
+Untuk beberapa saat, ia tidak mengatakan apa pun.
 
-Arman menemukan sakelar yang dapat memutus jalur selamanya. Ia menunda keputusan sampai Saka kembali dan penumpang menyampaikan pilihan mereka.''',
-      ),
-      NovelChapter(
-        title: 'Sahabat Saka',
-        content: '''Saka kembali dengan tiket kosong dan wajah lega. Ia tidak mengubah masa lalu; ia hanya menyampaikan permintaan maaf yang dulu tak sempat diucapkan.
+Kemudian, ia mengangkat kepala.
 
-Sahabatnya menerima, lalu memilih tetap tinggal di masa lalu. Saka memahami bahwa pertemuan tidak selalu berarti membawa seseorang pulang.''',
-      ),
-      NovelChapter(
-        title: 'Aturan Baru',
-        content: '''Arman dan Saka membuat aturan baru: kereta hanya datang bagi penumpang yang memiliki tiket sendiri, dan penjaga wajib menjelaskan konsekuensinya.
+"Kalau aku menjawab iya, apa yang akan kau lakukan?"
 
-Roda utama mulai bergerak perlahan. Papan jadwal kembali menunjukkan waktu saat ini.''',
-      ),
-      NovelChapter(
-        title: 'Tiket Dini',
-        content: '''Arman menemukan tiket Dini tersimpan di buku jadwal. Ia mengirimkannya kepada adiknya yang kini tinggal di kota lain, tanpa meminta ia kembali.
+"Aku akan menjalankan tugasku."
 
-Dini menelepon dan mereka berbicara tentang malam lama. Mereka tidak mengubah pertengkaran itu, tetapi mulai membangun hubungan baru.''',
-      ),
-      NovelChapter(
-        title: 'Peron Ditutup',
-        content: '''Pemerintah stasiun mengetahui keberadaan peron dan meminta jalurnya ditutup. Arman menjelaskan bahwa peron aman selama aturan dipatuhi, tetapi ia tidak mengungkap lokasinya kepada publik.
+"Meski kita sudah bekerja bersama selama bertahun-tahun?"
 
-Saka menyerahkan buku jadwal kepada Arman. Mereka menjaga tempat itu sebagai layanan rahasia dengan catatan yang transparan.''',
-      ),
-      NovelChapter(
-        title: 'Kereta Masa Kini',
-        content: '''Peron sembilan hanya muncul pada malam tertentu, tidak lagi membawa seluruh kota ke masa lalu. Penumpang datang, membaca aturan, lalu memilih melanjutkan hidup atau naik.
+"Justru karena itu aku harus melakukannya."
 
-Arman tetap bertugas di stasiun biasa. Ia menjaga waktu bukan dengan mengubah sejarah, melainkan membantu orang menentukan langkah setelahnya.''',
-      ),
-    ],
-  ),
-  NovelStory(
-    title: 'Lagu untuk Penjaga Hutan',
-    author: 'Laras Wulandari',
-    genre: 'Fantasi • Alam',
-    synopsis: 'Penyanyi muda mendengar hutan mengirim lagu peringatan. Ia bekerja sama dengan warga dan penjaga rimba untuk mencegah kebakaran serta menyelamatkan mata air.',
-    isVip: false,
-    chapters: [
-      NovelChapter(
-        title: 'Nada di Pagi Buta',
-        content: '''Sari terbangun oleh nada yang terdengar dari hutan. Ia merekamnya dan menemukan suara itu berubah setiap kali angin menyentuh pepohonan.
+Adrian tersenyum tipis.
 
-Kakeknya mengenali melodi lama para penjaga rimba. Ia meminta Sari tidak menafsirkannya sendirian.''',
-      ),
-      NovelChapter(
-        title: 'Penjaga Bernama Wana',
-        content: '''Di tepi hutan, Sari bertemu Wana, penjaga yang mengawasi mata air. Ia berkata lagu itu menandakan jalur air tersumbat.
+"Kau selalu percaya pada hukum, Ethan."
 
-Mereka mengajak warga memeriksa sungai. Di sepanjang tepi, sampah dan ranting menutup aliran kecil.''',
-      ),
-      NovelChapter(
-        title: 'Sungai yang Mengecil',
-        content: '''Warga menemukan sungai menyusut lebih cepat dari musim kemarau sebelumnya. Perusahaan kayu mengaku tidak bekerja dekat hulu, tetapi jejak roda terlihat di tanah basah.
+"Dan kau selalu berpikir bisa menggantikannya."
 
-Sari merekam kondisi lokasi dengan izin warga. Wana meminta bukti dikumpulkan sebelum menyalahkan siapa pun.''',
-      ),
-      NovelChapter(
-        title: 'Lagu Kedua',
-        content: '''Lagu hutan berubah menjadi tiga nada panjang. Kakek Sari menjelaskan bahwa itu tanda tanah di lereng bergerak.
+Adrian terdiam.
 
-Mereka memasang pita penanda dan melaporkan retakan kepada kepala desa. Seorang pekerja mengaku melihat alat berat di jalur terlarang.''',
-      ),
-      NovelChapter(
-        title: 'Rapat Kampung',
-        content: '''Warga mengadakan rapat dengan perusahaan dan pemerintah desa. Perusahaan menyangkal membuka jalur, tetapi setuju menghentikan pekerjaan sementara.
+Kata-kata itu terasa lebih menyakitkan daripada yang ia bayangkan.
 
-Sari memainkan rekaman lagu sebagai penanda waktu. Para pekerja kemudian mengakui mereka diminta membersihkan lahan tanpa peta izin.''',
-      ),
-      NovelChapter(
-        title: 'Mata Air Tertutup',
-        content: '''Wana membawa Sari ke mata air yang tertutup runtuhan. Mereka melihat akar pohon terpotong dan tanah longsor kecil menahan aliran.
+"Aku pernah berpikir bahwa aku bisa memperbaiki sesuatu yang rusak," ujar Adrian.
 
-Warga bekerja membersihkan jalur tanpa merusak akar yang tersisa. Air mulai mengalir, tetapi masih terlalu keruh untuk diminum.''',
-      ),
-      NovelChapter(
-        title: 'Pengetahuan Nenek',
-        content: '''Nenek Sari mengajarkan cara membaca arah air dan tanaman yang tumbuh di sekitarnya. Ia menyimpan peta hutan buatan tangan dari generasi sebelumnya.
+Ethan menatapnya.
 
-Pada peta, jalur perlindungan mata air telah hilang dari peta resmi. Sari menemukan tanda bahwa perubahan terjadi beberapa bulan lalu.''',
-      ),
-      NovelChapter(
-        title: 'Peta yang Dihapus',
-        content: '''Petugas desa mengaku menghapus jalur dari peta agar proyek jalan mudah disetujui. Ia tidak tahu jalur itu melindungi hulu.
+"Tapi kau tidak punya hak untuk menentukan siapa yang harus dihukum."
 
-Ia bersedia memperbaiki catatan dan mengundang ahli lingkungan. Wana meminta warga ikut menentukan batas kawasan.''',
-      ),
-      NovelChapter(
-        title: 'Api di Bukit',
-        content: '''Asap muncul dari bukit pada siang hari. Sari dan Wana membunyikan kentongan, meminta warga menuju jalur aman dan tidak memasuki area api.
+"Aku tahu."
 
-Regu pemadam datang setelah menerima koordinat. Api belum besar, tetapi angin mengarah ke kebun warga.''',
-      ),
-      NovelChapter(
-        title: 'Nyanyian Penanda',
-        content: '''Sari mengubah nada hutan menjadi lagu pendek yang dapat dinyanyikan warga sebagai tanda bahaya. Anak-anak membantu menyebarkannya tanpa mendekati api.
+"Apakah kau menyesal?"
 
-Regu pemadam membuat sekat aman. Wana memandu mereka ke sumber air yang peta resminya tidak mencantumkan.''',
-      ),
-      NovelChapter(
-        title: 'Pekerja yang Hilang',
-        content: '''Seorang pekerja belum kembali dari bukit. Warga membentuk tim pencari bersama petugas, membawa alat komunikasi dan mengikuti jalur aman.
+Adrian melihat buku hitam di atas meja.
 
-Mereka menemukan pekerja itu berlindung di dekat batu besar. Ia mengaku diperintah menyalakan api kecil untuk membersihkan lahan.''',
-      ),
-      NovelChapter(
-        title: 'Kesaksian',
-        content: '''Pekerja memberikan kesaksian dan menunjukkan instruksi tertulis. Kepala desa meminta penyelidikan resmi, sementara perusahaan menghentikan seluruh pekerjaan.
+"Aku tidak tahu apakah penyesalan bisa memperbaiki semua yang sudah terjadi."
 
-Sari tidak menyebarkan nama pekerja di media. Ia menegaskan keselamatan dan perbaikan hutan harus didahulukan daripada mempermalukan seseorang.''',
-      ),
-      NovelChapter(
-        title: 'Jalur Pemulihan',
-        content: '''Ahli lingkungan memetakan daerah yang perlu dipulihkan. Warga memilih menanam tanaman lokal dan menjaga mata air dengan jadwal bergilir.
+Ethan berdiri.
 
-Wana mengajari Sari lagu-lagu penanda musim. Hutan perlahan kembali berbunyi, meski beberapa bagian masih sunyi.''',
-      ),
-      NovelChapter(
-        title: 'Konser di Balai Desa',
-        content: '''Sari mengadakan konser kecil untuk mengumpulkan dana bibit dan alat komunikasi. Ia menjelaskan setiap lagu mewakili suara alam yang perlu didengarkan.
+"Kalau begitu, biarkan proses hukum yang menentukan selanjutnya."
 
-Warga dari kampung tetangga datang membawa bantuan. Nenek Sari menyumbangkan peta lama untuk disalin bersama.''',
-      ),
-      NovelChapter(
-        title: 'Janji Perusahaan',
-        content: '''Perusahaan menyetujui pemulihan kawasan dan membiayai pemeriksaan independen. Warga menolak perjanjian tertutup dan meminta laporan diumumkan.
+Adrian tidak melawan.
 
-Sari menjadi penghubung informasi, memastikan semua orang menerima salinan yang sama. Wana mengawasi batas hutan bersama tim warga.''',
-      ),
-      NovelChapter(
-        title: 'Hujan Pertama',
-        content: '''Hujan pertama turun setelah kebakaran padam. Air mengalir melalui jalur baru yang dibersihkan, membawa tanah kembali ke sungai.
+Ia hanya memandang jendela apartemennya.
 
-Warga menguji kualitas air bersama petugas. Mereka belum dapat menggunakannya sepenuhnya, tetapi tanda pemulihan mulai terlihat.''',
-      ),
-      NovelChapter(
-        title: 'Lagu Baru',
-        content: '''Sari menciptakan lagu baru untuk menandai mata air yang pulih. Wana berkata lagu itu bukan milik penjaga, melainkan milik semua yang ikut merawat.
+Untuk pertama kalinya, ia tidak mencoba mencari pembenaran atas tindakannya.
 
-Anak-anak menanam bibit di tepi sungai. Setiap pohon diberi nama oleh warga yang bertanggung jawab menjaganya.''',
-      ),
-      NovelChapter(
-        title: 'Penjaga Bergilir',
-        content: '''Warga membentuk kelompok penjaga bergilir agar hutan tidak bergantung pada satu orang. Wana melatih mereka membaca tanda bahaya dan menghubungi petugas.
+### **Epilog — Tidak Ada yang Berhak Menjadi Hakim**
+Beberapa minggu kemudian, Silas Crowe berhasil ditangkap setelah penyelidikan menemukan bukti keterlibatannya dalam penyebaran informasi palsu dan berbagai tindakan kriminal.
 
-Sari menambahkan lagu ke setiap pelajaran. Pengetahuan lama dipadukan dengan peta dan alat komunikasi modern.''',
-      ),
-      NovelChapter(
-        title: 'Hutan Bernapas',
-        content: '''Beberapa bulan kemudian, mata air mengalir lebih jernih dan burung kembali bersarang. Pemulihan belum selesai, tetapi warga tidak lagi menunggu tanda bahaya untuk bertindak.
+Clara menerbitkan laporan panjang mengenai manipulasi yang terjadi di Vermillion City.
 
-Sari merekam suara hutan untuk arsip kampung. Ia menyimpan juga suara manusia yang berjanji menjaganya.''',
-      ),
-      NovelChapter(
-        title: 'Lagu Penjaga',
-        content: '''Pada perayaan kampung, Sari dan Wana memimpin warga menyanyikan lagu hutan. Mereka mengingat kebakaran sebagai pelajaran, bukan alasan untuk saling menyalahkan.
+Masyarakat mulai menyadari bahwa nama The Judge telah digunakan oleh banyak pihak untuk kepentingan masing-masing.
 
-Wana menyerahkan sebagian tugas kepada kelompok muda. Sari memahami penjaga terbaik bukan orang yang berdiri sendirian, tetapi komunitas yang mau mendengar dan bertindak.''',
-      ),
-    ],
-  ),
-  NovelStory(
-    title: 'Bulan di Atas Desa Arunika',
-    author: 'Mira Andalas',
-    genre: 'Fantasi • Romansa',
-    synopsis: 'Penjaga mercusuar desa melihat bulan terbelah menjadi dua. Ia bekerja sama dengan tabib muda untuk memulihkan kalender langit dan menghentikan musim yang terus berulang.',
-    isVip: false,
-    chapters: [
-      NovelChapter(
-        title: 'Bulan Kedua',
-        content: '''Penjaga mercusuar Lila melihat dua bulan di atas Desa Arunika. Warga menganggapnya pantulan awan, tetapi pasang laut berubah sebelum waktunya.
+Sementara itu, Adrian harus menghadapi konsekuensi atas tindakannya sendiri.
 
-Tabib muda Ranu menemukan bunga yang hanya mekar saat purnama tumbuh di tengah siang. Mereka memutuskan memeriksa menara tua di bukit.''',
-      ),
-      NovelChapter(
-        title: 'Kalender Langit',
-        content: '''Menara menyimpan kalender bintang yang menunjukkan satu bulan telah bergeser dari orbitnya. Catatan lama menyebut penjaga sebelumnya pernah mengunci cahaya bulan dalam lensa.
+Maya membaca berita tersebut dengan perasaan tidak percaya.
 
-Lila menemukan nama ibunya pada halaman terakhir. Ranu mengenali simbol yang sama dari buku obat desa.''',
-      ),
-      NovelChapter(
-        title: 'Pasang yang Salah',
-        content: '''Air laut naik saat bulan masih tinggi. Nelayan kehilangan perahu dan warga mengungsi ke sekolah yang berada di bukit.
+Ia tidak pernah menyangka orang yang selama ini bekerja bersamanya menyimpan rahasia sebesar itu.
 
-Ranu merawat warga yang terluka, sementara Lila membunyikan sirene mercusuar. Cahaya menara berkedip mengikuti gerakan bulan kedua.''',
-      ),
-      NovelChapter(
-        title: 'Lensa Ibu',
-        content: '''Di ruang rahasia mercusuar, Lila menemukan lensa ibunya yang retak. Lensa itu menyimpan catatan bahwa ibunya pernah mengunci bulan demi menghentikan badai.
+Ethan berdiri di luar ruang pemeriksaan.
 
-Ia tidak tahu bagaimana membuka segel tanpa mengulang bencana. Ranu berjanji mencari cara melalui catatan tumbuhan yang bereaksi pada cahaya.''',
-      ),
-      NovelChapter(
-        title: 'Kebun Purnama',
-        content: '''Ranu mengumpulkan tanaman yang berbunga di luar musim. Setiap tanaman memantulkan warna berbeda, membentuk pola seperti peta.
+Ia memandang Adrian dari balik kaca.
 
-Pola itu mengarah ke gua pantai saat air surut. Lila dan Ranu turun sebelum pasang berikutnya.''',
-      ),
-      NovelChapter(
-        title: 'Gua Cahaya',
-        content: '''Di gua, mereka menemukan ukiran dua bulan dan sebuah mangkuk batu. Air di dalamnya memperlihatkan malam ketika ibu Lila mengaktifkan lensa.
+"Apakah kau pernah menganggap dirimu sebagai pahlawan?" tanyanya.
 
-Ia mengorbankan ingatan tentang langit agar desa selamat. Lila memahami ibunya bukan menghilang; ia melupakan tugasnya sendiri.''',
-      ),
-      NovelChapter(
-        title: 'Surat yang Terlupa',
-        content: '''Ibu Lila masih tinggal di desa, tetapi tidak mengingat masa lalu sebagai penjaga. Lila menunjukkan lensa, dan ibunya meminta waktu untuk menerima cerita itu.
+Adrian menggeleng.
 
-Ranu mengingatkan bahwa membuka segel bukan berarti memaksa ibunya kembali menjadi orang lama. Mereka perlu mencari solusi tanpa menghapus pilihan.''',
-      ),
-      NovelChapter(
-        title: 'Buku Ranu',
-        content: '''Buku obat keluarga Ranu mencatat ramuan yang dapat memantulkan cahaya ke lensa tanpa memakai ingatan seseorang. Bahan terakhir hanya tumbuh di puncak saat dua bulan sejajar.
+"Tidak."
 
-Mereka mengajak nelayan dan warga menyiapkan jalur aman. Tak ada yang ingin Lila menempuhnya sendirian.''',
-      ),
-      NovelChapter(
-        title: 'Pendakian Puncak',
-        content: '''Lila, Ranu, dan beberapa warga mendaki sebelum malam. Awan menutup jalur, sementara bulan kedua membuat arah kompas berubah.
+"Lalu apa tujuanmu selama ini?"
 
-Mereka menggunakan bunyi lonceng desa sebagai penuntun. Ranu membagikan obat untuk mencegah kelelahan, dan Lila menjaga lensa tetap tertutup.''',
-      ),
-      NovelChapter(
-        title: 'Bunga Perak',
-        content: '''Di puncak, bunga perak tumbuh di antara batu. Ranu memetik hanya satu, meninggalkan akar agar tanaman dapat tumbuh kembali.
+Adrian terdiam sejenak.
 
-Saat mereka turun, bulan pertama menghilang sementara. Warga mengira malam akan berakhir, tetapi pasang justru semakin tinggi.''',
-      ),
-      NovelChapter(
-        title: 'Kota yang Terendam',
-        content: '''Air memasuki bagian bawah desa. Warga mengangkat barang dan memindahkan persediaan ke balai bukit, bekerja tanpa menunggu perintah.
+"Aku ingin dunia menjadi tempat yang lebih adil. Tapi aku terlalu yakin bahwa hanya aku yang bisa menentukan caranya."
 
-Ibu Lila membantu mengatur evakuasi meski belum mengingat masa lalu. Ia mengenali suara mercusuar dan meminta putrinya menyalakan sinyal panjang.''',
-      ),
-      NovelChapter(
-        title: 'Ramuan Cahaya',
-        content: '''Ranu meracik bunga perak dengan air laut dan minyak mercusuar. Campuran itu memancarkan cahaya lembut, cukup untuk mengisi retakan lensa.
+Ethan tidak menjawab.
 
-Ia menyerahkan ramuan kepada Lila dan berkata hasilnya tidak dapat dipastikan. Mereka sepakat mencoba bersama, dengan warga menjaga menara.''',
-      ),
-      NovelChapter(
-        title: 'Dua Penjaga',
-        content: '''Lensa memerlukan dua orang untuk diselaraskan. Lila memegang bingkai, sementara ibunya memilih berdiri di sisi lain tanpa diminta mengingat apa pun.
+Adrian kemudian menunduk.
 
-Ranu membaca kalender langit dan menghitung saat bulan sejajar. Mereka menunggu hingga angin berhenti.''',
-      ),
-      NovelChapter(
-        title: 'Malam Terpanjang',
-        content: '''Bulan kedua berhenti di atas laut dan malam terasa tidak berakhir. Lensa menyerap cahaya, tetapi retakannya melebar setiap kali ombak menghantam menara.
+"Pada akhirnya, aku hanya seseorang yang merasa berhak menghakimi orang lain."
 
-Warga menahan pintu dan mengikat lampu mercusuar. Ranu terus membaca pergerakan bintang sambil membantu Lila menjaga fokus.''',
-      ),
-      NovelChapter(
-        title: 'Ingatan Ibu',
-        content: '''Ibu Lila mulai mengingat malam lama, termasuk rasa takut saat mengunci bulan. Ia hampir mundur, tetapi memilih tetap membantu karena keputusan kali ini miliknya.
+Hari itu, nama The Judge akhirnya memiliki wajah.
 
-Ia meminta Lila berjanji tidak mengorbankan ingatan siapa pun. Lila setuju dan memutar lensa mengikuti pola kalender.''',
-      ),
-      NovelChapter(
-        title: 'Cahaya Terbelah',
-        content: '''Ramuan menyala dan cahaya lensa terbagi menjadi dua jalur. Satu mengikuti bulan, satu lagi memantul ke laut.
+Namun, pertanyaan yang ditinggalkannya tidak mudah dijawab.
 
-Ranu menyadari keduanya harus bertemu di menara, bukan dipaksa menyatu. Lila mengubah sudut cermin dan cahaya mulai berputar perlahan.''',
-      ),
-      NovelChapter(
-        title: 'Pasang Terakhir',
-        content: '''Gelombang terakhir menerjang pantai, tetapi mercusuar menuntun kapal ke teluk aman. Warga menahan tanggul darurat hingga air mulai surut.
+Apakah sistem hukum selalu mampu memberikan keadilan?
 
-Bulan kedua bergerak kembali ke jalurnya. Lila melihat cahaya fajar pertama muncul tanpa lensa memakan ingatan siapa pun.''',
-      ),
-      NovelChapter(
-        title: 'Pagi di Arunika',
-        content: '''Desa memeriksa rumah dan membantu warga yang terdampak. Ibu Lila masih mengingat sebagian kisah, tetapi tidak dipaksa menjadi penjaga seperti dahulu.
+Apakah seseorang boleh mengambil alih tugas hukum ketika sistem gagal?
 
-Ranu mencatat ramuan dan cara merawat bunga perak. Mereka membangun kalender baru bersama para nelayan.''',
-      ),
-      NovelChapter(
-        title: 'Janji di Mercusuar',
-        content: '''Lila dan Ranu memperbaiki menara, kali ini dengan sistem yang dapat diawasi warga. Mereka berbicara tentang perasaan yang tumbuh selama perjalanan, tanpa terburu-buru menentukan masa depan.
+Dan yang paling penting, siapa yang akan menghakimi orang yang selama ini merasa dirinya berhak menjadi hakim?
 
-Ranu berjanji tetap tinggal selama Lila menginginkannya. Lila menjawab bahwa ia ingin mereka memilih hari demi hari.''',
-      ),
-      NovelChapter(
-        title: 'Bulan yang Utuh',
-        content: '''Pada malam purnama berikutnya, hanya satu bulan terlihat di langit. Laut mengikuti pasang dengan tenang dan bunga-bunga kembali mekar pada waktunya.
+Di halaman terakhir buku hitam Adrian, terdapat satu kalimat yang belum pernah ia tulis sebelumnya:
+
+**"Keadilan tidak membutuhkan seorang dewa. Keadilan membutuhkan manusia yang berani bertanggung jawab."**
 
-Lila menjaga mercusuar bersama Ranu dan ibunya. Arunika tidak lagi bergantung pada satu penjaga; warganya belajar membaca langit dan menjaga satu sama lain.''',
+**TAMAT — SEASON 1**''',
       ),
     ],
   ),

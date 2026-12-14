@@ -67,6 +67,7 @@ class ReadingLibraryStore extends ChangeNotifier {
   static const _recentKey = 'reading_library_recent';
   static const _coinsKey = 'reading_library_coins';
   static const _unlockedChaptersKey = 'reading_library_unlocked_chapters';
+  static const _catalogResetKey = 'reading_library_catalog_reset_v1';
   static const _fontSizeKey = 'reading_library_font_size';
   static const _readerThemeKey = 'reading_library_reader_theme';
   static const int defaultCoins = 340;
@@ -119,6 +120,16 @@ class ReadingLibraryStore extends ChangeNotifier {
 
   Future<void> _loadFromPreferences() async {
     final preferences = await SharedPreferences.getInstance();
+    if (preferences.getBool(_catalogResetKey) != true) {
+      await preferences.remove(_bookmarksKey);
+      await preferences.remove(_progressKey);
+      await preferences.remove(_recentKey);
+      await preferences.remove(_unlockedChaptersKey);
+      if (!await preferences.setBool(_catalogResetKey, true)) {
+        throw StateError('Could not save the catalog reset state.');
+      }
+    }
+
     final savedNovels = preferences.getStringList(_bookmarksKey) ?? [];
     for (final savedNovel in savedNovels) {
       final novel = SavedNovel.fromJson(savedNovel);

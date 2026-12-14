@@ -1,183 +1,247 @@
-import 'dart:ui' as ui;
-
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/services.dart';
 import 'package:kisahku_app/data/novel_catalog.dart';
-import 'package:kisahku_app/widgets/novel_cover_image.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('catalog chapter counts match the available chapter data', () {
-    expect(NovelCatalog.novels, hasLength(26));
-    expect(
-      NovelCatalog.novels.where((novel) => novel['votes'] == 'Cerita orisinal'),
-      hasLength(20),
+  test('contains all novels with their expected chapter counts', () {
+    expect(NovelCatalog.novels, hasLength(10));
+    final first = NovelCatalog.findByTitle('Takdir di Dunia yang Terulang');
+    final second = NovelCatalog.findByTitle('Bintang yang Jatuh untuk Kita');
+    final third = NovelCatalog.findByTitle('Tidak Ada Jalan Keluar');
+    final fourth = NovelCatalog.findByTitle('Raja Terakhir dari Dunia Kelam');
+    final fifth = NovelCatalog.findByTitle('Sebelum Kita Menjadi Asing');
+    final sixth = NovelCatalog.findByTitle(
+      'Seribu Musim untuk Memahami Manusia',
     );
-
-    for (final novel in NovelCatalog.novels) {
-      final title = novel['title'] as String;
-      final availableChapters = novel['availableChapters'] as int;
-
-      if (title == NovelCatalog.alkimiaTitle) {
-        expect(availableChapters, 20);
-        continue;
-      }
-
-      final chapters = NovelCatalog.chaptersFor(novel);
-      expect(chapters, hasLength(availableChapters), reason: title);
-      expect(
-        chapters.every((chapter) => chapter.content.trim().isNotEmpty),
-        isTrue,
-        reason: title,
-      );
-      if (novel['votes'] != 'Cerita orisinal') {
-        expect(chapters, hasLength(20), reason: title);
-        expect(
-          chapters.every(
-            (chapter) => chapter.content.split(RegExp(r'\n\s*\n')).length >= 2,
-          ),
-          isTrue,
-          reason: title,
-        );
-      }
-      if (novel['votes'] == 'Cerita orisinal') {
-        expect(chapters, hasLength(20), reason: title);
-        expect(
-          chapters.every(
-            (chapter) => chapter.content.split(RegExp(r'\n\s*\n')).length >= 2,
-          ),
-          isTrue,
-          reason: title,
-        );
-        expect(
-          novel['image'],
-          startsWith('assets/novel_covers/'),
-          reason: title,
-        );
-        expect(
-          chapters.every(
-            (chapter) =>
-                chapter.illustration?.startsWith(
-                  'assets/story_illustrations/',
-                ) ??
-                false,
-          ),
-          isTrue,
-          reason: title,
-        );
-      }
-    }
+    final seventh = NovelCatalog.findByTitle('Sebelum Lagu Terakhir Berakhir');
+    final eighth = NovelCatalog.findByTitle('HEROES: Dewa di Mata Manusia');
+    final ninth = NovelCatalog.findByTitle('Pemuda Biasa dari Lunaris');
+    final tenth = NovelCatalog.findByTitle(
+      'THE LAST VERDICT: Penghakiman Terakhir',
+    );
+    expect(first, isNotNull);
+    expect(second, isNotNull);
+    expect(third, isNotNull);
+    expect(fourth, isNotNull);
+    expect(fifth, isNotNull);
+    expect(sixth, isNotNull);
+    expect(seventh, isNotNull);
+    expect(eighth, isNotNull);
+    expect(ninth, isNotNull);
+    expect(tenth, isNotNull);
+    expect(NovelCatalog.chaptersFor(first!), hasLength(10));
+    expect(NovelCatalog.chaptersFor(second!), hasLength(10));
+    expect(NovelCatalog.chaptersFor(third!), hasLength(10));
+    expect(NovelCatalog.chaptersFor(fourth!), hasLength(10));
+    expect(NovelCatalog.chaptersFor(fifth!), hasLength(10));
+    expect(NovelCatalog.chaptersFor(sixth!), hasLength(10));
+    expect(NovelCatalog.chaptersFor(seventh!), hasLength(10));
+    expect(NovelCatalog.chaptersFor(eighth!), hasLength(10));
+    expect(NovelCatalog.chaptersFor(ninth!), hasLength(10));
+    expect(NovelCatalog.chaptersFor(tenth!), hasLength(10));
   });
 
-  test('uses the available cover and preserves illustration paths', () async {
-    final novel = NovelCatalog.byTitle('Peta Tanpa Nama');
+  test('loads the submitted cover and first chapter illustrations', () async {
+    final novel = NovelCatalog.findByTitle('Takdir di Dunia yang Terulang')!;
     final chapters = NovelCatalog.chaptersFor(novel);
 
-    expect(novel['image'], 'assets/novel_covers/peta_tanpa_nama.png');
-    final coverData = await rootBundle.load(novel['image'] as String);
-    expect(coverData.lengthInBytes, greaterThan(0));
-    expect(chapters.take(8).map((chapter) => chapter.illustration), [
-      'assets/story_illustrations/kota_yang_mengingat_nama_bab_01.png',
-      'assets/story_illustrations/kota_yang_mengingat_nama_bab_02.png',
-      'assets/story_illustrations/kota_yang_mengingat_nama_bab_03.png',
-      'assets/story_illustrations/kota_yang_mengingat_nama_bab_04.png',
-      'assets/story_illustrations/peta_tanpa_nama_bab_05.jpg',
-      'assets/story_illustrations/peta_tanpa_nama_bab_06.jpg',
-      'assets/story_illustrations/peta_tanpa_nama_bab_07.jpg',
-      'assets/story_illustrations/peta_tanpa_nama_bab_08.jpg',
-    ]);
-    for (final chapter in chapters.take(8)) {
-      final illustrationData = await rootBundle.load(chapter.illustration!);
-      expect(illustrationData.lengthInBytes, greaterThan(0));
-    }
-    for (final chapter in chapters.skip(4).take(4)) {
-      final illustrationData = await rootBundle.load(chapter.illustration!);
-      final codec = await ui.instantiateImageCodec(
-        illustrationData.buffer.asUint8List(),
-      );
-      final frame = await codec.getNextFrame();
-      expect(frame.image.width, 896);
-      expect(frame.image.height, 1200);
-      frame.image.dispose();
-      codec.dispose();
-    }
-  });
+    final cover = await rootBundle.load(novel['image'] as String);
+    expect(cover.lengthInBytes, greaterThan(0));
 
-  test('uses its own bundled cover for each generated story', () async {
-    final novel = NovelCatalog.byTitle('Penjaga Gerbang Embun');
-
-    expect(novel['image'], 'assets/novel_covers/penjaga_gerbang_embun.png');
-    final coverData = await rootBundle.load(novel['image'] as String);
-    expect(coverData.lengthInBytes, greaterThan(0));
-  });
-
-  test(
-    'all generated stories have distinct bundled covers and illustrations',
-    () async {
-      final stories = NovelCatalog.novels.where(
-        (novel) => novel['votes'] == 'Cerita orisinal',
-      );
-      final coverPaths = <String>{};
-      final illustrationPaths = <String>{};
-
-      for (final novel in stories) {
-        final title = novel['title'] as String;
-        final cover = novel['image'] as String;
-        expect(coverPaths.add(cover), isTrue, reason: title);
-        expect((await rootBundle.load(cover)).lengthInBytes, greaterThan(0));
-
-        for (final chapter in NovelCatalog.chaptersFor(novel)) {
-          final illustration = chapter.illustration;
-          expect(illustration, isNotNull, reason: title);
-          expect(illustrationPaths.add(illustration!), isTrue, reason: title);
-          expect(
-            (await rootBundle.load(illustration)).lengthInBytes,
-            greaterThan(0),
-            reason: illustration,
-          );
-        }
-      }
-
-      expect(coverPaths, hasLength(20));
-      expect(illustrationPaths, hasLength(400));
-    },
-  );
-
-  testWidgets('shows bundled artwork when the requested cover is missing', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: NovelCoverImage(
-          imageUrl: 'assets/novel_covers/cover_not_generated.png',
-          fallbackTitle: 'Cerita Uji',
-        ),
-      ),
+    expect(
+      chapters[0].illustration,
+      'assets/story_illustrations/takdir_di_dunia_yang_terulang_bab_01.png',
     );
-    await tester.pumpAndSettle();
-
-    final fallbackImages = tester.widgetList<Image>(
-      find.byWidgetPredicate((widget) {
-        if (widget is! Image) return false;
-        final provider = widget.image;
-        final imageProvider = provider is ResizeImage
-            ? provider.imageProvider
-            : provider;
-        return imageProvider is AssetImage &&
-            imageProvider.assetName == 'assets/novel_covers/image.png';
-      }),
+    final firstIllustration = await rootBundle.load(chapters[0].illustration!);
+    expect(firstIllustration.lengthInBytes, greaterThan(0));
+    expect(
+      chapters.skip(1).every((chapter) => chapter.illustration == null),
+      isTrue,
     );
-    expect(fallbackImages, hasLength(1));
-  });
 
-  test('every novel cover is available as a bundled image asset', () async {
-    for (final novel in NovelCatalog.novels) {
-      final imagePath = novel['image'] as String;
-      if (novel['votes'] == 'Cerita orisinal') continue;
-      final imageData = await rootBundle.load(imagePath);
-      expect(imageData.lengthInBytes, greaterThan(0), reason: imagePath);
+    final second = NovelCatalog.findByTitle('Bintang yang Jatuh untuk Kita')!;
+    final secondCover = await rootBundle.load(second['image'] as String);
+    expect(secondCover.lengthInBytes, greaterThan(0));
+    final secondChapters = NovelCatalog.chaptersFor(second);
+    expect(
+      secondChapters.every((chapter) => chapter.illustration == null),
+      isTrue,
+    );
+
+    final third = NovelCatalog.findByTitle('Tidak Ada Jalan Keluar')!;
+    final thirdCover = await rootBundle.load(third['image'] as String);
+    expect(thirdCover.lengthInBytes, greaterThan(0));
+    final thirdChapters = NovelCatalog.chaptersFor(third);
+    expect(
+      thirdChapters[0].illustration,
+      'assets/story_illustrations/tidak_ada_jalan_keluar_bab_01.png',
+    );
+    final thirdIllustration = await rootBundle.load(
+      thirdChapters[0].illustration!,
+    );
+    expect(thirdIllustration.lengthInBytes, greaterThan(0));
+    expect(
+      thirdChapters.skip(1).every((chapter) => chapter.illustration == null),
+      isTrue,
+    );
+
+    final fourth = NovelCatalog.findByTitle('Raja Terakhir dari Dunia Kelam')!;
+    final fourthChapters = NovelCatalog.chaptersFor(fourth);
+    expect(
+      fourth['image'],
+      'assets/novel_covers/raja_terakhir_dari_dunia_kelam.png',
+    );
+    expect(
+      fourthChapters[0].illustration,
+      'assets/story_illustrations/raja_terakhir_dari_dunia_kelam_bab_01.png',
+    );
+    expect(
+      fourthChapters[3].illustration,
+      'assets/story_illustrations/raja_terakhir_dari_dunia_kelam_bab_04.png',
+    );
+    expect(
+      fourthChapters[7].illustration,
+      'assets/story_illustrations/raja_terakhir_dari_dunia_kelam_bab_08.png',
+    );
+    final fourthCover = await rootBundle.load(fourth['image'] as String);
+    expect(fourthCover.lengthInBytes, greaterThan(0));
+    for (final index in [0, 3, 7]) {
+      final illustration = await rootBundle.load(
+        fourthChapters[index].illustration!,
+      );
+      expect(illustration.lengthInBytes, greaterThan(0));
     }
+    expect(
+      fourthChapters
+          .asMap()
+          .entries
+          .where((entry) => ![0, 3, 7].contains(entry.key))
+          .every((entry) => entry.value.illustration == null),
+      isTrue,
+    );
+
+    final fifth = NovelCatalog.findByTitle('Sebelum Kita Menjadi Asing')!;
+    expect(
+      fifth['image'],
+      'assets/novel_covers/sebelum_kita_menjadi_asing.png',
+    );
+    final fifthCover = await rootBundle.load(fifth['image'] as String);
+    expect(fifthCover.lengthInBytes, greaterThan(0));
+    final fifthChapters = NovelCatalog.chaptersFor(fifth);
+    expect(
+      fifthChapters[9].illustration,
+      'assets/story_illustrations/sebelum_kita_menjadi_asing_bab_10.png',
+    );
+    final fifthIllustration = await rootBundle.load(
+      fifthChapters[9].illustration!,
+    );
+    expect(fifthIllustration.lengthInBytes, greaterThan(0));
+    expect(
+      fifthChapters.take(9).every((chapter) => chapter.illustration == null),
+      isTrue,
+    );
+
+    final sixth = NovelCatalog.findByTitle(
+      'Seribu Musim untuk Memahami Manusia',
+    )!;
+    expect(
+      sixth['image'],
+      'assets/novel_covers/seribu_musim_untuk_memahami_manusia.png',
+    );
+    final sixthCover = await rootBundle.load(sixth['image'] as String);
+    expect(sixthCover.lengthInBytes, greaterThan(0));
+    final sixthChapters = NovelCatalog.chaptersFor(sixth);
+    expect(
+      sixthChapters[9].illustration,
+      'assets/story_illustrations/seribu_musim_untuk_memahami_manusia_bab_10.png',
+    );
+    final sixthIllustration = await rootBundle.load(
+      sixthChapters[9].illustration!,
+    );
+    expect(sixthIllustration.lengthInBytes, greaterThan(0));
+    expect(
+      sixthChapters.take(9).every((chapter) => chapter.illustration == null),
+      isTrue,
+    );
+
+    final seventh = NovelCatalog.findByTitle('Sebelum Lagu Terakhir Berakhir')!;
+    expect(
+      seventh['image'],
+      'assets/novel_covers/sebelum_lagu_terakhir_berakhir.png',
+    );
+    final seventhCover = await rootBundle.load(seventh['image'] as String);
+    expect(seventhCover.lengthInBytes, greaterThan(0));
+    final seventhChapters = NovelCatalog.chaptersFor(seventh);
+    expect(seventhChapters[0].title, 'Kereta Terakhir yang Terlewat');
+    expect(
+      seventhChapters[0].illustration,
+      'assets/story_illustrations/sebelum_lagu_terakhir_berakhir_bab_01.png',
+    );
+    expect(
+      seventhChapters[9].illustration,
+      'assets/story_illustrations/sebelum_lagu_terakhir_berakhir_bab_10.png',
+    );
+    for (final index in [0, 9]) {
+      final illustration = await rootBundle.load(
+        seventhChapters[index].illustration!,
+      );
+      expect(illustration.lengthInBytes, greaterThan(0));
+    }
+    expect(
+      seventhChapters
+          .asMap()
+          .entries
+          .where((entry) => ![0, 9].contains(entry.key))
+          .every((entry) => entry.value.illustration == null),
+      isTrue,
+    );
+
+    final eighth = NovelCatalog.findByTitle('HEROES: Dewa di Mata Manusia')!;
+    expect(
+      eighth['image'],
+      'assets/novel_covers/heroes_dewa_di_mata_manusia.png',
+    );
+    final eighthCover = await rootBundle.load(eighth['image'] as String);
+    expect(eighthCover.lengthInBytes, greaterThan(0));
+    final eighthChapters = NovelCatalog.chaptersFor(eighth);
+    expect(
+      eighthChapters[0].illustration,
+      'assets/story_illustrations/heroes_dewa_di_mata_manusia_bab_01.png',
+    );
+    final eighthIllustration = await rootBundle.load(
+      eighthChapters[0].illustration!,
+    );
+    expect(eighthIllustration.lengthInBytes, greaterThan(0));
+    expect(
+      eighthChapters.skip(1).every((chapter) => chapter.illustration == null),
+      isTrue,
+    );
+
+    final ninth = NovelCatalog.findByTitle('Pemuda Biasa dari Lunaris')!;
+    expect(ninth['image'], 'assets/novel_covers/pemuda_biasa_dari_lunaris.png');
+    final ninthCover = await rootBundle.load(ninth['image'] as String);
+    expect(ninthCover.lengthInBytes, greaterThan(0));
+    final ninthChapters = NovelCatalog.chaptersFor(ninth);
+    expect(
+      ninthChapters.every((chapter) => chapter.illustration == null),
+      isTrue,
+    );
+
+    final tenth = NovelCatalog.findByTitle(
+      'THE LAST VERDICT: Penghakiman Terakhir',
+    )!;
+    expect(
+      tenth['image'],
+      'assets/novel_covers/the_last_verdict_penghakiman_terakhir.png',
+    );
+    final tenthCover = await rootBundle.load(tenth['image'] as String);
+    expect(tenthCover.lengthInBytes, greaterThan(0));
+    final tenthChapters = NovelCatalog.chaptersFor(tenth);
+    expect(
+      tenthChapters.every((chapter) => chapter.illustration == null),
+      isTrue,
+    );
   });
 }

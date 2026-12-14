@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:kisahku_app/main.dart';
+
 import 'support/fake_auth_service.dart';
 
 void main() {
@@ -34,7 +35,7 @@ void main() {
       tester.widget<TextField>(find.byType(TextField)).controller?.text,
       '',
     );
-    expect(find.text('Alkimia Jiwa Abadi'), findsOneWidget);
+    expect(find.text('Takdir di Dunia yang Terulang'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), 'judul-tidak-ditemukan');
     await tester.pumpAndSettle();
@@ -45,6 +46,6 @@ void main() {
       tester.widget<TextField>(find.byType(TextField)).controller?.text,
       '',
     );
-    expect(find.text('Alkimia Jiwa Abadi'), findsOneWidget);
+    expect(find.text('Takdir di Dunia yang Terulang'), findsOneWidget);
   });
 }
